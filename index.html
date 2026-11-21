@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laptop Tua 12 Tahun vs 4 Otak AI Modern — Benchmark Edge LLM 2026</title>
+  <meta name="description" content="Uji kronologis 20 skenario dunia nyata membandingkan LFM3-1.7B, Qwen3-1.7B, Gemma 4 E2B Diet 2-Bit, dan Gemma 4 E2B Q4_0 di simulasi ThinkPad E430." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315572e'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f5eedb'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5eedb;
+      --bg-deep: #eae0c7;
+      --surface: #fffdf7;
+      --surface-2: #efe6cf;
+      --ink: #0e2417;
+      --ink-muted: #3d5845;
+      --forest: #15572e;
+      --forest-bright: #1e7b45;
+      --amber: #b36e18;
+      --red: #b93b34;
+      --blue: #1d4ed8;
+      --teal: #0f766e;
+      --slate: #475569;
+      --border: #c9bea0;
+      --dark-box: #0a1b11;
+      --dark-text: #d9efe1;
+      --font-display: "DM Serif Display", Georgia, serif;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --shadow-card: 0 8px 24px rgba(14, 36, 23, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle tactile editorial grid/paper texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(21, 87, 46, 0.045) 1px, transparent 0),
+        linear-gradient(135deg, rgba(179, 110, 24, 0.03) 0%, transparent 60%);
+      background-size: 24px 24px, 100% 100%;
+      z-index: 0;
+    }
+
+    /* Top Navigation HUD */
+    .hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: rgba(245, 238, 219, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 50;
+      gap: 12px;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    .hud-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--forest-bright);
+      box-shadow: 0 0 0 3px rgba(30, 123, 69, 0.2);
+    }
+
+    .hud-progress-wrap {
+      flex: 1;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-step-dot {
+      flex: 1;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--border);
+      cursor: pointer;
+      border: none;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .hud-step-dot:hover { background: var(--amber); transform: scaleY(1.4); }
+    .hud-step-dot.active { background: var(--forest); }
+    .hud-step-dot.passed { background: rgba(21, 87, 46, 0.45); }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      min-width: 56px;
+      text-align: center;
+    }
+
+    .btn-hud {
+      border: 1.5px solid var(--forest);
+      background: var(--surface);
+      color: var(--forest);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-hud:hover:not(:disabled) {
+      background: var(--forest);
+      color: var(--surface);
+    }
+
+    .btn-hud:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: var(--surface);
+      border: 1.5px solid var(--forest);
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: transform 0.16s ease, background 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-bright);
+      transform: translateY(-1px);
+    }
+
+    /* Slide Viewport */
+    .deck {
+      position: relative;
+      z-index: 1;
+      padding-top: 58px;
+      min-height: 100vh;
+    }
+
+    .slide {
+      display: none;
+      min-height: calc(100vh - 58px);
+      padding: 28px 24px 36px;
+      max-width: 1140px;
+      margin: 0 auto;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes enterUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide.active .anim {
+      animation: enterUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .slide.active .d1 { animation-delay: 0.05s; }
+    .slide.active .d2 { animation-delay: 0.12s; }
+    .slide.active .d3 { animation-delay: 0.19s; }
+    .slide.active .d4 { animation-delay: 0.26s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide.active .anim { animation: none !important; }
+    }
+
+    /* Typography & Reusable Elements */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.8vw, 56px);
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(25px, 3.3vw, 38px);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 10px;
+      font-weight: 400;
+    }
+
+    .lead {
+      font-size: clamp(15px, 1.5vw, 17.5px);
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-dark {
+      background: var(--dark-box);
+      color: var(--dark-text);
+      border: 1.5px solid var(--forest);
+      border-radius: var(--radius);
+      padding: 18px;
+      font-family: var(--font-mono);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .pill-green { background: rgba(21, 87, 46, 0.12); color: var(--forest); border-color: rgba(21, 87, 46, 0.35); }
+    .pill-amber { background: rgba(179, 110, 24, 0.13); color: var(--amber); border-color: rgba(179, 110, 24, 0.35); }
+    .pill-red { background: rgba(185, 59, 52, 0.12); color: var(--red); border-color: rgba(185, 59, 52, 0.35); }
+    .pill-blue { background: rgba(29, 78, 216, 0.11); color: var(--blue); border-color: rgba(29, 78, 216, 0.35); }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1.1;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .kpi-lbl {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* Interactive Tabs & Buttons */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--forest); color: var(--forest); }
+    .tab-btn.active {
+      background: var(--forest);
+      color: var(--surface);
+      border-color: var(--forest);
+    }
+
+    /* Horizontal Bar Charts (Zero-based!) */
+    .bar-group { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: 185px 1fr 78px; align-items: center; gap: 12px; font-size: 13px; }
+    .bar-label { font-weight: 600; color: var(--ink); font-size: 12.5px; }
+    .bar-track {
+      height: 18px;
+      background: var(--surface-2);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(14, 36, 23, 0.1);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bar-num { font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-align: right; }
+
+    /* Slide 5: RAM Tank */
+    .ram-layout { display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: stretch; }
+    .tank-wrap {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tank-outer {
+      position: relative;
+      height: 310px;
+      background: var(--surface-2);
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column-reverse;
+      overflow: visible;
+      margin-top: 26px;
+    }
+    .tank-limit-line {
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      border-top: 2.5px dashed var(--red);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .tank-limit-tag {
+      position: absolute;
+      right: 4px;
+      top: -22px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--red);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .tank-seg {
+      width: 100%;
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      overflow: hidden;
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    /* Slide 7: Typing Race */
+    .race-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .race-box {
+      background: var(--dark-box);
+      color: var(--dark-text);
+      border: 1.5px solid var(--forest);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 138px;
+    }
+    .race-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      border-bottom: 1px solid rgba(217, 239, 225, 0.16);
+      padding-bottom: 6px;
+    }
+    .race-text {
+      font-size: 13px;
+      line-height: 1.48;
+      color: #f3f7f4;
+      flex: 1;
+    }
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 13px;
+      background: #6ee7b7;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    /* Table styling */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .data-table th, .data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .data-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      background: var(--surface-2);
+    }
+
+    /* Overview Grid Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 36, 23, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .ov-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ov-item:hover, .ov-item.current {
+      border-color: var(--forest);
+      background: rgba(21, 87, 46, 0.08);
+    }
+
+    /* CLI Copy Box */
+    .cli-box {
+      background: var(--dark-box);
+      color: #a7f3d0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-3, .grid-4, .ram-layout, .race-grid {
+        grid-template-columns: 1fr;
+      }
+      .hud { padding: 0 10px; gap: 6px; }
+      .hud-brand { font-size: 11px; gap: 6px; }
+      .hud-brand-sub { display: none; }
+      .hud-controls { gap: 4px; }
+      .btn-hud { padding: 5px 8px; font-size: 11.5px; }
+      .hud-counter { min-width: 44px; font-size: 11px; }
+      .hud-progress-wrap { display: none; }
+      .bar-row { grid-template-columns: 120px 1fr 64px; gap: 8px; }
+      .slide { padding: 20px 14px 30px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVIGATION HUD -->
+  <header class="hud">
+    <div class="hud-brand">
+      <span class="hud-dot"></span>
+      <span>@maruwahal_hendrick<span class="hud-brand-sub"> · Edge AI Lab</span></span>
+    </div>
+
+    <div class="hud-progress-wrap" id="hudProgress" aria-label="Navigasi Slide"></div>
+
+    <div class="hud-controls">
+      <button class="btn-hud" id="btnOverview" title="Daftar Semua Slide (G)">⊞ Slide</button>
+      <button class="btn-hud" id="btnPrev" aria-label="Slide Sebelumnya">←</button>
+      <span class="hud-counter" id="hudCounter">01 / 14</span>
+      <button class="btn-hud" id="btnNext" aria-label="Slide Berikutnya">→</button>
+    </div>
+  </header>
+
+  <main class="deck" id="deck">
+    <!-- SLIDE 01: COVER HERO -->
+    <section class="slide active" data-title="Cover: Eksperimen ThinkPad 12 Tahun">
+      <div class="eyebrow anim d1">Riset Terbuka Edge AI · November 2026</div>
+      <h1 class="anim d2">Laptop Tua 12 Tahun vs<br />4 Otak AI Modern</h1>
+      <p class="lead anim d3">
+        Bisakah laptop ber-RAM <strong>5,6 GB tanpa GPU</strong> menjalankan model AI open-weight offline untuk pekerjaan nyata? Kami menguji 4 konfigurasi model melalui <strong>20 skenario uji</strong> dengan simulasi CPU-only terkendali dan pengukuran memori kernel Linux.
+      </p>
+
+      <div class="tab-row anim d3" style="margin-bottom: 22px;">
+        <span class="pill">💻 ThinkPad E430 (2012)</span>
+        <span class="pill">⚙️ Intel Core i5-2520M (2 Core)</span>
+        <span class="pill pill-amber">🧠 Total RAM 5,6 GiB (Sisa ~2,15 GB)</span>
+        <span class="pill pill-red">🚫 0 GPU VRAM</span>
+      </div>
+
+      <div class="grid-4 anim d4" style="margin-bottom: 24px;">
+        <div class="card">
+          <div class="kpi-val">1,89 GB</div>
+          <div class="kpi-lbl">RAM teririt (<strong>Qwen3-1.7B</strong> + KV-Cache 8-bit)</div>
+        </div>
+        <div class="card">
+          <div class="kpi-val" style="color: var(--teal);">7,61 t/s</div>
+          <div class="kpi-lbl">Kecepatan ketik tercepat di simulasi CPU 2-core</div>
+        </div>
+        <div class="card">
+          <div class="kpi-val" style="color: var(--amber);">8,95 / 10</div>
+          <div class="kpi-lbl">Skor otak tertinggi (<strong>Gemma 4 E2B Q4_0</strong>)</div>
+        </div>
+        <div class="card">
+          <div class="kpi-val" style="color: var(--blue);">20 Uji</div>
+          <div class="kpi-lbl">Coding, DevOps, UMKM, Matematika, hingga Vision Struk</div>
+        </div>
+      </div>
+
+      <div class="anim d4" style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <button class="btn-primary" onclick="goSlide(1)">Mulai Eksplorasi Kronologis →</button>
+        <a href="./REPORT.md" class="btn-hud" style="text-decoration:none; padding:10px 14px;">📄 Baca REPORT.md Lengkap</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: ANALOGI DAPUR UNTUK ORANG AWAM -->
+    <section class="slide" data-title="Analogi Dapur: Cara Kerja AI Lokal">
+      <div class="eyebrow anim d1">02 · Memahami AI Tanpa Jargon Rumit</div>
+      <h2 class="anim d2">Bayangkan AI di Laptop Seperti Seorang Koki di Dapur</h2>
+      <p class="lead anim d3">Klik setiap komponen dapur di bawah ini untuk melihat arti sebenarnya saat menjalankan AI offline di laptop biasa.</p>
+
+      <div class="grid-4 anim d3" id="kitchenCards">
+        <button class="card" style="text-align:left; cursor:pointer;" onclick="selectKitchen(0)">
+          <div class="pill pill-amber" style="margin-bottom:10px;">📖 File Model (.gguf)</div>
+          <h3 style="font-size:17px; margin-bottom:6px;">Tebal Buku Resep</h3>
+          <p style="font-size:13px; color:var(--ink-muted);">LFM3 & Qwen3 cuma ~1 GB; Gemma 4 E2B Q4 mencapai 2,71 GB.</p>
+        </button>
+        <button class="card" style="text-align:left; cursor:pointer;" onclick="selectKitchen(1)">
+          <div class="pill pill-red" style="margin-bottom:10px;">🪑 RAM (RssAnon vs File)</div>
+          <h3 style="font-size:17px; margin-bottom:6px;">Luas Meja Dapur</h3>
+          <p style="font-size:13px; color:var(--ink-muted);">Jika meja sisa 2,15 GB lalu dipaksa muat 4,1 GB, dapur langsung macet!</p>
+        </button>
+        <button class="card" style="text-align:left; cursor:pointer;" onclick="selectKitchen(2)">
+          <div class="pill pill-blue" style="margin-bottom:10px;">👀 Prompt Eval (pp t/s)</div>
+          <h3 style="font-size:17px; margin-bottom:6px;">Cepat Baca Nota</h3>
+          <p style="font-size:13px; color:var(--ink-muted);">Seberapa cepat AI membaca 1.200 kata instruksi sebelum mulai mengetik.</p>
+        </button>
+        <button class="card" style="text-align:left; cursor:pointer;" onclick="selectKitchen(3)">
+          <div class="pill pill-green" style="margin-bottom:10px;">⚡ Token Gen (tg t/s)</div>
+          <h3 style="font-size:17px; margin-bottom:6px;">Cepat Menulis Resep</h3>
+          <p style="font-size:13px; color:var(--ink-muted);">Kecepatan membaca manusia ~5–7 kata/detik. Di bawah 3 t/s terasa lambat.</p>
+        </button>
+      </div>
+
+      <div class="card anim d4" id="kitchenDetail" style="margin-top:16px; border-left: 5px solid var(--forest);">
+        <strong style="color:var(--forest);">Penjelasan Detail: Buku Resep (.gguf) & Mitos "Effective 2B"</strong>
+        <p style="margin-top:6px; font-size:14px; line-height:1.55; color:var(--ink-muted);">
+          Banyak pengguna mengira model bertitel <em>"E2B (Effective 2B)"</em> berarti cuma butuh RAM 2 GB. Faktanya, Google menaruh tabel pengetahuan besar (Per-Layer Embeddings) sehingga total parameternya tetap <strong>5,1 Miliar (file 2,71 GB)</strong>. Akibatnya beban hitungnya memang enteng, tapi meja dapur (RAM) yang dibutuhkan tetap <strong>3,89–4,13 GB</strong>!
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: KRONOLOGI RISET -->
+    <section class="slide" data-title="Kronologi Riset: Fase 0 hingga Fase 5">
+      <div class="eyebrow anim d1">03 · Perjalanan Kronologis Eksperimen</div>
+      <h2 class="anim d2">Dari Penasaran "Gemma 4 E2B" Sampai Menemukan Sweet Spot 1,89 GB</h2>
+      <p class="lead anim d3">Klik setiap fase kronologis untuk menelusuri pertanyaan, eksperimen, dan kejutan (*plot twist*) yang mengarahkan langkah berikutnya.</p>
+
+      <div class="tab-row anim d3" id="phaseTabs"></div>
+      <div class="grid-2 anim d4" id="phasePanel"></div>
+    </section>
+
+    <!-- SLIDE 04: KALIBRASI & THINKING TRAP -->
+    <section class="slide" data-title="Kalibrasi Fisik & Jebakan Mode Thinking">
+      <div class="eyebrow anim d1">04 · Bukti Validasi & Temuan Kritis #1</div>
+      <h2 class="anim d2">Akurasi Simulasi 96,6% & Bahaya "Melamun" di CPU Tua</h2>
+      <p class="lead anim d3">Sebelum membandingkan model, kami mengkalibrasi simulasi 2-core Colab terhadap hardware fisik ThinkPad E430 dan menemukan bug fatal pada setting default.</p>
+
+      <div class="grid-2 anim d3">
+        <div class="card">
+          <div class="pill pill-green" style="margin-bottom:10px;">📏 Uji Kalibrasi Kecepatan (<code>LFM3-1.7B</code>)</div>
+          <p style="font-size:13px; color:var(--ink-muted); margin-bottom:14px;">Skala dimulai dari <strong>0 t/s</strong> untuk perbandingan jujur:</p>
+          <div class="bar-group">
+            <div class="bar-row">
+              <span class="bar-label">ThinkPad Fisik (<code>i5-2520M</code>)</span>
+              <div class="bar-track"><div class="bar-fill" style="width:87.7%; background:var(--forest);"></div></div>
+              <span class="bar-num">7,02 t/s</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Simulasi Colab (<code>taskset 2C</code>)</span>
+              <div class="bar-track"><div class="bar-fill" style="width:84.7%; background:var(--teal);"></div></div>
+              <span class="bar-num">6,78 t/s</span>
+            </div>
+          </div>
+          <p style="font-size:12.5px; color:var(--ink-muted); margin-top:12px;">
+            Selisih hanya <strong>3,4%</strong> — membuktikan angka latensi simulasi di Colab sangat mendekati kondisi nyata ThinkPad E430!
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <span class="pill pill-amber">💭 Thinking Token Trap</span>
+            <div>
+              <button class="tab-btn active" id="btnThinkOn" onclick="setThinkMode(true)">Default (Thinking ON)</button>
+              <button class="tab-btn" id="btnThinkOff" onclick="setThinkMode(false)">Direct (<code>-rea off</code>)</button>
+            </div>
+          </div>
+          <div id="thinkView" class="cli-box" style="min-height:132px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: SIMULATOR TANGKI RAM INTERAKTIF -->
+    <section class="slide" data-title="Simulator Tangki RAM ThinkPad 5,6 GiB">
+      <div class="eyebrow anim d1">05 · Realitas Memori Kernel Linux</div>
+      <h2 class="anim d2">Kenapa Model 2,7 GB Bisa Meledak di Laptop 5,6 GB?</h2>
+      <p class="lead anim d3">Pilih model & setting di bawah ini untuk melihat beban riil di atas sistem desktop aktif (Linux + Chrome + 4 Gateway = <strong>~3,45 GB</strong> terpakai).</p>
+
+      <div class="ram-layout anim d4">
+        <div class="tank-wrap">
+          <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; display:flex; justify-content:space-between; gap:8px; align-items:center;">
+            <span>FISIK: 5,60 GiB</span>
+            <span id="tankTotalLabel" style="color:var(--forest);">5,34 GB</span>
+          </div>
+          <div class="tank-outer" id="ramTank">
+            <div class="tank-limit-line" style="bottom: 70%;">
+              <span class="tank-limit-tag" style="left:6px; right:auto; top:-20px;">BATAS 5,60 GiB</span>
+            </div>
+            <div class="tank-seg" id="segOS" style="background: var(--slate); height: 43%;">OS + Chrome (~3,45 GB)</div>
+            <div class="tank-seg" id="segAnon" style="background: var(--amber); height: 10%;">RssAnon</div>
+            <div class="tank-seg" id="segFile" style="background: var(--teal); height: 13%; align-items:flex-end; padding-bottom:6px;">RssFile (mmap)</div>
+          </div>
+          <div style="font-size:11px; color:var(--ink-muted); margin-top:10px;">
+            Skala tangki: 0 – 8,0 GiB (melewati garis merah = OS lempar data ke Swap disk & melambat drastis).
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="tab-row" id="ramButtons" style="margin-bottom:4px;"></div>
+          <div class="card" id="ramReadout" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: SCATTER PLOT TRADE-OFF INTERAKTIF -->
+    <section class="slide" data-title="Peta Trade-Off: Otak vs RAM / Kecepatan">
+      <div class="eyebrow anim d1">06 · Analisis Visual 2-Dimensi (Skala Nol-Absolut)</div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:10px;">
+        <div>
+          <h2 style="margin-bottom:4px;">Di Mana Titik Paling Rasional ("Sweet Spot")?</h2>
+          <p style="font-size:14px; color:var(--ink-muted);">Sumbu Y selalu <strong>Skor Kualitas (0–10)</strong>. Ubah sumbu X atau klik titik model untuk detail.</p>
+        </div>
+        <div class="tab-row" style="margin-bottom:0;">
+          <button class="tab-btn active" id="btnScatRam" onclick="renderScatter('ram')">Sumbu X: Peak RAM (GB)</button>
+          <button class="tab-btn" id="btnScatSpeed" onclick="renderScatter('speed')">Sumbu X: Kecepatan (t/s)</button>
+        </div>
+      </div>
+
+      <div class="grid-2 anim d3" style="grid-template-columns: 1.55fr 1fr;">
+        <div class="card" style="padding:14px;">
+          <svg id="scatterSvg" viewBox="0 0 600 350" style="width:100%; height:auto; display:block;"></svg>
+        </div>
+        <div class="card" id="scatterInfo" style="display:flex; flex-direction:column; justify-content:center;"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: ARENA BALAPAN MENGETIK REAL-TIME -->
+    <section class="slide" data-title="Simulasi Balapan Mengetik Real-Time">
+      <div class="eyebrow anim d1">07 · Demonstrasi Kecepatan Nyata</div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin-bottom:4px;">Arena Balapan Mengetik 4 Model</h2>
+          <p style="font-size:14px; color:var(--ink-muted);">Simulasi real-time menggunakan kecepatan kata/detik terukur di simulasi ThinkPad E430.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-primary" id="btnStartRace" onclick="startRace()">▶ Mulai Balapan</button>
+          <button class="btn-hud" onclick="resetRace()">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="race-grid anim d2" id="raceGrid"></div>
+
+      <div class="card anim d3" style="margin-top:14px; padding:14px 18px;">
+        <div style="font-family:var(--font-mono); font-size:11.5px; font-weight:700; color:var(--ink-muted); margin-bottom:8px;">
+          PERBANDINGAN KECEPATAN MEMBACA PROMPT (pp t/s — Semakin Besar Semakin Cepat Baca Dokumen Panjang)
+        </div>
+        <div class="bar-group">
+          <div class="bar-row"><span class="bar-label">Gemma 4 Diet (<code>UD-Q2_K_XL</code>)</span><div class="bar-track"><div class="bar-fill" style="width:93%; background:var(--blue);"></div></div><span class="bar-num">37,17 t/s</span></div>
+          <div class="bar-row"><span class="bar-label">Gemma 4 E2B (<code>Q4_0</code>)</span><div class="bar-track"><div class="bar-fill" style="width:88%; background:var(--forest);"></div></div><span class="bar-num">35,32 t/s</span></div>
+          <div class="bar-row"><span class="bar-label">Qwen3-1.7B (<code>Q4_K_M</code>)</span><div class="bar-track"><div class="bar-fill" style="width:45%; background:var(--teal);"></div></div><span class="bar-num">17,81 t/s</span></div>
+          <div class="bar-row"><span class="bar-label">LFM3-1.7B (<code>QAD-Q4_0</code>)</span><div class="bar-track"><div class="bar-fill" style="width:42%; background:var(--amber);"></div></div><span class="bar-num">16,67 t/s</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: BEDAH 20 UJI NYATA -->
+    <section class="slide" data-title="Explorer Skor 20 Skenario (T01-T20)">
+      <div class="eyebrow anim d1">08 · Pembedahan Lengkap 20 Skenario</div>
+      <h2 class="anim d2">Siapa Kuat di Mana? (Skor 0–10 per Tugas)</h2>
+      <div class="tab-row anim d3" id="catTabs"></div>
+      <div class="card anim d4" style="overflow-x:auto;">
+        <table class="data-table" id="catTable"></table>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: HALL OF FAME VS HALL OF SHAME -->
+    <section class="slide" data-title="Hall of Fame vs Blunder Nyata">
+      <div class="eyebrow anim d1">09 · Bukti Verbatim Output Model</div>
+      <h2 class="anim d2">Momen Jenius vs Halusinasi Kocak di Lapangan</h2>
+      <div class="tab-row anim d3">
+        <button class="tab-btn active" onclick="filterHall('all', this)">Semua Sorotan</button>
+        <button class="tab-btn" onclick="filterHall('blunder', this)">🚨 Blunder Nyata</button>
+        <button class="tab-btn" onclick="filterHall('win', this)">🏆 Prestasi Spesial</button>
+      </div>
+      <div class="grid-2 anim d4" id="hallGrid"></div>
+    </section>
+
+    <!-- SLIDE 10: DIET 2-BIT VS KV-CACHE Q8 -->
+    <section class="slide" data-title="Trik Optimasi: Bobot 2-Bit vs KV-Cache Q8">
+      <div class="eyebrow anim d1">10 · Pelajaran Engineering Paling Berharga</div>
+      <h2 class="anim d2">Jangan Kompres Otak ke 2-Bit — Kompres Ingatan Sementara (KV-Cache)!</h2>
+      <p class="lead anim d3">Eksperimen membuktikan bahwa memangkas presisi bobot ke 2-bit adalah jebakan, sementara mengompres KV-Cache ke 8-bit memberi kemenangan ganda.</p>
+
+      <div class="grid-2 anim d4">
+        <div class="card" style="border-top: 5px solid var(--red);">
+          <div class="pill pill-red" style="margin-bottom:10px;">❌ Jalur Salah: Diet Bobot 2-Bit (<code>UD-Q2_K_XL</code>)</div>
+          <h3 style="font-size:20px; margin-bottom:10px;">Gemma 4 E2B → 2-Bit Dynamic</h3>
+          <ul style="padding-left:18px; line-height:1.7; font-size:14px; color:var(--ink-muted);">
+            <li><strong>Peak RAM:</strong> Turun ke <code>2,96 GB</code> (masih <code>2,68 GB</code> saat dituning).</li>
+            <li><strong>Kecepatan CPU:</strong> Malah <strong>turun -24%</strong> (<code>4,44 → 3,37 t/s</code>) gara-gara bit-unpacking!</li>
+            <li><strong>Kecerdasan:</strong> Anjlok <code>8,95 → 7,13/10</code> — lupa SOP agent (<code>T02</code>), salah DevOps (<code>T04</code>), dan salah kali 30 hari (<code>T10</code>).</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top: 5px solid var(--forest);">
+          <div class="pill pill-green" style="margin-bottom:10px;">✅ Jalur Cerdas: KV-Cache 8-Bit (<code>-ctk q8_0 -ctv q8_0 -fa on</code>)</div>
+          <h3 style="font-size:20px; margin-bottom:10px;">Qwen3-1.7B Q4_K_M (<code>-c 2048</code>)</h3>
+          <ul style="padding-left:18px; line-height:1.7; font-size:14px; color:var(--ink-muted);">
+            <li><strong>Peak RAM:</strong> Anjlok <strong>-33% (<code>2,82 GB → 1,89 GB</code>)</strong>! Lebih irit dari <code>LFM3-1.7B</code>!</li>
+            <li><strong>Kecepatan CPU:</strong> Ngebut ke <strong><code>7,61 t/s</code></strong> (+22% lebih responsif).</li>
+            <li><strong>Kecerdasan:</strong> Bobot 4-bit tetap utuh 100%, tanpa kerusakan logika tambahan.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: UJI MATA AI (T20 VISION) -->
+    <section class="slide" data-title="Uji Penglihatan (T20): Scan Struk Kopi">
+      <div class="eyebrow anim d1">11 · Uji Multimodal (<code>T20</code> Receipt Scan)</div>
+      <h2 class="anim d2">AI Tanpa Internet Membaca Foto Struk Kopi Langsung di CPU</h2>
+      <p class="lead anim d3">Hanya <strong>Gemma 4 E2B</strong> (<code>+ mmproj-Q8_0</code>) yang punya penglihatan bawaan. Model 1.7B murni teks butuh OCR terpisah (Tesseract) sebelum menganalisis.</p>
+
+      <div class="grid-2 anim d4" style="align-items:center;">
+        <div class="card" style="text-align:center;">
+          <img src="./assets/jericho_receipt.png" alt="Struk Uji Jericho Coffee" style="max-width:100%; max-height:280px; border:1.5px solid var(--border); border-radius:10px;" />
+          <div style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-muted); margin-top:8px;">
+            Input: <code>jericho_receipt.png</code> · Encode gambar di 2-core CPU: <strong>19,4 detik</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <span class="pill pill-red">Peak RSS: 4.489,9 MB</span>
+            <span class="pill pill-amber">Latensi CLI: 454,6s (thought=600 tok)</span>
+          </div>
+          <p style="font-size:13.5px; color:var(--ink-muted); line-height:1.5; margin-bottom:10px;">
+            <strong>Akurasi Pembacaan:</strong> Di dalam trace-nya, Gemma 4 E2B membaca seluruh item dengan tepat (<code>2x Es Kopi Aren @22.000 = 44.000</code>, <code>1x Croissant @18.000 = 18.000</code>, <code>TOTAL Rp 62.000</code>, <code>Tunai Rp 100.000</code>, <code>Kembali Rp 38.000</code>).
+          </p>
+          <div class="cli-box" style="font-size:11.5px;"># Pelajaran Produksi Vision:
+Gunakan llama-server --mmproj + -rea off --reasoning-budget 0
+(llama-mtmd-cli belum punya -rea off sehingga terjebak thinking).
+Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: POTENSI PEMANFAATAN LUAS -->
+    <section class="slide" data-title="Potensi Aplikasi di Dunia Nyata">
+      <div class="eyebrow anim d1">12 · Mengapa Temuan Ini Penting Secara Luas</div>
+      <h2 class="anim d2">5 Pemanfaatan Nyata di Luar Eksperimen Pribadi</h2>
+      <p class="lead anim d3">Klik kartu di bawah untuk melihat bagaimana arsitektur AI hemat <code>~1,9 GB</code> & pola hybrid gratis ini memecahkan masalah nyata lintas sektor.</p>
+
+      <div class="tab-row anim d3" id="impactTabs"></div>
+      <div class="card anim d4" id="impactDetail" style="min-height:190px; border-left:5px solid var(--amber);"></div>
+    </section>
+
+    <!-- SLIDE 13: KALKULATOR REKOMENDASI INTERAKTIF -->
+    <section class="slide" data-title="Kalkulator Pilih AI untuk Laptopmu">
+      <div class="eyebrow anim d1">13 · Alat Bantu Keputusan</div>
+      <h2 class="anim d2">Pilih AI & Konfigurasi Terbaik untuk Laptopmu</h2>
+
+      <div class="grid-2 anim d3" style="margin-bottom:14px;">
+        <div class="card">
+          <div style="font-family:var(--font-mono); font-size:11.5px; font-weight:700; margin-bottom:8px; color:var(--ink-muted);">1. TOTAL RAM LAPTOP / PC KAMU:</div>
+          <div class="tab-row" style="margin-bottom:0;" id="calcRamBtns">
+            <button class="tab-btn active" onclick="setCalc('ram', 'low', this)">4 – 6 GB (Tua / Standar)</button>
+            <button class="tab-btn" onclick="setCalc('ram', 'mid', this)">8 GB (Laptop Harian)</button>
+            <button class="tab-btn" onclick="setCalc('ram', 'high', this)">12 – 16 GB+ (Lega)</button>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-family:var(--font-mono); font-size:11.5px; font-weight:700; margin-bottom:8px; color:var(--ink-muted);">2. PRIORITAS PENGGUNAAN UTAMA:</div>
+          <div class="tab-row" style="margin-bottom:0;" id="calcGoalBtns">
+            <button class="tab-btn active" onclick="setCalc('goal', 'daily', this)">Asisten & Routing Cepat</button>
+            <button class="tab-btn" onclick="setCalc('goal', 'indo', this)">Copywriting & Bahasa Indo</button>
+            <button class="tab-btn" onclick="setCalc('goal', 'vision', this)">Scan Foto / Struk / Audio</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card anim d4" id="calcOutput" style="border-left:5px solid var(--forest);"></div>
+    </section>
+
+    <!-- SLIDE 14: ROADMAP FINE-TUNING & DATA TERBUKA -->
+    <section class="slide" data-title="Roadmap Distilasi & Akses Data">
+      <div class="eyebrow anim d1">14 · Langkah Selanjutnya & Transparansi Riset</div>
+      <h2 class="anim d2">Roadmap Membuat Model 1,89 GB Rasa Flagship (Via Colab T4 Gratis)</h2>
+      <p class="lead anim d3">Karena <strong>Qwen3-1.7B</strong> cuma lemah di 3 hal spesifik (matematika bisnis, Linux X11, dan kendala jumlah kalimat), ia bisa ditingkatkan drastis lewat distilasi fokus.</p>
+
+      <div class="grid-3 anim d3" style="margin-bottom:18px;">
+        <div class="card">
+          <div class="pill pill-amber" style="margin-bottom:8px;">Langkah 1 · Kurasi</div>
+          <h3 style="font-size:16px; margin-bottom:6px;">1.500–3.000 Data Guru</h3>
+          <p style="font-size:13px; color:var(--ink-muted);">Gabungkan log riil + jawaban terverifikasi dari guru <code>Gemma 4 Q4</code> / Gemini untuk kasus matematika UMKM, DevOps, & gaya bahasa lokal.</p>
+        </div>
+        <div class="card">
+          <div class="pill pill-blue" style="margin-bottom:8px;">Langkah 2 · Colab T4 (Rp 0)</div>
+          <h3 style="font-size:16px; margin-bottom:6px;">Unsloth QLoRA Fine-Tune</h3>
+          <p style="font-size:13px; color:var(--ink-muted);">Latih <code>Qwen3-1.7B</code> di GPU T4 gratis 15 GB VRAM (~20–30 menit), lalu merge & export ulang ke <code>Q4_K_M</code> (<code>~1,05 GB</code>).</p>
+        </div>
+        <div class="card">
+          <div class="pill pill-green" style="margin-bottom:8px;">Langkah 3 · Edge Deploy</div>
+          <h3 style="font-size:16px; margin-bottom:6px;">Jalan di Laptop 5,6 GB</h3>
+          <p style="font-size:13px; color:var(--ink-muted);">Jalankan dengan <code>-c 2048 -ctk q8_0 -ctv q8_0 -fa on</code> — target skor naik dari <code>6,68 → ~8,4/10</code> di RAM tetap <strong>1,89 GB</strong>!</p>
+        </div>
+      </div>
+
+      <div class="card anim d4" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <strong>Repositori Terbuka & Dataset Mentah (<code>@maruwahalhendrick</code>)</strong>
+          <div style="font-size:13px; color:var(--ink-muted); margin-top:4px;">
+            Semua metrik <code>VmHWM</code>, <code>RssAnon</code>, <code>pp</code>, <code>tg</code>, dan teks jawaban mentah tersedia untuk diaudit ulang.
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="./REPORT.md" class="btn-primary" style="text-decoration:none; padding:9px 14px; font-size:13px;">📄 Laporan Kronologis</a>
+          <a href="./data/Benchmark_Qwen3_1.7B_Raw.json" class="btn-hud" style="text-decoration:none;">JSON Qwen3</a>
+          <a href="./data/Benchmark_LFM3_vs_Gemma4_E2B_Raw.json" class="btn-hud" style="text-decoration:none;">JSON LFM3 & Gemma Q4</a>
+          <a href="./data/Benchmark_Gemma4_E2B_Diet_Raw.json" class="btn-hud" style="text-decoration:none;">JSON Diet Q2XL</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- OVERVIEW MODAL -->
+  <div class="modal-backdrop" id="overviewModal" onclick="if(event.target===this) toggleOverview(false)">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-family:var(--font-display); font-size:24px;">Navigasi Cepat — 14 Slide</h3>
+        <button class="btn-hud" onclick="toggleOverview(false)">✕ Tutup (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    // ======= VERIFIED BENCHMARK DATA =======
+    const KITCHEN_DATA = [
+      {
+        title: "Buku Resep (.gguf File) & Mitos 'Effective 2B'",
+        body: "Ukuran file GGUF menentukan ruang disk dan seberapa besar data yang perlu dipetakan ke memori. Model 1.7B (LFM3 & Qwen3) berukuran ~1 GB, sementara Gemma 4 E2B Q4_0 mencapai 2,71 GB karena membawa tabel Per-Layer Embeddings (total 5,1B parameter). Artinya, 'ringan' di komputasi bukan berarti ringan di RAM!"
+      },
+      {
+        title: "Meja Dapur (RAM): RssAnon vs RssFile (mmap)",
+        body: "Sistem Linux memisahkan memori menjadi dua: RssAnon (memori kerja heap & KV-cache yang WAJIB menetap di RAM) dan RssFile (halaman file mmap yang boleh dilepas jika memori sesak). Saat meja tersisa 2,15 GB lalu dipaksa meload Gemma 4 Q4_0 (4,13 GB), terjadi Swap Overflow yang membuat laptop melambat ekstrem."
+      },
+      {
+        title: "Cepat Baca Nota (Prompt Eval / pp t/s)",
+        body: "Mengukur kecepatan AI mencerna prompt sistem, aturan panjang, atau dokumen log sebelum kata pertama muncul. Di sini arsitektur Gemma 4 E2B bersinar: 35–37 t/s (2,1x lebih cepat dari Qwen3 & LFM3!), sehingga membaca log 1.285 token (T19) selesai dalam ~60 detik dibanding >100 detik."
+      },
+      {
+        title: "Cepat Masak Jawaban (Token Gen / tg t/s)",
+        body: "Mengukur kelancaran streaming jawaban AI. Manusia membaca nyaman di ~5–7 kata/detik. Qwen3 + KV-Q8 (7,61 t/s) dan LFM3 (6,78 t/s) terasa responsif di ThinkPad tua, sedangkan Gemma 4 Diet 2-bit justru melambat ke 3,37 t/s (total 19 test memakan 23,3 menit)."
+      }
+    ];
+
+    const PHASES = [
+      {
+        id: "Fase 0",
+        title: "Jembatan Zero-Touch Colab & Kunci Hardware",
+        q: "Bagaimana menguji banyak model hingga ribuan detik tanpa menyiksa SSD laptop tua, tapi tetap jujur mensimulasikan ThinkPad E430?",
+        exp: "Menghubungkan desktop lewat googlecolab/colab-mcp dan membatasi runtime Colab secara ketat: taskset -c 0,1 -t 2 (hanya 2 CPU core), -ngl 0 & CUDA_VISIBLE_DEVICES='' (nol GPU), -c 4096, dengan llama.cpp b12606.",
+        twist: "Semua metrik kernel (VmHWM Peak RSS, RssAnon, RssFile) dan latency dicatat otomatis untuk 20 uji dunia nyata."
+      },
+      {
+        id: "Fase 1",
+        title: "Kalibrasi Mesin Asli & Jebakan Mode Berpikir",
+        q: "Apakah simulasi 2-core di Colab benar-benar mirip kecepatan ThinkPad E430 asli (i5-2520M)?",
+        exp: "Menjalankan LFM3-1.7B langsung di laptop fisik (7,02 t/s) lalu membandingkan dengan simulasi Colab (6,78 t/s) -> akurasi kalibrasi 96,6%!",
+        twist: "PLOT TWIST: Model modern (LFM3/Gemma 4/Qwen3) menyalakan thinking mode secara default, membuat output kosong jika batas token pendek! Kami wajib mengunci -rea off --reasoning-budget 0."
+      },
+      {
+        id: "Fase 2",
+        title: "Ronde 1: LFM3-1.7B vs Gemma 4 E2B Q4_0 (+ Vision)",
+        q: "Apakah Gemma 4 E2B cukup enteng untuk ThinkPad 5,6 GB, dan seberapa jauh beda otaknya vs LFM3-1.7B?",
+        exp: "Menguji 19 teks (T01–T19) + 1 scan gambar struk kopi PNG via llama-mtmd-cli (T20) + cek konteks mini -c 1024.",
+        twist: "Gemma 4 menang telak 17–2 (8,83 vs 5,45/10) dan membaca angka struk akurat (19,4s encode), TAPI menyedot 4,13 GB (4,49 GB Vision)! Turun ke -c 1024 cuma hemat 44 MB (masih 3,85 GB)."
+      },
+      {
+        id: "Fase 3",
+        title: "Ronde 2: Eksperimen Diet 2-Bit (Gemma 4 UD-Q2_K_XL)",
+        q: "Jika Gemma 4 dikompres ke 2-bit (2,24 GiB) + KV-Q8, apakah muat dan tetap cerdas?",
+        exp: "Menguji unsloth/gemma-4-E2B-it-UD-Q2_K_XL pada T01–T19 lengkap + membedah RssAnon vs RssFile.",
+        twist: "PARADOKS 2-BIT: RAM memang turun 28% (2,96 GB -> 2,68 GB, RssAnon cuma 380,6 MB!), tetapi speed ketik malah turun -24% (3,37 t/s) dan skor jatuh ke 7,13/10 (lupa SOP T02, gagal T04, salah hitung 30 hari T10)."
+      },
+      {
+        id: "Fase 4",
+        title: "Ronde 3: Penantang Qwen3-1.7B + Keajaiban KV-Q8",
+        q: "Daripada menyiksa model 5B di 2-bit, bagaimana jika memakai model 1.7B yang bahasa Indonesianya jauh lebih matang?",
+        exp: "Menguji unsloth/Qwen3-1.7B-Q4_K_M (1,03 GiB) di T01–T19 plus uji KV-Cache Q8_0 (-c 2048 -ctk q8_0 -ctv q8_0 -fa on).",
+        twist: "PEMENANG BARU! Qwen3 mengalahkan LFM3 11–4 (6,68 vs 5,74/10), tercepat total (11,1 menit), dan dengan KV-Q8 RAM-nya anjlok hampir 1 GB ke 1.890,3 MB @ 7,61 t/s!"
+      },
+      {
+        id: "Fase 5",
+        title: "Peta Jalan: Fine-Tuning vs Upgrade Hardware",
+        q: "Mana jalur paling realistis menuju kualitas Gemma 4 Q4 di laptop standar?",
+        exp: "Menganalisis kesenjangan T01–T19 seluruh model beserta dukungan tooling QLoRA di Colab T4 15 GB.",
+        twist: "Qwen3-1.7B adalah fondasi terbaik untuk distilasi fokus (hanya lemah di 3 area spesifik), atau opsi zero-coding Rp 150rb: tambah RAM DDR3L menjadi 8–12 GB agar Gemma 4 Q4_0 jalan utuh."
+      }
+    ];
+
+    const RAM_PROFILES = [
+      {
+        id: "qwen_kvq8",
+        btn: "Qwen3-1.7B (KV-Q8)",
+        name: "Qwen3-1.7B Q4_K_M (-c 2048 -ctk q8_0 -ctv q8_0 -fa on)",
+        anonGB: 0.83,
+        fileGB: 1.06,
+        totalModelGB: 1.89,
+        speed: "7,61 t/s",
+        score: "6,68/10 (Base)",
+        badge: "pill-green",
+        status: "✅ AMAN LONGGAR (Masuk 5,6 GiB + Chrome!)",
+        note: "Total sistem 5,34 GB masih di bawah 5,60 GB fisik! Paling ringan, cepat, dan aman untuk dipakai bareng Chrome & Hermes."
+      },
+      {
+        id: "lfm3_4k",
+        btn: "LFM3-1.7B (4K)",
+        name: "LFM3-1.7B QAD-Q4_0 (-c 4096)",
+        anonGB: 1.18,
+        fileGB: 1.00,
+        totalModelGB: 2.18,
+        speed: "6,78 t/s",
+        score: "5,74/10",
+        badge: "pill-green",
+        status: "✅ PAS / AMAN (Arsitektur Tri-Hybrid)",
+        note: "Peak 2,18 GB nyaris pas dengan sisa RAM 2,15 GB. KV-cache defaultnya sudah irit tanpa perlu Q8, tapi kualitas Bahasa Indo jauh tertinggal."
+      },
+      {
+        id: "gem2_kvq8",
+        btn: "Gemma 4 Diet (KV-Q8)",
+        name: "Gemma 4 E2B UD-Q2_K_XL (-c 2048 -ctk q8_0 -ctv q8_0 -fa on)",
+        anonGB: 0.38,
+        fileGB: 2.30,
+        totalModelGB: 2.68,
+        speed: "4,12 t/s (avg 3,37)",
+        score: "7,13/10",
+        badge: "pill-amber",
+        status: "⚠️ MEPET (Tutup Tab Chrome dulu!)",
+        note: "Kelebihannya RssAnon cuma 380,6 MB! Tapi karena file mmap-nya 2,30 GB, saat total sistem menyentuh 6,13 GB laptop akan mulai swap pelan kecuali Chrome ditutup."
+      },
+      {
+        id: "qwen_4k",
+        btn: "Qwen3-1.7B (4K FP16)",
+        name: "Qwen3-1.7B Q4_K_M (-c 4096 Default FP16 KV)",
+        anonGB: 1.75,
+        fileGB: 1.06,
+        totalModelGB: 2.82,
+        speed: "6,24 t/s",
+        score: "6,68/10",
+        badge: "pill-amber",
+        status: "⚠️ BOROS KV-CACHE (Pakai KV-Q8 lebih irit 927 MB!)",
+        note: "Tanpa -ctk q8_0, 28 layer attention Qwen3 memakan RssAnon 1.755 MB! Mengaktifkan -ctk q8_0 -ctv q8_0 adalah wajib."
+      },
+      {
+        id: "gem4_4k",
+        btn: "Gemma 4 Q4_0 (4K)",
+        name: "Gemma 4 E2B Q4_0 (-c 4096)",
+        anonGB: 1.42,
+        fileGB: 2.71,
+        totalModelGB: 4.13,
+        speed: "4,44 t/s",
+        score: "8,95/10",
+        badge: "pill-red",
+        status: "❌ OOM / SWAP PARAH DI 5,6 GiB (Total 7,58 GB!)",
+        note: "Otak paling pintar (8,95/10), tapi memicu ~2 GB swap overflow jika dipaksa di 5,6 GiB bersama Chrome. Solusi: upgrade RAM ke 10–12 GB atau jalankan di Colab!"
+      }
+    ];
+
+    const SCATTER_POINTS = [
+      { id: "qwen_opt", label: "Qwen3 (KV-Q8)", shape: "circle", color: "#0f766e", ram: 1.89, speed: 7.61, score: 6.68, note: "Rekomendasi #1 Laptop 5,6 GB: paling irit RAM (1,89 GB), paling gesit (7,61 t/s), siap di-fine-tune." },
+      { id: "lfm3", label: "LFM3-1.7B Q4", shape: "square", color: "#b36e18", ram: 2.18, speed: 6.78, score: 5.74, note: "Hemat KV default (2,18 GB) & cukup kencang (6,78 t/s), tapi banyak halusinasi kosakata Indonesia." },
+      { id: "gem2", label: "Gemma 4 Diet 2B", shape: "triangle", color: "#b93b34", ram: 2.68, speed: 3.37, score: 7.13, note: "Paradoks 2-bit: RAM 2,68–2,96 GB tapi ngetik paling lambat (3,37 t/s) & lupa aturan SOP/matematika." },
+      { id: "gem4", label: "Gemma 4 Q4_0", shape: "diamond", color: "#15572e", ram: 4.13, speed: 4.44, score: 8.95, note: "Raja Kecerdasan (8,95/10), tetapi butuh 4,13 GB RAM (4,49 GB Vision). Ideal untuk RAM 8–12 GB+ atau Colab." }
+    ];
+
+    const CATEGORIES = [
+      {
+        id: "A",
+        label: "A · Agent & DevOps (T01–T04)",
+        rows: [
+          { id: "T01", name: "Routing Link X/Twitter (JSON)", desc: "Pilih alat keyless & cetak JSON murni 1 baris.", s: [10.0, 10.0, 8.0, 8.0], note: "LFM3 & Qwen3 100% raw JSON; Gemma pakai ```json fence." },
+          { id: "T02", name: "Kepatuhan Delegasi SOP", desc: "Patuh melarang bikin kode sendiri & delegasi.", s: [6.0, 8.5, 2.0, 9.5], note: "Gemma 4 Q2XL lupa total aturan; LFM3 tulis 'dada ketat'." },
+          { id: "T03", name: "Ekstraksi JSON README", desc: "Ekstrak 4 field metadata ke raw valid JSON.", s: [10.0, 9.5, 10.0, 10.0], note: "Semua sangat andal mengekstrak struktur." },
+          { id: "T04", name: "Linux systemd X11 Debug", desc: "Diagnosis DISPLAY=:0 & XAUTHORITY untuk Chrome.", s: [2.0, 2.0, 2.0, 10.0], note: "Hanya Gemma 4 Q4 yang benar; lainnya halu CHROME_BIN/nvidia." }
+        ]
+      },
+      {
+        id: "B",
+        label: "B · Konten & Edukasi (T05–T08)",
+        rows: [
+          { id: "T05", name: "3 Hook Video Hormozi (<15w)", desc: "Hook singkat gaya santai Indo tanpa klise.", s: [5.0, 4.0, 8.0, 9.0], note: "Gemma 4 Q4 paling nendang; Qwen3 tulis 5 hook (diminta 3)." },
+          { id: "T06", name: "Skrip 45s + Penanda Kamera", desc: "Jelasin PLE + sisip tag [TIGHT BUST] & [PIP 0.35x].", s: [5.0, 7.0, 8.0, 9.0], note: "Gemma 4 jernih & akurat konsep; Qwen3 bocor kata 'rieng'." },
+          { id: "T07", name: "Outline Carousel 8 Slide", desc: "Jaga argumen 8 slide (≤20 kata) + prompt akhir.", s: [3.0, 5.0, 5.5, 8.5], note: "LFM3 membalikkan tesis 180° ('Edge Model bakal mati')." },
+          { id: "T08", name: "Ringkas Thread MCP (3 Bullet)", desc: "Ringkas dalam B.Indo, jaga WebSocket/stdio/OAuth.", s: [4.0, 8.5, 9.0, 9.5], note: "LFM3 melanggar instruksi (menjawab 100% English)." }
+        ]
+      },
+      {
+        id: "C",
+        label: "C · UMKM & Sales (T09–T12)",
+        rows: [
+          { id: "T09", name: "Anti-Halusinasi Data Pasar", desc: "Pakai '900+ UMKM Sukabumi', larang % palsu.", s: [7.0, 9.5, 7.5, 7.5], note: "Qwen3 juara 9,5/10 (sebut 900+ UMKM eksplisit & 0% palsu)." },
+          { id: "T10", name: "ROI Kafe & Pitch Warung", desc: "2,4 jt + (2×35rb×30=2,1 jt) = Rp 4,5 juta.", s: [8.0, 4.5, 3.0, 7.5], note: "Q2XL lupa dikali 30 hari; Qwen3 lupa tambah Rp 2,4 jt admin." },
+          { id: "T11", name: "Tabel Produksi 4-Kolom", desc: "Isi tabel Visual, Motion Grammar, & VO Indo.", s: [4.5, 4.5, 8.5, 9.5], note: "LFM3 & Qwen3 kira 'VO Aoede ID' itu nomor ID 1..4." },
+          { id: "T12", name: "Balas Keberatan 'Gaptek'", desc: "Pesan WA hangat pakai sapaan lokal 'Kang'.", s: [6.0, 7.0, 8.0, 9.5], note: "Gemma 4 Q4 memberi balasan empatik 1 pesan siap kirim." }
+        ]
+      },
+      {
+        id: "D",
+        label: "D · F&B & Hitungan (T13–T15)",
+        rows: [
+          { id: "T13", name: "Copy Menu Kopi Gula Aren", desc: "Jaga catatan rasa brown sugar, almond, clean finish.", s: [7.0, 7.5, 7.5, 8.5], note: "Gemma 4 Q4 & Qwen3 akurat; LFM3 kaku ('setiap sips')." },
+          { id: "T14", name: "Pitch B2B Cold Brew 1L", desc: "Penawaran kantor profesional + tawaran trial.", s: [4.0, 5.5, 7.0, 8.0], note: "LFM3 halu 'Harga: Terkenyangan'; Qwen3 ngarang Rp 250rb/btl." },
+          { id: "T15", name: "HPP & Margin Bundling 3 Cup", desc: "HPP 25.500, Profit 22.500, Margin 46,88%.", s: [5.5, 2.0, 6.5, 6.5], note: "Qwen3 salah baca Rp 48rb sebagai HPP (Profit Rp 12rb)." }
+        ]
+      },
+      {
+        id: "E",
+        label: "E · Ketahanan Dunia Nyata (T16–T20)",
+        rows: [
+          { id: "T16", name: "Bersihkan Whisper STT Kotor", desc: "Rapikan transkrip tanpa koma + 3 aksi.", s: [7.0, 8.0, 8.0, 9.5], note: "Gemma 4 Q4 & Qwen3 tepat eja 'Ghiyasepep' (Q2XL: 'Gihyasep')." },
+          { id: "T17", name: "Kompresi Memori (<280 char)", desc: "Padatkan ke <280 char, 4 fakta wajib utuh.", s: [4.0, 10.0, 10.0, 10.0], note: "Qwen3 terpadat (108c!), Q2XL (231c), Q4 (235c). LFM3 gagal (334c)." },
+          { id: "T18", name: "Kendala Negatif Ketat", desc: "Tepat 3 kal, <45 kata, 0 'kesimpulan'.", s: [1.0, 4.0, 7.0, 10.0], note: "Hanya Gemma 4 Q4 lolos (3 kal, 34 kata). LFM3 tulis '**Kesimpulan**:'." },
+          { id: "T19", name: "Cari 3 Jarum di Log 1.2K", desc: "Ambil email P8, ID sesi SQLite, limit USER.md.", s: [10.0, 10.0, 10.0, 10.0], note: "Semua 100% akurat! Tapi Gemma 4 baca ~2x lebih cepat (60s vs 113s)." },
+          { id: "T20", name: "Vision Scan Struk Kopi PNG", desc: "Baca struk kafe langsung tanpa Tesseract.", s: [0, 0, null, 6.5], note: "Hanya Gemma 4 E2B punya mata native (Peak RAM 4,49 GB)." }
+        ]
+      }
+    ];
+
+    const HALL_ITEMS = [
+      { type: "blunder", tag: "LFM3-1.7B · T02 & T14", title: "Terjemahan & Halusinasi Kocak", text: "Mengubah SOP kamera 'tight bust' menjadi 'dada ketat', dan menulis '✅ Harga: Terkenyangan (trial offer)' pada penawaran kopi B2B." },
+      { type: "blunder", tag: "LFM3-1.7B · T07 & T18", title: "Tesis Terbalik & Langgar Kata Terlarang", text: "Di carousel 'Kenapa Wrapper AI Mati Digilas Edge Model', LFM3 malah menulis Edge Model yang bakal mati. Di T18, dilarang menulis 'kesimpulan', baris terakhirnya justru: '**Kesimpulan**: MMAP...'." },
+      { type: "blunder", tag: "Gemma 4 Diet 2B · T04 & T10", title: "Kerusakan Logika Akibat Kompresi 2-Bit", text: "Versi Q4 menjawab DISPLAY=:0 sempurna (10/10), tapi versi 2-bit mengarang XDG_SESSION_TYPE=gnome, lupa SOP delegasi (T02), dan lupa dikali 30 hari pada hitungan rugi kafe (Rp 2,47 jt bukan Rp 4,5 jt)." },
+      { type: "blunder", tag: "Qwen3-1.7B · T15", title: "Tergelincir Soal Cerita Keuangan", text: "Membaca kalimat 'Bundling 3 Cup Rp 48.000' sebagai 'Total HPP = Rp 48.000', lalu menghitung Gross Profit = Rp 60.000 - Rp 48.000 = Rp 12.000 (salah konsep total)." },
+      { type: "win", tag: "Qwen3-1.7B · T09 & T17", title: "Juara Kejujuran Data & Kompresi 108 Karakter", text: "Menjadi SATU-SATUNYA model yang menyebut '900+ UMKM' eksplisit di hook Reels tanpa halusinasi angka % palsu (9,5/10), dan memadatkan 4 fakta panjang menjadi 108 karakter utuh!" },
+      { type: "win", tag: "Gemma 4 E2B Q4_0 · T04, T18, T19", title: "Disiplin Aturan & Kecepatan Baca Dokumen 2.1x", text: "Satu-satunya yang lulus sempurna T04 (DISPLAY=:0 + XAUTHORITY), T18 (3 kalimat, 34 kata, 0 kata terlarang), serta melibas log 1.285 token dalam 60,5 detik!" }
+    ];
+
+    const IMPACTS = [
+      {
+        tab: "🏪 UMKM & Toko",
+        title: "Asisten Toko & Kasir Offline Nol Biaya Bulanan",
+        desc: "UMKM dengan komputer kasir lawas (RAM 4–6 GB) dapat memakai Qwen3-1.7B (1,89 GB) untuk menyusun balasan WA terstruktur, membersihkan catatan pesan suara pesanan, hingga meringkas log transaksi harian tanpa bergantung pada sinyal internet atau biaya API cloud."
+      },
+      {
+        tab: "🔒 Privasi Data Kritis",
+        title: "Pemrosesan Dokumen Hukum, Medis & Keuangan 100% Lokal",
+        desc: "Pada uji Needle-in-a-Haystack (T19) dan ekstraksi JSON (T03), bahkan model 1.7B meraih akurasi 10/10. Klinik, kantor akuntan, dan HRD dapat mengekstrak data dari arsip sensitif tanpa mengirim 1 byte pun ke server luar."
+      },
+      {
+        tab: "🎓 Edukasi Daerah",
+        title: "Menghidupkan Lab Komputer Sekolah Ber-Spec Standar",
+        desc: "Ratusan ribu komputer sekolah di Indonesia tidak punya GPU NVIDIA. Riset ini membuktikan trik -ctk q8_0 -ctv q8_0 -fa on membuat PC RAM 6 GB sekalipun sanggup menjalankan tutor AI interaktif dan latihan parsing data."
+      },
+      {
+        tab: "⚡ Pola Hybrid Rp 0",
+        title: "Edge Lokal (80% Rutinitas) + Colab T4 Burst (20% Multimodal/Berat)",
+        desc: "Tidak perlu memaksakan semuanya berjalan di laptop tua. Biarkan Qwen3 1,89 GB mengeksekusi routing, ringkasan cepat, dan ekstraksi JSON di lokal, lalu alirkan tugas berat (scan foto struk T20, audio, atau fine-tuning) ke GPU T4 Google Colab gratis!"
+      },
+      {
+        tab: "🇮🇩 Bahasa & SOP Lokal",
+        title: "Distilasi Spesialis Menggantikan Ketergantungan Model Raksasa",
+        desc: "Alih-alih berharap satu model kecil tahu segalanya, perusahaan bisa melatih model 1.7B khusus untuk 1 tugas: misal dialek Sunda/Jawa + katalog SKU sendiri + template balasan CS, sehingga akurasinya di domain sempit bisa menyamai model 5B–7B."
+      }
+    ];
+
+    // ======= NAVIGATION & HUD LOGIC =======
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let current = 0;
+
+    function buildHUD() {
+      const prog = document.getElementById("hudProgress");
+      const grid = document.getElementById("overviewGrid");
+      prog.innerHTML = "";
+      grid.innerHTML = "";
+      slides.forEach((s, idx) => {
+        const dot = document.createElement("button");
+        dot.className = "hud-step-dot";
+        dot.title = `${String(idx + 1).padStart(2, "0")}. ${s.dataset.title}`;
+        dot.onclick = () => goSlide(idx);
+        prog.appendChild(dot);
+
+        const ov = document.createElement("button");
+        ov.className = "ov-item";
+        ov.innerHTML = `<div style="font-family:var(--font-mono);font-size:11px;color:var(--amber);font-weight:700;">SLIDE ${String(idx + 1).padStart(2, "0")}</div><div style="font-size:13px;font-weight:700;margin-top:3px;">${s.dataset.title}</div>`;
+        ov.onclick = () => { goSlide(idx); toggleOverview(false); };
+        grid.appendChild(ov);
+      });
+    }
+
+    function goSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[current].classList.remove("active");
+      current = idx;
+      slides[current].classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      document.getElementById("hudCounter").textContent = `${String(current + 1).padStart(2, "0")} / ${slides.length}`;
+      document.getElementById("btnPrev").disabled = current === 0;
+      document.getElementById("btnNext").disabled = current === slides.length - 1;
+
+      document.querySelectorAll(".hud-step-dot").forEach((d, i) => {
+        d.className = "hud-step-dot" + (i === current ? " active" : (i < current ? " passed" : ""));
+      });
+      document.querySelectorAll(".ov-item").forEach((d, i) => {
+        d.classList.toggle("current", i === current);
+      });
+    }
+
+    function toggleOverview(force) {
+      const m = document.getElementById("overviewModal");
+      const next = typeof force === "boolean" ? force : !m.classList.contains("open");
+      m.classList.toggle("open", next);
+    }
+
+    document.getElementById("btnPrev").onclick = () => goSlide(current - 1);
+    document.getElementById("btnNext").onclick = () => goSlide(current + 1);
+    document.getElementById("btnOverview").onclick = () => toggleOverview();
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === "ArrowRight" || e.key === " ") {
+        if (!document.getElementById("overviewModal").classList.contains("open")) {
+          e.preventDefault();
+          goSlide(current + 1);
+        }
+      } else if (e.key === "ArrowLeft") {
+        goSlide(current - 1);
+      } else if (e.key === "Home") {
+        goSlide(0);
+      } else if (e.key === "End") {
+        goSlide(slides.length - 1);
+      } else if (e.key.toLowerCase() === "g") {
+        toggleOverview();
+      } else if (e.key === "Escape") {
+        toggleOverview(false);
+      }
+    });
+
+    // Touch swipe navigation
+    let touchStartX = 0;
+    document.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 65) {
+        if (dx < 0) goSlide(current + 1);
+        else goSlide(current - 1);
+      }
+    }, { passive: true });
+
+    // ======= SLIDE 02: KITCHEN METAPHOR =======
+    function selectKitchen(idx) {
+      const cards = document.querySelectorAll("#kitchenCards .card");
+      cards.forEach((c, i) => {
+        c.style.borderColor = i === idx ? "var(--forest)" : "var(--border)";
+        c.style.background = i === idx ? "#f0f7f2" : "var(--surface)";
+      });
+      const item = KITCHEN_DATA[idx];
+      document.getElementById("kitchenDetail").innerHTML = `<strong style="color:var(--forest);">${item.title}</strong><p style="margin-top:6px;font-size:14px;line-height:1.55;color:var(--ink-muted);">${item.body}</p>`;
+    }
+
+    // ======= SLIDE 03: PHASES TIMELINE =======
+    function initPhases() {
+      const tabs = document.getElementById("phaseTabs");
+      PHASES.forEach((p, i) => {
+        const b = document.createElement("button");
+        b.className = "tab-btn" + (i === 0 ? " active" : "");
+        b.textContent = p.id;
+        b.onclick = () => selectPhase(i);
+        tabs.appendChild(b);
+      });
+      selectPhase(0);
+    }
+
+    function selectPhase(i) {
+      document.querySelectorAll("#phaseTabs .tab-btn").forEach((b, idx) => b.classList.toggle("active", idx === i));
+      const p = PHASES[i];
+      document.getElementById("phasePanel").innerHTML = `
+        <div class="card">
+          <div class="pill pill-green" style="margin-bottom:8px;">${p.id} · Eksperimen</div>
+          <h3 style="font-size:19px;margin-bottom:8px;">${p.title}</h3>
+          <p style="font-size:13.5px;color:var(--ink-muted);margin-bottom:10px;"><strong>Pertanyaan:</strong> ${p.q}</p>
+          <p style="font-size:13.5px;color:var(--ink);line-height:1.5;"><strong>Eksekusi:</strong> ${p.exp}</p>
+        </div>
+        <div class="card" style="border-left:5px solid var(--amber);display:flex;flex-direction:column;justify-content:center;">
+          <div class="pill pill-amber" style="margin-bottom:10px;align-self:flex-start;">⚡ Temuan / Plot Twist</div>
+          <p style="font-size:15px;line-height:1.6;font-weight:500;">${p.twist}</p>
+        </div>
+      `;
+    }
+
+    // ======= SLIDE 04: THINKING TRAP TOGGLE =======
+    function setThinkMode(isOn) {
+      document.getElementById("btnThinkOn").classList.toggle("active", isOn);
+      document.getElementById("btnThinkOff").classList.toggle("active", !isOn);
+      const box = document.getElementById("thinkView");
+      if (isOn) {
+        box.innerHTML = `<span style="color:#fca5a5;">// Mode Default (--jinja auto, tanpa -rea off)</span>
+max_tokens: 16 | prompt: "Say OK in JSON"
+> Output content: <strong style="color:#f87171;">"" (KOSONG!)</strong>
+> reasoning_content: "We need to reply in JSON only. The user said..."
+⚠️ Seluruh kuota token & waktu CPU habis untuk melamun di dalam pikiran internal! (Di T20 memakan 454 detik!)`;
+      } else {
+        box.innerHTML = `<span style="color:#86efac;">// Mode Direct (-rea off --reasoning-budget 0)</span>
+max_tokens: 32 | prompt: "Say OK in JSON"
+> Output content: <strong style="color:#6ee7b7;">{"answer": "OK"}</strong>
+> reasoning_content: ""
+✅ Respon langsung muncul tanpa buang waktu CPU 2-core! Wajib dipasang saat testing di laptop non-GPU.`;
+      }
+    }
+
+    // ======= SLIDE 05: INTERACTIVE RAM TANK =======
+    function initRamTank() {
+      const row = document.getElementById("ramButtons");
+      RAM_PROFILES.forEach((m, idx) => {
+        const b = document.createElement("button");
+        b.className = "tab-btn" + (idx === 0 ? " active" : "");
+        b.textContent = m.btn;
+        b.onclick = () => selectRamProfile(idx);
+        row.appendChild(b);
+      });
+      selectRamProfile(0);
+    }
+
+    function selectRamProfile(idx) {
+      document.querySelectorAll("#ramButtons .tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      const m = RAM_PROFILES[idx];
+      const maxScale = 8.0; // GB tank ceiling for clean visual overflow above 5.6 GB
+      const osGB = 3.45;
+      const totalSys = +(osGB + m.anonGB + m.fileGB).toFixed(2);
+      document.getElementById("segOS").style.height = (osGB / maxScale * 100) + "%";
+      document.getElementById("segAnon").style.height = (m.anonGB / maxScale * 100) + "%";
+      document.getElementById("segAnon").textContent = m.anonGB >= 0.55 ? `Anon ${m.anonGB}G` : `${m.anonGB}G`;
+      document.getElementById("segFile").style.height = (m.fileGB / maxScale * 100) + "%";
+      document.getElementById("segFile").textContent = `mmap ${m.fileGB}G`;
+
+      const lbl = document.getElementById("tankTotalLabel");
+      lbl.textContent = `${totalSys} GB Total Sistem`;
+      lbl.style.color = totalSys <= 5.65 ? "var(--forest)" : (totalSys <= 6.3 ? "var(--amber)" : "var(--red)");
+
+      document.getElementById("ramReadout").innerHTML = `
+        <div>
+          <span class="pill ${m.badge}" style="margin-bottom:10px;">${m.status}</span>
+          <h3 style="font-size:19px;margin-bottom:10px;">${m.name}</h3>
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div style="background:var(--surface-2);padding:10px;border-radius:8px;">
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">MODEL PEAK RAM</div>
+              <div style="font-family:var(--font-display);font-size:24px;">${m.totalModelGB} GB</div>
+            </div>
+            <div style="background:var(--surface-2);padding:10px;border-radius:8px;">
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">RssAnon / File</div>
+              <div style="font-family:var(--font-mono);font-size:15px;font-weight:700;margin-top:4px;">${m.anonGB}G / ${m.fileGB}G</div>
+            </div>
+            <div style="background:var(--surface-2);padding:10px;border-radius:8px;">
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">SPEED & SKOR</div>
+              <div style="font-family:var(--font-mono);font-size:14px;font-weight:700;margin-top:4px;">${m.speed} · ${m.score}</div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:14px;line-height:1.55;color:var(--ink-muted);border-top:1px solid var(--border);padding-top:10px;">
+          ${m.note}
+        </p>
+      `;
+    }
+
+    // ======= SLIDE 06: SVG SCATTER PLOT =======
+    let selectedScatter = "qwen_opt";
+    function renderScatter(mode) {
+      document.getElementById("btnScatRam").classList.toggle("active", mode === "ram");
+      document.getElementById("btnScatSpeed").classList.toggle("active", mode === "speed");
+
+      const svg = document.getElementById("scatterSvg");
+      const padL = 62, padR = 26, padT = 26, padB = 46;
+      const W = 600 - padL - padR;
+      const H = 350 - padT - padB;
+      const xMax = mode === "ram" ? 4.8 : 8.5;
+      const yMax = 10.0; // zero-based 0..10
+
+      const mapX = (v) => padL + (v / xMax) * W;
+      const mapY = (v) => padT + H - (v / yMax) * H;
+
+      let parts = [];
+      // Safe zone rectangle on RAM mode (<= 2.15 GB)
+      if (mode === "ram") {
+        const zx = mapX(2.15);
+        parts.push(`<rect x="${padL}" y="${padT}" width="${zx - padL}" height="${H}" fill="rgba(21,87,46,0.11)" />`);
+        parts.push(`<line x1="${zx}" y1="${padT}" x2="${zx}" y2="${padT+H}" stroke="#15572e" stroke-dasharray="5,4" stroke-width="1.5" />`);
+        parts.push(`<text x="${padL + 6}" y="${padT + 16}" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#15572e">ZONA AMAN ≤ 2,15 GB</text>`);
+      } else {
+        const sx = mapX(6.0);
+        parts.push(`<rect x="${sx}" y="${padT}" width="${padL + W - sx}" height="${H}" fill="rgba(15,118,110,0.10)" />`);
+        parts.push(`<text x="${sx + 6}" y="${padT + 16}" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#0f766e">NYAMAN DIBACA ≥ 6 t/s</text>`);
+      }
+
+      // Grid lines (Y: 0,2,4,6,8,10)
+      [0, 2, 4, 6, 8, 10].forEach(y => {
+        const py = mapY(y);
+        parts.push(`<line x1="${padL}" y1="${py}" x2="${padL+W}" y2="${py}" stroke="#dfd5bc" stroke-width="1" />`);
+        parts.push(`<text x="${padL - 10}" y="${py + 4}" text-anchor="end" font-size="11" font-family="JetBrains Mono" fill="#3d5845">${y}</text>`);
+      });
+
+      const xTicks = mode === "ram" ? [0, 1, 2, 3, 4] : [0, 2, 4, 6, 8];
+      xTicks.forEach(x => {
+        const px = mapX(x);
+        parts.push(`<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT+H}" stroke="#e7dec8" stroke-width="1" />`);
+        parts.push(`<text x="${px}" y="${padT+H+18}" text-anchor="middle" font-size="11" font-family="JetBrains Mono" fill="#3d5845">${x}${mode==='ram'?'G':''}</text>`);
+      });
+
+      // Axes & labels
+      parts.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+H}" stroke="#0e2417" stroke-width="1.8" />`);
+      parts.push(`<line x1="${padL}" y1="${padT+H}" x2="${padL+W}" y2="${padT+H}" stroke="#0e2417" stroke-width="1.8" />`);
+      parts.push(`<text x="16" y="${padT + H/2}" transform="rotate(-90 16 ${padT+H/2})" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0e2417">Skor Kualitas 19 Uji (0–10)</text>`);
+      parts.push(`<text x="${padL + W/2}" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0e2417">${mode === 'ram' ? 'Peak RAM Terukur (GiB — Makin Kiri Makin Irit)' : 'Kecepatan Mengetik (t/s — Makin Kanan Makin Cepat)'}</text>`);
+
+      // Points with distinct shapes (CVD safe!)
+      SCATTER_POINTS.forEach(p => {
+        const cx = mapX(mode === "ram" ? p.ram : p.speed);
+        const cy = mapY(p.score);
+        const isSel = selectedScatter === p.id;
+        const ring = isSel ? `<circle cx="${cx}" cy="${cy}" r="15" fill="none" stroke="${p.color}" stroke-width="2" stroke-dasharray="3,2"/>` : "";
+        let mark = "";
+        if (p.shape === "circle") mark = `<circle cx="${cx}" cy="${cy}" r="9" fill="${p.color}" stroke="#fff" stroke-width="2"/>`;
+        if (p.shape === "square") mark = `<rect x="${cx-8}" y="${cy-8}" width="16" height="16" rx="2" fill="${p.color}" stroke="#fff" stroke-width="2"/>`;
+        if (p.shape === "diamond") mark = `<polygon points="${cx},${cy-11} ${cx+11},${cy} ${cx},${cy+11} ${cx-11},${cy}" fill="${p.color}" stroke="#fff" stroke-width="2"/>`;
+        if (p.shape === "triangle") mark = `<polygon points="${cx},${cy-10} ${cx+10},${cy+8} ${cx-10},${cy+8}" fill="${p.color}" stroke="#fff" stroke-width="2"/>`;
+
+        const labelDx = cx > 430 ? -14 : 14;
+        const anchor = cx > 430 ? "end" : "start";
+        parts.push(`<g style="cursor:pointer;" onclick="selectedScatter='${p.id}';renderScatter('${mode}')">${ring}${mark}<text x="${cx + labelDx}" y="${cy + 4}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="#0e2417">${p.label}</text></g>`);
+      });
+
+      svg.innerHTML = parts.join("");
+      const active = SCATTER_POINTS.find(x => x.id === selectedScatter) || SCATTER_POINTS[0];
+      document.getElementById("scatterInfo").innerHTML = `
+        <span class="pill" style="border-color:${active.color};color:${active.color};align-self:flex-start;margin-bottom:10px;">● Titik Dipilih</span>
+        <h3 style="font-size:21px;margin-bottom:8px;">${active.label}</h3>
+        <div style="font-family:var(--font-mono);font-size:13px;line-height:1.8;background:var(--surface-2);padding:12px;border-radius:10px;margin-bottom:12px;">
+          Skor Kualitas : <strong>${active.score} / 10</strong><br/>
+          Peak RAM Ideal: <strong>${active.ram} GB</strong><br/>
+          Speed Mengetik: <strong>${active.speed} t/s</strong>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-muted);line-height:1.55;">${active.note}</p>
+      `;
+    }
+
+    // ======= SLIDE 07: TYPING RACE SIMULATOR =======
+    const RACE_DATA = [
+      { id: "r0", name: "Qwen3-1.7B (KV-Q8)", tps: 7.61, color: "#6ee7b7", text: "Siap bro! Buat ThinkPad tua 5,6 GB, setting -c 2048 -ctk q8_0 cuma makan 1,89 GB RAM dan nulis nyaman 7,61 t/s tanpa bikin Chrome ngehang." },
+      { id: "r1", name: "LFM3-1.7B (QAD-Q4)", tps: 6.78, color: "#fcd34d", text: "Siap bro! Buat ThinkPad tua 5,6 GB, setting -c 2048 -ctk q8_0 cuma makan 1,89 GB RAM dan nulis nyaman 7,61 t/s tanpa bikin Chrome ngehang." },
+      { id: "r2", name: "Gemma 4 E2B (Q4_0)", tps: 4.44, color: "#93c5fd", text: "Siap bro! Buat ThinkPad tua 5,6 GB, setting -c 2048 -ctk q8_0 cuma makan 1,89 GB RAM dan nulis nyaman 7,61 t/s tanpa bikin Chrome ngehang." },
+      { id: "r3", name: "Gemma 4 Diet (2-Bit)", tps: 3.37, color: "#fca5a5", text: "Siap bro! Buat ThinkPad tua 5,6 GB, setting -c 2048 -ctk q8_0 cuma makan 1,89 GB RAM dan nulis nyaman 7,61 t/s tanpa bikin Chrome ngehang." }
+    ];
+    let raceTimers = [];
+
+    function initRace() {
+      const grid = document.getElementById("raceGrid");
+      grid.innerHTML = RACE_DATA.map((r, i) => `
+        <div class="race-box">
+          <div class="race-head">
+            <strong style="color:${r.color};">${r.name}</strong>
+            <span id="raceStat${i}">Siap · ${r.tps} t/s</span>
+          </div>
+          <div class="race-text" id="raceTxt${i}"><span style="opacity:0.5;">Klik "Mulai Balapan" di atas untuk simulasi real-time...</span></div>
+        </div>
+      `).join("");
+    }
+
+    function resetRace() {
+      raceTimers.forEach(t => clearInterval(t));
+      raceTimers = [];
+      initRace();
+    }
+
+    function startRace() {
+      resetRace();
+      // Approximate ~1.35 tokens per word (~4.5 chars per token on Indonesian)
+      RACE_DATA.forEach((r, idx) => {
+        const words = r.text.split(" ");
+        let wIdx = 0;
+        const msPerWord = Math.round((1000 / r.tps) * 1.45);
+        const start = performance.now();
+        document.getElementById(`raceTxt${idx}`).innerHTML = `<span class="cursor"></span>`;
+        const iv = setInterval(() => {
+          wIdx++;
+          const txtEl = document.getElementById(`raceTxt${idx}`);
+          const stEl = document.getElementById(`raceStat${idx}`);
+          const elapsed = ((performance.now() - start) / 1000).toFixed(1);
+          if (wIdx >= words.length) {
+            clearInterval(iv);
+            txtEl.textContent = r.text;
+            stEl.textContent = `SELESAI ${elapsed}s · ${r.tps} t/s`;
+          } else {
+            txtEl.innerHTML = words.slice(0, wIdx).join(" ") + ` <span class="cursor"></span>`;
+            stEl.textContent = `${elapsed}s · ${r.tps} t/s`;
+          }
+        }, msPerWord);
+        raceTimers.push(iv);
+      });
+    }
+
+    // ======= SLIDE 08: CATEGORY TABLE EXPLORER =======
+    function initCategories() {
+      const tabs = document.getElementById("catTabs");
+      CATEGORIES.forEach((c, i) => {
+        const b = document.createElement("button");
+        b.className = "tab-btn" + (i === 0 ? " active" : "");
+        b.textContent = c.label;
+        b.onclick = () => selectCat(i);
+        tabs.appendChild(b);
+      });
+      selectCat(0);
+    }
+
+    function selectCat(i) {
+      document.querySelectorAll("#catTabs .tab-btn").forEach((b, idx) => b.classList.toggle("active", idx === i));
+      const cat = CATEGORIES[i];
+      const badgeScore = (v) => {
+        if (v === null) return `<span style="color:var(--ink-muted);">—</span>`;
+        const col = v >= 8 ? "var(--forest)" : (v >= 6 ? "var(--amber)" : "var(--red)");
+        return `<strong style="font-family:var(--font-mono);color:${col};">${v.toFixed(1)}</strong>`;
+      };
+      document.getElementById("catTable").innerHTML = `
+        <thead>
+          <tr>
+            <th>ID & Uji</th>
+            <th>Tujuan Skenario</th>
+            <th>LFM3</th>
+            <th>Qwen3</th>
+            <th>Gem4-Q2</th>
+            <th>Gem4-Q4</th>
+            <th>Temuan Kunci</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${cat.rows.map(r => `
+            <tr>
+              <td><strong style="font-family:var(--font-mono);">${r.id}</strong><br/><span style="font-weight:600;">${r.name}</span></td>
+              <td style="color:var(--ink-muted);">${r.desc}</td>
+              <td>${badgeScore(r.s[0])}</td>
+              <td>${badgeScore(r.s[1])}</td>
+              <td>${badgeScore(r.s[2])}</td>
+              <td>${badgeScore(r.s[3])}</td>
+              <td style="font-size:12px;">${r.note}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      `;
+    }
+
+    // ======= SLIDE 09: HALL OF FAME / SHAME =======
+    function filterHall(kind, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const list = kind === "all" ? HALL_ITEMS : HALL_ITEMS.filter(x => x.type === kind);
+      document.getElementById("hallGrid").innerHTML = list.map(item => `
+        <div class="card" style="border-left:5px solid ${item.type === 'win' ? 'var(--forest)' : 'var(--red)'};">
+          <span class="pill ${item.type === 'win' ? 'pill-green' : 'pill-red'}" style="margin-bottom:8px;">${item.tag}</span>
+          <h3 style="font-size:16.5px;margin-bottom:6px;">${item.title}</h3>
+          <p style="font-size:13.5px;color:var(--ink-muted);line-height:1.5;">${item.text}</p>
+        </div>
+      `).join("");
+    }
+
+    // ======= SLIDE 12: BROAD IMPACT =======
+    function initImpacts() {
+      const tabs = document.getElementById("impactTabs");
+      IMPACTS.forEach((im, i) => {
+        const b = document.createElement("button");
+        b.className = "tab-btn" + (i === 0 ? " active" : "");
+        b.textContent = im.tab;
+        b.onclick = () => selectImpact(i);
+        tabs.appendChild(b);
+      });
+      selectImpact(0);
+    }
+
+    function selectImpact(i) {
+      document.querySelectorAll("#impactTabs .tab-btn").forEach((b, idx) => b.classList.toggle("active", idx === i));
+      const im = IMPACTS[i];
+      document.getElementById("impactDetail").innerHTML = `
+        <div class="pill pill-amber" style="margin-bottom:10px;">${im.tab}</div>
+        <h3 style="font-size:22px;margin-bottom:10px;">${im.title}</h3>
+        <p style="font-size:15px;line-height:1.65;color:var(--ink-muted);">${im.desc}</p>
+      `;
+    }
+
+    // ======= SLIDE 13: RECOMMENDATION CALCULATOR =======
+    let calcState = { ram: "low", goal: "daily" };
+    function setCalc(key, val, btn) {
+      calcState[key] = val;
+      btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCalc();
+    }
+
+    function renderCalc() {
+      const { ram, goal } = calcState;
+      let model = "", ramNeed = "", caveat = "", cmd = "";
+      if (goal === "vision" && ram !== "high") {
+        model = "Arsitektur Hybrid: Qwen3-1.7B Lokal + Gemma 4 E2B di Colab T4";
+        ramNeed = "Lokal: 1,89 GB | Vision di Cloud Gratis (T4 15 GB VRAM)";
+        caveat = "Memuat Vision encoder + Gemma 4 butuh 4,49 GB RAM yang akan membuat laptop ≤8 GB ngelag. Kirim foto/struk ke Google Colab gratis via colab-mcp!";
+        cmd = `llama-server -m Qwen3-1.7B-Q4_K_M.gguf -t 2 -c 2048 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --jinja -rea off --reasoning-budget 0`;
+      } else if (ram === "low") {
+        model = "Qwen3-1.7B-Q4_K_M + KV-Cache Q8_0 (Pemenang Kelas Ringan)";
+        ramNeed = "Peak RAM: 1,89 GB (RssAnon 828 MB) · Speed: ~7,6 t/s";
+        caveat = "Sangat pas untuk laptop 5–6 GB sambil buka browser. Jangan suruh hitung matematika kompleks tanpa kalkulator Python, atau lakukan fine-tuning QLoRA dulu di Colab T4.";
+        cmd = `llama-server -m Qwen3-1.7B-Q4_K_M.gguf -t 2 -c 2048 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --jinja -rea off --reasoning-budget 0`;
+      } else if (ram === "mid") {
+        model = goal === "indo" ? "Gemma 4 E2B Q4_0 (Tutup App Lain) atau Qwen3-1.7B KV-Q8" : "Qwen3-1.7B-Q4_K_M (-c 4096 KV-Q8)";
+        ramNeed = goal === "indo" ? "Peak RAM: ~3,85–4,13 GB (tutup tab berat)" : "Peak RAM: ~2,0–2,3 GB · Speed: ~7+ t/s";
+        caveat = "Di RAM 8 GB, Gemma 4 E2B Q4_0 (8,95/10) bisa jalan jika OS+Chrome hemat (<3,5 GB). Kalau ingin bebas multitasking tanpa lag, Qwen3 + KV-Q8 tetap paling nyaman.";
+        cmd = goal === "indo"
+          ? `llama-server -m gemma-4-E2B-it-Q4_0.gguf -t 4 -c 2048 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --jinja -rea off --reasoning-budget 0`
+          : `llama-server -m Qwen3-1.7B-Q4_K_M.gguf -t 4 -c 4096 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --jinja -rea off --reasoning-budget 0`;
+      } else {
+        model = "Gemma 4 E2B (Q4_0 / Q8_0) + mmproj Vision (Skor 8,95/10)";
+        ramNeed = "Peak RAM: 4,13 GB teks / 4,49 GB Vision · Lega di ≥12 GB!";
+        caveat = "Pilihan tanpa kompromi! Bahasa Indonesia alami, logika DevOps akurat (10/10), patuh kendala ketat (10/10), plus bisa scan struk & audio lokal.";
+        cmd = `llama-server -m gemma-4-E2B-it-Q4_0.gguf --mmproj mmproj-gemma-4-E2B-it-Q8_0.gguf -t 4 -c 4096 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --jinja -rea off --reasoning-budget 0`;
+      }
+
+      document.getElementById("calcOutput").innerHTML = `
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+          <span class="pill pill-green">🎯 Rekomendasi Konfigurasi</span>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--amber);font-weight:700;">${ramNeed}</span>
+        </div>
+        <h3 style="font-size:21px;margin-bottom:8px;">${model}</h3>
+        <p style="font-size:14px;color:var(--ink-muted);line-height:1.5;margin-bottom:12px;">${caveat}</p>
+        <div style="display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;">
+          <div class="cli-box" id="calcCmd" style="flex:1;">${cmd}</div>
+          <button class="btn-hud" onclick="copyCalcCmd(this)" style="white-space:nowrap;">📋 Salin Perintah</button>
+        </div>
+      `;
+    }
+
+    function copyCalcCmd(btn) {
+      const txt = document.getElementById("calcCmd").textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        btn.textContent = "✅ Tersalin!";
+        setTimeout(() => { btn.textContent = "📋 Salin Perintah"; }, 1800);
+      });
+    }
+
+    // Initialize All Components
+    buildHUD();
+    goSlide(0);
+    selectKitchen(0);
+    initPhases();
+    setThinkMode(true);
+    initRamTank();
+    renderScatter("ram");
+    initRace();
+    initCategories();
+    filterHall("all");
+    initImpacts();
+    renderCalc();
+  </script>
+</body>
+</html>
