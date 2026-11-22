@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Laptop Tua 12 Tahun vs 4 Otak AI Modern — Benchmark Edge LLM 2026</title>
-  <meta name="description" content="Uji kronologis 20 skenario dunia nyata membandingkan LFM3-1.7B, Qwen3-1.7B, Gemma 4 E2B Diet 2-Bit, dan Gemma 4 E2B Q4_0 di simulasi ThinkPad E430." />
+  <meta name="description" content="Uji kronologis 20 skenario dunia nyata membandingkan LFM3-1.7B, Qwen3-1.7B, Qwen3.5-2B, dan Gemma 4 E2B Q4_0 di simulasi ThinkPad E430." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315572e'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f5eedb'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,7 +45,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle tactile editorial grid/paper texture */
     body::before {
       content: "";
       position: fixed;
@@ -569,7 +568,7 @@
       <div class="eyebrow anim d1">Riset Terbuka Edge AI · November 2026</div>
       <h1 class="anim d2">Laptop Tua 12 Tahun vs<br />4 Otak AI Modern</h1>
       <p class="lead anim d3">
-        Bisakah laptop ber-RAM <strong>5,6 GB tanpa GPU</strong> menjalankan model AI open-weight offline untuk pekerjaan nyata? Kami menguji 4 konfigurasi model melalui <strong>20 skenario uji</strong> dengan simulasi CPU-only terkendali dan pengukuran memori kernel Linux.
+        Bisakah laptop ber-RAM <strong>5,6 GB tanpa GPU</strong> menjalankan AI open-weight offline untuk pekerjaan nyata? Kami mengadu <strong>LFM3-1.7B, Qwen3-1.7B, Qwen3.5-2B, dan Gemma 4 E2B</strong> pada <strong>20 skenario riil</strong> di simulasi CPU-only terkendali dan pengukuran kernel Linux.
       </p>
 
       <div class="tab-row anim d3" style="margin-bottom: 22px;">
@@ -581,20 +580,20 @@
 
       <div class="grid-4 anim d4" style="margin-bottom: 24px;">
         <div class="card">
-          <div class="kpi-val">1,89 GB</div>
-          <div class="kpi-lbl">RAM teririt (<strong>Qwen3-1.7B</strong> + KV-Cache 8-bit)</div>
+          <div class="kpi-val">1,89 – 1,95 GB</div>
+          <div class="kpi-lbl">RAM teririt (<strong>Qwen3-1.7B</strong> &amp; <strong>Qwen3.5-2B</strong> via KV-Q8 + <code>--cache-ram 0</code>)</div>
         </div>
         <div class="card">
-          <div class="kpi-val" style="color: var(--teal);">7,61 t/s</div>
-          <div class="kpi-lbl">Kecepatan ketik tercepat di simulasi CPU 2-core</div>
+          <div class="kpi-val" style="color: var(--blue);">7,71 / 10</div>
+          <div class="kpi-lbl">Juara baru kelas &lt;2 GB (<strong>Qwen3.5-2B</strong> + Vision <strong>9,0/10</strong>!)</div>
         </div>
         <div class="card">
           <div class="kpi-val" style="color: var(--amber);">8,95 / 10</div>
-          <div class="kpi-lbl">Skor otak tertinggi (<strong>Gemma 4 E2B Q4_0</strong>)</div>
+          <div class="kpi-lbl">Skor teks tertinggi (<strong>Gemma 4 E2B Q4_0</strong> — butuh 4,13 GB RAM)</div>
         </div>
         <div class="card">
-          <div class="kpi-val" style="color: var(--blue);">20 Uji</div>
-          <div class="kpi-lbl">Coding, DevOps, UMKM, Matematika, hingga Vision Struk</div>
+          <div class="kpi-val" style="color: var(--teal);">87s vs 455s</div>
+          <div class="kpi-lbl">Uji 20 skenario: DevOps, UMKM, hitungan, hingga <strong>adu Vision struk 5,2× lebih cepat</strong></div>
         </div>
       </div>
 
@@ -608,18 +607,18 @@
     <section class="slide" data-title="Analogi Dapur: Cara Kerja AI Lokal">
       <div class="eyebrow anim d1">02 · Memahami AI Tanpa Jargon Rumit</div>
       <h2 class="anim d2">Bayangkan AI di Laptop Seperti Seorang Koki di Dapur</h2>
-      <p class="lead anim d3">Klik setiap komponen dapur di bawah ini untuk melihat arti sebenarnya saat menjalankan AI offline di laptop biasa.</p>
+      <p class="lead anim d3">Klik setiap komponen dapur di bawah ini untuk melihat arti sebenarnya saat menjalankan 4 otak AI offline di laptop biasa.</p>
 
       <div class="grid-4 anim d3" id="kitchenCards">
         <button class="card" style="text-align:left; cursor:pointer;" onclick="selectKitchen(0)">
           <div class="pill pill-amber" style="margin-bottom:10px;">📖 File Model (.gguf)</div>
           <h3 style="font-size:17px; margin-bottom:6px;">Tebal Buku Resep</h3>
-          <p style="font-size:13px; color:var(--ink-muted);">LFM3 & Qwen3 cuma ~1 GB; Gemma 4 E2B Q4 mencapai 2,71 GB.</p>
+          <p style="font-size:13px; color:var(--ink-muted);">LFM3 &amp; Qwen3 ~1 GB, Qwen3.5-2B 1,22 GB; Gemma 4 E2B Q4 mencapai 2,71 GB.</p>
         </button>
         <button class="card" style="text-align:left; cursor:pointer;" onclick="selectKitchen(1)">
           <div class="pill pill-red" style="margin-bottom:10px;">🪑 RAM (RssAnon vs File)</div>
           <h3 style="font-size:17px; margin-bottom:6px;">Luas Meja Dapur</h3>
-          <p style="font-size:13px; color:var(--ink-muted);">Jika meja sisa 2,15 GB lalu dipaksa muat 4,1 GB, dapur langsung macet!</p>
+          <p style="font-size:13px; color:var(--ink-muted);">Sisa meja 2,15 GB: Qwen3.5 muat di 1,95 GB; Gemma 4 butuh 4,13 GB!</p>
         </button>
         <button class="card" style="text-align:left; cursor:pointer;" onclick="selectKitchen(2)">
           <div class="pill pill-blue" style="margin-bottom:10px;">👀 Prompt Eval (pp t/s)</div>
@@ -629,23 +628,18 @@
         <button class="card" style="text-align:left; cursor:pointer;" onclick="selectKitchen(3)">
           <div class="pill pill-green" style="margin-bottom:10px;">⚡ Token Gen (tg t/s)</div>
           <h3 style="font-size:17px; margin-bottom:6px;">Cepat Menulis Resep</h3>
-          <p style="font-size:13px; color:var(--ink-muted);">Kecepatan membaca manusia ~5–7 kata/detik. Di bawah 3 t/s terasa lambat.</p>
+          <p style="font-size:13px; color:var(--ink-muted);">Kecepatan membaca manusia ~5–7 kata/detik. Di kelas &lt;2 GB semua tembus 5,8–7,6 t/s.</p>
         </button>
       </div>
 
-      <div class="card anim d4" id="kitchenDetail" style="margin-top:16px; border-left: 5px solid var(--forest);">
-        <strong style="color:var(--forest);">Penjelasan Detail: Buku Resep (.gguf) & Mitos "Effective 2B"</strong>
-        <p style="margin-top:6px; font-size:14px; line-height:1.55; color:var(--ink-muted);">
-          Banyak pengguna mengira model bertitel <em>"E2B (Effective 2B)"</em> berarti cuma butuh RAM 2 GB. Faktanya, Google menaruh tabel pengetahuan besar (Per-Layer Embeddings) sehingga total parameternya tetap <strong>5,1 Miliar (file 2,71 GB)</strong>. Akibatnya beban hitungnya memang enteng, tapi meja dapur (RAM) yang dibutuhkan tetap <strong>3,89–4,13 GB</strong>!
-        </p>
-      </div>
+      <div class="card anim d4" id="kitchenDetail" style="margin-top:16px; border-left: 5px solid var(--forest);"></div>
     </section>
 
     <!-- SLIDE 03: KRONOLOGI RISET -->
     <section class="slide" data-title="Kronologi Riset: Fase 0 hingga Fase 5">
       <div class="eyebrow anim d1">03 · Perjalanan Kronologis Eksperimen</div>
-      <h2 class="anim d2">Dari Penasaran "Gemma 4 E2B" Sampai Menemukan Sweet Spot 1,89 GB</h2>
-      <p class="lead anim d3">Klik setiap fase kronologis untuk menelusuri pertanyaan, eksperimen, dan kejutan (*plot twist*) yang mengarahkan langkah berikutnya.</p>
+      <h2 class="anim d2">Dari Penasaran "Gemma 4 E2B" Sampai Menemukan Juara Hybrid 1,95 GB (Qwen3.5-2B)</h2>
+      <p class="lead anim d3">Klik setiap fase kronologis untuk menelusuri pertanyaan, eksperimen, dan kejutan (<em>plot twist</em>) yang mengubah peta pilihan model.</p>
 
       <div class="tab-row anim d3" id="phaseTabs"></div>
       <div class="grid-2 anim d4" id="phasePanel"></div>
@@ -653,9 +647,9 @@
 
     <!-- SLIDE 04: KALIBRASI & THINKING TRAP -->
     <section class="slide" data-title="Kalibrasi Fisik & Jebakan Mode Thinking">
-      <div class="eyebrow anim d1">04 · Bukti Validasi & Temuan Kritis #1</div>
-      <h2 class="anim d2">Akurasi Simulasi 96,6% & Bahaya "Melamun" di CPU Tua</h2>
-      <p class="lead anim d3">Sebelum membandingkan model, kami mengkalibrasi simulasi 2-core Colab terhadap hardware fisik ThinkPad E430 dan menemukan bug fatal pada setting default.</p>
+      <div class="eyebrow anim d1">04 · Bukti Validasi &amp; Temuan Kritis #1</div>
+      <h2 class="anim d2">Akurasi Simulasi 96,6% &amp; Bahaya "Melamun" di CPU Tua</h2>
+      <p class="lead anim d3">Sebelum mengadu 4 model, kami mengkalibrasi simulasi 2-core Colab terhadap ThinkPad E430 fisik dan membongkar bug fatal pada mode berpikir default.</p>
 
       <div class="grid-2 anim d3">
         <div class="card">
@@ -694,25 +688,25 @@
     <!-- SLIDE 05: SIMULATOR TANGKI RAM INTERAKTIF -->
     <section class="slide" data-title="Simulator Tangki RAM ThinkPad 5,6 GiB">
       <div class="eyebrow anim d1">05 · Realitas Memori Kernel Linux</div>
-      <h2 class="anim d2">Kenapa Model 2,7 GB Bisa Meledak di Laptop 5,6 GB?</h2>
-      <p class="lead anim d3">Pilih model & setting di bawah ini untuk melihat beban riil di atas sistem desktop aktif (Linux + Chrome + 4 Gateway = <strong>~3,45 GB</strong> terpakai).</p>
+      <h2 class="anim d2">Kenapa Setting Cache Mengubah Nasib Laptop 5,6 GB?</h2>
+      <p class="lead anim d3">Pilih model &amp; konfigurasi di bawah ini untuk melihat beban riil di atas desktop aktif (Linux + Chrome + 4 Gateway = <strong>~3,45 GB</strong> terpakai).</p>
 
       <div class="ram-layout anim d4">
         <div class="tank-wrap">
           <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; display:flex; justify-content:space-between; gap:8px; align-items:center;">
             <span>FISIK: 5,60 GiB</span>
-            <span id="tankTotalLabel" style="color:var(--forest);">5,34 GB</span>
+            <span id="tankTotalLabel" style="color:var(--forest);">5,40 GB</span>
           </div>
           <div class="tank-outer" id="ramTank">
             <div class="tank-limit-line" style="bottom: 70%;">
               <span class="tank-limit-tag" style="left:6px; right:auto; top:-20px;">BATAS 5,60 GiB</span>
             </div>
             <div class="tank-seg" id="segOS" style="background: var(--slate); height: 43%;">OS + Chrome (~3,45 GB)</div>
-            <div class="tank-seg" id="segAnon" style="background: var(--amber); height: 10%;">RssAnon</div>
-            <div class="tank-seg" id="segFile" style="background: var(--teal); height: 13%; align-items:flex-end; padding-bottom:6px;">RssFile (mmap)</div>
+            <div class="tank-seg" id="segAnon" style="background: var(--amber); height: 9%;">RssAnon</div>
+            <div class="tank-seg" id="segFile" style="background: var(--teal); height: 15%; align-items:flex-end; padding-bottom:6px;">RssFile (mmap)</div>
           </div>
           <div style="font-size:11px; color:var(--ink-muted); margin-top:10px;">
-            Skala tangki: 0 – 8,0 GiB (melewati garis merah = OS lempar data ke Swap disk & melambat drastis).
+            Skala tangki: 0 – 8,0 GiB (melewati garis merah = OS lempar data ke Swap disk &amp; melambat drastis).
           </div>
         </div>
 
@@ -729,7 +723,7 @@
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:10px;">
         <div>
           <h2 style="margin-bottom:4px;">Di Mana Titik Paling Rasional ("Sweet Spot")?</h2>
-          <p style="font-size:14px; color:var(--ink-muted);">Sumbu Y selalu <strong>Skor Kualitas (0–10)</strong>. Ubah sumbu X atau klik titik model untuk detail.</p>
+          <p style="font-size:14px; color:var(--ink-muted);">Sumbu Y selalu <strong>Skor Kualitas Teks 19 Uji (0–10)</strong>. Ubah sumbu X atau klik titik model untuk detail.</p>
         </div>
         <div class="tab-row" style="margin-bottom:0;">
           <button class="tab-btn active" id="btnScatRam" onclick="renderScatter('ram')">Sumbu X: Peak RAM (GB)</button>
@@ -750,7 +744,7 @@
       <div class="eyebrow anim d1">07 · Demonstrasi Kecepatan Nyata</div>
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
         <div>
-          <h2 style="margin-bottom:4px;">Arena Balapan Mengetik 4 Model</h2>
+          <h2 style="margin-bottom:4px;">Arena Balapan Mengetik 4 Model Fokus</h2>
           <p style="font-size:14px; color:var(--ink-muted);">Simulasi real-time menggunakan kecepatan kata/detik terukur di simulasi ThinkPad E430.</p>
         </div>
         <div style="display:flex; gap:8px;">
@@ -763,13 +757,13 @@
 
       <div class="card anim d3" style="margin-top:14px; padding:14px 18px;">
         <div style="font-family:var(--font-mono); font-size:11.5px; font-weight:700; color:var(--ink-muted); margin-bottom:8px;">
-          PERBANDINGAN KECEPATAN MEMBACA PROMPT (pp t/s — Semakin Besar Semakin Cepat Baca Dokumen Panjang)
+          PERBANDINGAN KECEPATAN MEMBACA PROMPT (pp t/s — Skala 0–40 t/s, Semakin Besar Semakin Cepat Baca Dokumen Panjang)
         </div>
         <div class="bar-group">
-          <div class="bar-row"><span class="bar-label">Gemma 4 Diet (<code>UD-Q2_K_XL</code>)</span><div class="bar-track"><div class="bar-fill" style="width:93%; background:var(--blue);"></div></div><span class="bar-num">37,17 t/s</span></div>
-          <div class="bar-row"><span class="bar-label">Gemma 4 E2B (<code>Q4_0</code>)</span><div class="bar-track"><div class="bar-fill" style="width:88%; background:var(--forest);"></div></div><span class="bar-num">35,32 t/s</span></div>
-          <div class="bar-row"><span class="bar-label">Qwen3-1.7B (<code>Q4_K_M</code>)</span><div class="bar-track"><div class="bar-fill" style="width:45%; background:var(--teal);"></div></div><span class="bar-num">17,81 t/s</span></div>
-          <div class="bar-row"><span class="bar-label">LFM3-1.7B (<code>QAD-Q4_0</code>)</span><div class="bar-track"><div class="bar-fill" style="width:42%; background:var(--amber);"></div></div><span class="bar-num">16,67 t/s</span></div>
+          <div class="bar-row"><span class="bar-label">Gemma 4 E2B (<code>Q4_0</code>)</span><div class="bar-track"><div class="bar-fill" style="width:88.3%; background:var(--forest);"></div></div><span class="bar-num">35,32 t/s</span></div>
+          <div class="bar-row"><span class="bar-label">Qwen3-1.7B (<code>Q4_K_M</code>)</span><div class="bar-track"><div class="bar-fill" style="width:44.5%; background:var(--teal);"></div></div><span class="bar-num">17,81 t/s</span></div>
+          <div class="bar-row"><span class="bar-label">LFM3-1.7B (<code>QAD-Q4_0</code>)</span><div class="bar-track"><div class="bar-fill" style="width:41.7%; background:var(--amber);"></div></div><span class="bar-num">16,67 t/s</span></div>
+          <div class="bar-row"><span class="bar-label">Qwen3.5-2B (<code>Q4_K_M</code>)</span><div class="bar-track"><div class="bar-fill" style="width:37.4%; background:var(--blue);"></div></div><span class="bar-num">14,94 t/s</span></div>
         </div>
       </div>
     </section>
@@ -796,61 +790,62 @@
       <div class="grid-2 anim d4" id="hallGrid"></div>
     </section>
 
-    <!-- SLIDE 10: DIET 2-BIT VS KV-CACHE Q8 -->
-    <section class="slide" data-title="Trik Optimasi: Bobot 2-Bit vs KV-Cache Q8">
+    <!-- SLIDE 10: TRIK OPTIMASI RAM -->
+    <section class="slide" data-title="Trik Optimasi RAM: KV-Cache Q8 &amp; --cache-ram 0">
       <div class="eyebrow anim d1">10 · Pelajaran Engineering Paling Berharga</div>
-      <h2 class="anim d2">Jangan Kompres Otak ke 2-Bit — Kompres Ingatan Sementara (KV-Cache)!</h2>
-      <p class="lead anim d3">Eksperimen membuktikan bahwa memangkas presisi bobot ke 2-bit adalah jebakan, sementara mengompres KV-Cache ke 8-bit memberi kemenangan ganda.</p>
+      <h2 class="anim d2">Kendalikan Memori Kerja: KV-Cache 8-Bit &amp; <code>--cache-ram 0</code>!</h2>
+      <p class="lead anim d3">Kedua model Qwen terlihat membengkak ke ~2,8–3,2 GB pada setting default <code>-c 4096</code>, tetapi dengan dua flag tepat keduanya langsung turun di bawah batas <code>2,0 GB</code> tanpa merusak kualitas bobot.</p>
 
       <div class="grid-2 anim d4">
         <div class="card" style="border-top: 5px solid var(--red);">
-          <div class="pill pill-red" style="margin-bottom:10px;">❌ Jalur Salah: Diet Bobot 2-Bit (<code>UD-Q2_K_XL</code>)</div>
-          <h3 style="font-size:20px; margin-bottom:10px;">Gemma 4 E2B → 2-Bit Dynamic</h3>
+          <div class="pill pill-red" style="margin-bottom:10px;">⚠️ Jebakan Setting Default (<code>-c 4096</code> Tanpa Tuning)</div>
+          <h3 style="font-size:20px; margin-bottom:10px;">FP16 KV-Cache &amp; Akumulasi Cache DeltaNet</h3>
           <ul style="padding-left:18px; line-height:1.7; font-size:14px; color:var(--ink-muted);">
-            <li><strong>Peak RAM:</strong> Turun ke <code>2,96 GB</code> (masih <code>2,68 GB</code> saat dituning).</li>
-            <li><strong>Kecepatan CPU:</strong> Malah <strong>turun -24%</strong> (<code>4,44 → 3,37 t/s</code>) gara-gara bit-unpacking!</li>
-            <li><strong>Kecerdasan:</strong> Anjlok <code>8,95 → 7,13/10</code> — lupa SOP agent (<code>T02</code>), salah DevOps (<code>T04</code>), dan salah kali 30 hari (<code>T10</code>).</li>
+            <li><strong><code>Qwen3-1.7B</code> (Dense 28L):</strong> KV-Cache FP16 membengkak hingga <code>RssAnon 1,75 GB</code> → Peak <strong><code>2,82 GB</code></strong>.</li>
+            <li><strong><code>Qwen3.5-2B</code> (Gated DeltaNet):</strong> Idle cuma <code>1,94 GB</code>, tapi cache RAM default (<code>--cache-ram 8192</code>) menyimpan <code>~61 MB/chat</code> state rekuren → merangkak ke <strong><code>3,23 GB</code></strong> di tes ke-19!</li>
+            <li><strong>Akibat di ThinkPad 5,6 GiB:</strong> Laptop sehat di chat pertama, lalu pelan-pelan kehabisan RAM setelah puluhan giliran chat.</li>
           </ul>
         </div>
 
         <div class="card" style="border-top: 5px solid var(--forest);">
-          <div class="pill pill-green" style="margin-bottom:10px;">✅ Jalur Cerdas: KV-Cache 8-Bit (<code>-ctk q8_0 -ctv q8_0 -fa on</code>)</div>
-          <h3 style="font-size:20px; margin-bottom:10px;">Qwen3-1.7B Q4_K_M (<code>-c 2048</code>)</h3>
+          <div class="pill pill-green" style="margin-bottom:10px;">✅ Solusi Wajib: <code>-c 2048 -ctk q8_0 -ctv q8_0 -fa on --cache-ram 0</code></div>
+          <h3 style="font-size:20px; margin-bottom:10px;">Kunci Peak RAM Stabil di <code>~1,89 – 1,95 GB</code></h3>
           <ul style="padding-left:18px; line-height:1.7; font-size:14px; color:var(--ink-muted);">
-            <li><strong>Peak RAM:</strong> Anjlok <strong>-33% (<code>2,82 GB → 1,89 GB</code>)</strong>! Lebih irit dari <code>LFM3-1.7B</code>!</li>
-            <li><strong>Kecepatan CPU:</strong> Ngebut ke <strong><code>7,61 t/s</code></strong> (+22% lebih responsif).</li>
-            <li><strong>Kecerdasan:</strong> Bobot 4-bit tetap utuh 100%, tanpa kerusakan logika tambahan.</li>
+            <li><strong><code>Qwen3.5-2B</code> + KV-Q8 + <code>-cram 0</code>:</strong> Peak stabil di <strong><code>1,95 GB</code></strong> (<code>RssAnon 722 MB</code>), speed naik ke <strong><code>5,82 t/s</code></strong>, kualitas tetap <strong><code>7,71/10</code></strong>!</li>
+            <li><strong><code>Qwen3-1.7B</code> + KV-Q8:</strong> Peak anjlok -33% menjadi <strong><code>1,89 GB</code></strong> (<code>RssAnon 828 MB</code>) pada kecepatan <strong><code>7,61 t/s</code></strong>!</li>
+            <li><strong>Intinya:</strong> Bobot 4-bit tetap utuh 100%, tanpa mengorbankan kecerdasan seperti 2-bit.</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- SLIDE 11: UJI MATA AI (T20 VISION) -->
-    <section class="slide" data-title="Uji Penglihatan (T20): Scan Struk Kopi">
-      <div class="eyebrow anim d1">11 · Uji Multimodal (<code>T20</code> Receipt Scan)</div>
-      <h2 class="anim d2">AI Tanpa Internet Membaca Foto Struk Kopi Langsung di CPU</h2>
-      <p class="lead anim d3">Hanya <strong>Gemma 4 E2B</strong> (<code>+ mmproj-Q8_0</code>) yang punya penglihatan bawaan. Model 1.7B murni teks butuh OCR terpisah (Tesseract) sebelum menganalisis.</p>
+    <section class="slide" data-title="Uji Penglihatan (T20): Qwen3.5-2B vs Gemma 4 E2B">
+      <div class="eyebrow anim d1">11 · Adu Multimodal Vision (<code>T20</code> Receipt Scan)</div>
+      <h2 class="anim d2">Plot Twist Vision: Qwen3.5-2B 5,2× Lebih Cepat &amp; Hemat 1,8 GB dari Gemma 4!</h2>
+      <p class="lead anim d3">Sementara <code>LFM3</code> dan <code>Qwen3-1.7B</code> murni teks (butuh OCR luar), kami mengadu <strong>Qwen3.5-2B + mmproj-F16</strong> melawan <strong>Gemma 4 E2B + mmproj-Q8</strong> membaca foto struk kopi langsung di CPU 2-core.</p>
 
       <div class="grid-2 anim d4" style="align-items:center;">
         <div class="card" style="text-align:center;">
-          <img src="./assets/jericho_receipt.png" alt="Struk Uji Jericho Coffee" style="max-width:100%; max-height:280px; border:1.5px solid var(--border); border-radius:10px;" />
+          <img src="./assets/jericho_receipt.png" alt="Struk Uji Jericho Coffee" style="max-width:100%; max-height:270px; border:1.5px solid var(--border); border-radius:10px;" />
           <div style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-muted); margin-top:8px;">
-            Input: <code>jericho_receipt.png</code> · Encode gambar di 2-core CPU: <strong>19,4 detik</strong>
+            Input: <code>jericho_receipt.png</code> · Target: JSON terstruktur (Store, Item, Total, Tunai, Kembali)
           </div>
         </div>
 
         <div class="card">
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <span class="pill pill-red">Peak RSS: 4.489,9 MB</span>
-            <span class="pill pill-amber">Latensi CLI: 454,6s (thought=600 tok)</span>
+            <span class="pill pill-green">🏆 Qwen3.5-2B: 9,0/10 · 87,3s · 2,68 GB</span>
+            <span class="pill pill-red">Gemma 4 E2B: 6,5/10 · 454,6s · 4,49 GB</span>
           </div>
           <p style="font-size:13.5px; color:var(--ink-muted); line-height:1.5; margin-bottom:10px;">
-            <strong>Akurasi Pembacaan:</strong> Di dalam trace-nya, Gemma 4 E2B membaca seluruh item dengan tepat (<code>2x Es Kopi Aren @22.000 = 44.000</code>, <code>1x Croissant @18.000 = 18.000</code>, <code>TOTAL Rp 62.000</code>, <code>Tunai Rp 100.000</code>, <code>Kembali Rp 38.000</code>).
+            <strong>Akurasi Pembacaan:</strong> Dengan <code>llama-server --mmproj -rea off</code>, <strong>Qwen3.5-2B</strong> mengekstrak seluruh teks &amp; angka <strong>100% akurat</strong> (<code>JERICHO COFFEE SUKABUMI</code>, <code>Es Kopi Aren 2x @22000 = 44000</code>, <code>Croissant 1x @18000 = 18000</code>, <code>total 62000</code>, <code>cash 100000</code>, <code>change 38000</code>) dalam <strong>87,3 detik</strong> (mode hemat KV-Q8 cuma <strong>2.684,4 MB</strong>)!
           </p>
-          <div class="cli-box" style="font-size:11.5px;"># Pelajaran Produksi Vision:
-Gunakan llama-server --mmproj + -rea off --reasoning-budget 0
-(llama-mtmd-cli belum punya -rea off sehingga terjebak thinking).
-Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
+          <div class="cli-box" style="font-size:11.5px;"># Pola Pakai On-Demand Vision di ThinkPad E430:
+llama-server -m Qwen3.5-2B-Q4_K_M.gguf --mmproj Qwen3.5-2B-mmproj-F16.gguf \
+  --no-mmproj-offload -t 2 -c 2048 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on \
+  --cache-ram 0 --jinja -rea off --reasoning-budget 0
+# Peak RAM 2,68 GB (hemat 1,8 GB &amp; 5,2x lebih cepat dari Gemma 4!)</div>
         </div>
       </div>
     </section>
@@ -859,7 +854,7 @@ Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
     <section class="slide" data-title="Potensi Aplikasi di Dunia Nyata">
       <div class="eyebrow anim d1">12 · Mengapa Temuan Ini Penting Secara Luas</div>
       <h2 class="anim d2">5 Pemanfaatan Nyata di Luar Eksperimen Pribadi</h2>
-      <p class="lead anim d3">Klik kartu di bawah untuk melihat bagaimana arsitektur AI hemat <code>~1,9 GB</code> & pola hybrid gratis ini memecahkan masalah nyata lintas sektor.</p>
+      <p class="lead anim d3">Klik kartu di bawah untuk melihat bagaimana duet AI lokal <code>1,89–1,95 GB</code> &amp; on-demand Vision ini memecahkan masalah nyata lintas sektor.</p>
 
       <div class="tab-row anim d3" id="impactTabs"></div>
       <div class="card anim d4" id="impactDetail" style="min-height:190px; border-left:5px solid var(--amber);"></div>
@@ -868,7 +863,7 @@ Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
     <!-- SLIDE 13: KALKULATOR REKOMENDASI INTERAKTIF -->
     <section class="slide" data-title="Kalkulator Pilih AI untuk Laptopmu">
       <div class="eyebrow anim d1">13 · Alat Bantu Keputusan</div>
-      <h2 class="anim d2">Pilih AI & Konfigurasi Terbaik untuk Laptopmu</h2>
+      <h2 class="anim d2">Pilih AI &amp; Konfigurasi Terbaik untuk Laptopmu</h2>
 
       <div class="grid-2 anim d3" style="margin-bottom:14px;">
         <div class="card">
@@ -882,8 +877,8 @@ Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
         <div class="card">
           <div style="font-family:var(--font-mono); font-size:11.5px; font-weight:700; margin-bottom:8px; color:var(--ink-muted);">2. PRIORITAS PENGGUNAAN UTAMA:</div>
           <div class="tab-row" style="margin-bottom:0;" id="calcGoalBtns">
-            <button class="tab-btn active" onclick="setCalc('goal', 'daily', this)">Asisten & Routing Cepat</button>
-            <button class="tab-btn" onclick="setCalc('goal', 'indo', this)">Copywriting & Bahasa Indo</button>
+            <button class="tab-btn active" onclick="setCalc('goal', 'daily', this)">Harian Cerdas + Agen</button>
+            <button class="tab-btn" onclick="setCalc('goal', 'indo', this)">Speed Ketik &amp; Bahasa Indo</button>
             <button class="tab-btn" onclick="setCalc('goal', 'vision', this)">Scan Foto / Struk / Audio</button>
           </div>
         </div>
@@ -893,41 +888,41 @@ Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
     </section>
 
     <!-- SLIDE 14: ROADMAP FINE-TUNING & DATA TERBUKA -->
-    <section class="slide" data-title="Roadmap Distilasi & Akses Data">
-      <div class="eyebrow anim d1">14 · Langkah Selanjutnya & Transparansi Riset</div>
-      <h2 class="anim d2">Roadmap Membuat Model 1,89 GB Rasa Flagship (Via Colab T4 Gratis)</h2>
-      <p class="lead anim d3">Karena <strong>Qwen3-1.7B</strong> cuma lemah di 3 hal spesifik (matematika bisnis, Linux X11, dan kendala jumlah kalimat), ia bisa ditingkatkan drastis lewat distilasi fokus.</p>
+    <section class="slide" data-title="Roadmap Distilasi &amp; Akses Data">
+      <div class="eyebrow anim d1">14 · Langkah Selanjutnya &amp; Transparansi Riset</div>
+      <h2 class="anim d2">Roadmap Membuat Qwen3.5-2B (1,95 GB) Tembus Level Gemma 4 E2B</h2>
+      <p class="lead anim d3">Karena <strong>Qwen3.5-2B</strong> sudah mencetak <strong>7,71/10</strong> + Vision <strong>9,0/10</strong> dari pabriknya, fokus pelatihan Unsloth QLoRA di Colab T4 kini hanya menambal 5 celah spesifik.</p>
 
       <div class="grid-3 anim d3" style="margin-bottom:18px;">
         <div class="card">
-          <div class="pill pill-amber" style="margin-bottom:8px;">Langkah 1 · Kurasi</div>
-          <h3 style="font-size:16px; margin-bottom:6px;">1.500–3.000 Data Guru</h3>
-          <p style="font-size:13px; color:var(--ink-muted);">Gabungkan log riil + jawaban terverifikasi dari guru <code>Gemma 4 Q4</code> / Gemini untuk kasus matematika UMKM, DevOps, & gaya bahasa lokal.</p>
+          <div class="pill pill-amber" style="margin-bottom:8px;">Langkah 1 · 5 Target Data</div>
+          <h3 style="font-size:16px; margin-bottom:6px;">Kurasi Celah Spesifik</h3>
+          <p style="font-size:13px; color:var(--ink-muted);">Latih khusus 5 PR: hitungan jam &amp; HPP (<code>T10/T15</code>), guardrail <code>0%</code> palsu (<code>T09</code>), <code>systemd</code> <code>XAUTHORITY</code> (<code>T04</code>), tag <code>[TIGHT BUST]</code> (<code>T06</code>), &amp; slang STT (<code>T16</code>).</p>
         </div>
         <div class="card">
           <div class="pill pill-blue" style="margin-bottom:8px;">Langkah 2 · Colab T4 (Rp 0)</div>
           <h3 style="font-size:16px; margin-bottom:6px;">Unsloth QLoRA Fine-Tune</h3>
-          <p style="font-size:13px; color:var(--ink-muted);">Latih <code>Qwen3-1.7B</code> di GPU T4 gratis 15 GB VRAM (~20–30 menit), lalu merge & export ulang ke <code>Q4_K_M</code> (<code>~1,05 GB</code>).</p>
+          <p style="font-size:13px; color:var(--ink-muted);">Latih <code>Qwen/Qwen3.5-2B</code> + DPO di GPU T4 gratis 15 GB VRAM (~25–35 menit), lalu merge &amp; quantisasi ke <code>Q4_K_M</code> (<code>1,22 GB</code>).</p>
         </div>
         <div class="card">
           <div class="pill pill-green" style="margin-bottom:8px;">Langkah 3 · Edge Deploy</div>
           <h3 style="font-size:16px; margin-bottom:6px;">Jalan di Laptop 5,6 GB</h3>
-          <p style="font-size:13px; color:var(--ink-muted);">Jalankan dengan <code>-c 2048 -ctk q8_0 -ctv q8_0 -fa on</code> — target skor naik dari <code>6,68 → ~8,4/10</code> di RAM tetap <strong>1,89 GB</strong>!</p>
+          <p style="font-size:13px; color:var(--ink-muted);">Jalankan dengan <code>-c 2048 -ctk q8_0 -ctv q8_0 -fa on --cache-ram 0</code> — membidik skor <strong><code>~8,6–9,0/10</code></strong> pada RAM terkunci <strong>1,95 GB</strong>!</p>
         </div>
       </div>
 
       <div class="card anim d4" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
         <div>
-          <strong>Repositori Terbuka & Dataset Mentah (<code>@maruwahalhendrick</code>)</strong>
+          <strong>Repositori Terbuka &amp; Dataset Mentah (<code>@maruwahalhendrick</code>)</strong>
           <div style="font-size:13px; color:var(--ink-muted); margin-top:4px;">
-            Semua metrik <code>VmHWM</code>, <code>RssAnon</code>, <code>pp</code>, <code>tg</code>, dan teks jawaban mentah tersedia untuk diaudit ulang.
+            Seluruh metrik <code>VmHWM</code>, <code>RssAnon</code>, <code>pp</code>, <code>tg</code>, dan output mentah 4 model fokus tersedia untuk diaudit ulang.
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <a href="./REPORT.md" class="btn-primary" style="text-decoration:none; padding:9px 14px; font-size:13px;">📄 Laporan Kronologis</a>
-          <a href="./data/Benchmark_Qwen3_1.7B_Raw.json" class="btn-hud" style="text-decoration:none;">JSON Qwen3</a>
-          <a href="./data/Benchmark_LFM3_vs_Gemma4_E2B_Raw.json" class="btn-hud" style="text-decoration:none;">JSON LFM3 & Gemma Q4</a>
-          <a href="./data/Benchmark_Gemma4_E2B_Diet_Raw.json" class="btn-hud" style="text-decoration:none;">JSON Diet Q2XL</a>
+          <a href="./data/Benchmark_Qwen3.5_2B_Raw.json" class="btn-hud" style="text-decoration:none;">JSON Qwen3.5-2B</a>
+          <a href="./data/Benchmark_Qwen3_1.7B_Raw.json" class="btn-hud" style="text-decoration:none;">JSON Qwen3-1.7B</a>
+          <a href="./data/Benchmark_LFM3_vs_Gemma4_E2B_Raw.json" class="btn-hud" style="text-decoration:none;">JSON LFM3 &amp; Gemma Q4</a>
         </div>
       </div>
     </section>
@@ -945,23 +940,23 @@ Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
   </div>
 
   <script>
-    // ======= VERIFIED BENCHMARK DATA =======
+    // ======= VERIFIED 4-MODEL BENCHMARK DATA =======
     const KITCHEN_DATA = [
       {
         title: "Buku Resep (.gguf File) & Mitos 'Effective 2B'",
-        body: "Ukuran file GGUF menentukan ruang disk dan seberapa besar data yang perlu dipetakan ke memori. Model 1.7B (LFM3 & Qwen3) berukuran ~1 GB, sementara Gemma 4 E2B Q4_0 mencapai 2,71 GB karena membawa tabel Per-Layer Embeddings (total 5,1B parameter). Artinya, 'ringan' di komputasi bukan berarti ringan di RAM!"
+        body: "Ukuran file GGUF menentukan ruang disk dan bobot yang perlu dipetakan. LFM3 (1,00 GB), Qwen3-1.7B (1,06 GB), dan Qwen3.5-2B (1,22 GB) terasa super ramping. Sementara Gemma 4 E2B membawa tabel Per-Layer Embeddings (total 5,1B parameter, file 2,71 GB) sehingga meja dapur (RAM) yang dibutuhkan tetap 3,89–4,13 GB!"
       },
       {
         title: "Meja Dapur (RAM): RssAnon vs RssFile (mmap)",
-        body: "Sistem Linux memisahkan memori menjadi dua: RssAnon (memori kerja heap & KV-cache yang WAJIB menetap di RAM) dan RssFile (halaman file mmap yang boleh dilepas jika memori sesak). Saat meja tersisa 2,15 GB lalu dipaksa meload Gemma 4 Q4_0 (4,13 GB), terjadi Swap Overflow yang membuat laptop melambat ekstrem."
+        body: "Linux memisahkan memori kerja wajib RssAnon (heap + KV-cache) dan halaman file mmap (RssFile). Dengan -c 2048 -ctk q8_0 -ctv q8_0 -fa on (+ --cache-ram 0 pada Qwen3.5), Qwen3-1.7B hanya butuh 1,89 GB (Anon 0,83 GB) dan Qwen3.5-2B hanya 1,95 GB (Anon 0,72 GB) — keduanya pas di sisa RAM 2,15 GB ThinkPad!"
       },
       {
         title: "Cepat Baca Nota (Prompt Eval / pp t/s)",
-        body: "Mengukur kecepatan AI mencerna prompt sistem, aturan panjang, atau dokumen log sebelum kata pertama muncul. Di sini arsitektur Gemma 4 E2B bersinar: 35–37 t/s (2,1x lebih cepat dari Qwen3 & LFM3!), sehingga membaca log 1.285 token (T19) selesai dalam ~60 detik dibanding >100 detik."
+        body: "Mengukur kecepatan AI membaca dokumen panjang sebelum kata pertama muncul. Di sini Gemma 4 E2B unggul jauh: 35,32 t/s (2x–2,4x lebih cepat dari LFM3 16,67 t/s, Qwen3 17,81 t/s, dan Qwen3.5 14,94 t/s), menyelesaikan log 1.285 token (T19) hanya dalam 60,5 detik."
       },
       {
         title: "Cepat Masak Jawaban (Token Gen / tg t/s)",
-        body: "Mengukur kelancaran streaming jawaban AI. Manusia membaca nyaman di ~5–7 kata/detik. Qwen3 + KV-Q8 (7,61 t/s) dan LFM3 (6,78 t/s) terasa responsif di ThinkPad tua, sedangkan Gemma 4 Diet 2-bit justru melambat ke 3,37 t/s (total 19 test memakan 23,3 menit)."
+        body: "Manusia membaca nyaman pada ~5–7 kata/detik. Dengan tuning KV-Q8, Qwen3-1.7B melesat ke 7,61 t/s, LFM3 di 6,78 t/s, dan Qwen3.5-2B sangat nyaman di 5,82 t/s (rata-rata T01–T19 4,87 t/s), sedangkan Gemma 4 E2B Q4_0 berjalan di 4,44 t/s."
       }
     ];
 
@@ -969,48 +964,61 @@ Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
       {
         id: "Fase 0",
         title: "Jembatan Zero-Touch Colab & Kunci Hardware",
-        q: "Bagaimana menguji banyak model hingga ribuan detik tanpa menyiksa SSD laptop tua, tapi tetap jujur mensimulasikan ThinkPad E430?",
-        exp: "Menghubungkan desktop lewat googlecolab/colab-mcp dan membatasi runtime Colab secara ketat: taskset -c 0,1 -t 2 (hanya 2 CPU core), -ngl 0 & CUDA_VISIBLE_DEVICES='' (nol GPU), -c 4096, dengan llama.cpp b12606.",
-        twist: "Semua metrik kernel (VmHWM Peak RSS, RssAnon, RssFile) dan latency dicatat otomatis untuk 20 uji dunia nyata."
+        q: "Bagaimana menguji banyak model berulang kali tanpa menyiksa SSD laptop tua, tapi tetap jujur mensimulasikan ThinkPad E430?",
+        exp: "Menghubungkan desktop lewat googlecolab/colab-mcp dan membatasi runtime Colab secara ketat: taskset -c 0,1 -t 2 (2 CPU core), -ngl 0 & CUDA_VISIBLE_DEVICES='' (nol GPU), -c 4096, pada engine seragam llama.cpp b12606.",
+        twist: "Semua metrik kernel (VmHWM Peak RSS, RssAnon, RssFile) dan kecepatan dicatat otomatis lintas 20 skenario uji dunia nyata."
       },
       {
         id: "Fase 1",
-        title: "Kalibrasi Mesin Asli & Jebakan Mode Berpikir",
+        title: "Kalibrasi Fisik & Jebakan Mode Thinking",
         q: "Apakah simulasi 2-core di Colab benar-benar mirip kecepatan ThinkPad E430 asli (i5-2520M)?",
-        exp: "Menjalankan LFM3-1.7B langsung di laptop fisik (7,02 t/s) lalu membandingkan dengan simulasi Colab (6,78 t/s) -> akurasi kalibrasi 96,6%!",
-        twist: "PLOT TWIST: Model modern (LFM3/Gemma 4/Qwen3) menyalakan thinking mode secara default, membuat output kosong jika batas token pendek! Kami wajib mengunci -rea off --reasoning-budget 0."
+        exp: "Menjalankan LFM3-1.7B langsung di laptop fisik (7,02 t/s) lalu membandingkannya dengan simulasi Colab (6,78 t/s) → akurasi kalibrasi 96,6%!",
+        twist: "PLOT TWIST: Model modern (LFM3/Gemma 4/Qwen3/Qwen3.5) mengaktifkan thinking mode secara default, membuat output kosong jika kuota token pendek! Wajib pasang -rea off --reasoning-budget 0."
       },
       {
         id: "Fase 2",
         title: "Ronde 1: LFM3-1.7B vs Gemma 4 E2B Q4_0 (+ Vision)",
-        q: "Apakah Gemma 4 E2B cukup enteng untuk ThinkPad 5,6 GB, dan seberapa jauh beda otaknya vs LFM3-1.7B?",
-        exp: "Menguji 19 teks (T01–T19) + 1 scan gambar struk kopi PNG via llama-mtmd-cli (T20) + cek konteks mini -c 1024.",
-        twist: "Gemma 4 menang telak 17–2 (8,83 vs 5,45/10) dan membaca angka struk akurat (19,4s encode), TAPI menyedot 4,13 GB (4,49 GB Vision)! Turun ke -c 1024 cuma hemat 44 MB (masih 3,85 GB)."
+        q: "Apakah Gemma 4 E2B muat di ThinkPad 5,6 GB, dan seberapa jauh beda kecerdasannya vs LFM3-1.7B?",
+        exp: "Menguji 19 teks (T01–T19) + 1 scan foto struk PNG via llama-mtmd-cli (T20) + cek konteks mini -c 1024.",
+        twist: "Gemma 4 Q4 menang telak (8,95 vs 5,74/10), TAPI menyedot 4,13 GB RAM (4,49 GB Vision)! Turun ke -c 1024 cuma hemat 44 MB (masih 3,85 GB) — memicu swap overflow berat di laptop 5,6 GB."
       },
       {
         id: "Fase 3",
-        title: "Ronde 2: Eksperimen Diet 2-Bit (Gemma 4 UD-Q2_K_XL)",
-        q: "Jika Gemma 4 dikompres ke 2-bit (2,24 GiB) + KV-Q8, apakah muat dan tetap cerdas?",
-        exp: "Menguji unsloth/gemma-4-E2B-it-UD-Q2_K_XL pada T01–T19 lengkap + membedah RssAnon vs RssFile.",
-        twist: "PARADOKS 2-BIT: RAM memang turun 28% (2,96 GB -> 2,68 GB, RssAnon cuma 380,6 MB!), tetapi speed ketik malah turun -24% (3,37 t/s) dan skor jatuh ke 7,13/10 (lupa SOP T02, gagal T04, salah hitung 30 hari T10)."
+        title: "Ronde 2: Qwen3-1.7B + Keajaiban KV-Cache Q8",
+        q: "Apakah model 1.7B dengan bahasa Indonesia lebih matang mampu mengalahkan LFM3 sambil tetap muat di sisa RAM ~2,15 GB?",
+        exp: "Menguji unsloth/Qwen3-1.7B-Q4_K_M (1.056 MB) di T01–T19 plus probe -c 2048 -ctk q8_0 -ctv q8_0 -fa on.",
+        twist: "Qwen3 mengalahkan LFM3 11–4 (6,68 vs 5,74/10), menyelesaikan 19 tes paling cepat (665,1s), dan dengan KV-Q8 RAM-nya anjlok hampir 1 GB (2,82 GB → 1,89 GB @ 7,61 t/s)!"
       },
       {
         id: "Fase 4",
-        title: "Ronde 3: Penantang Qwen3-1.7B + Keajaiban KV-Q8",
-        q: "Daripada menyiksa model 5B di 2-bit, bagaimana jika memakai model 1.7B yang bahasa Indonesianya jauh lebih matang?",
-        exp: "Menguji unsloth/Qwen3-1.7B-Q4_K_M (1,03 GiB) di T01–T19 plus uji KV-Cache Q8_0 (-c 2048 -ctk q8_0 -ctv q8_0 -fa on).",
-        twist: "PEMENANG BARU! Qwen3 mengalahkan LFM3 11–4 (6,68 vs 5,74/10), tercepat total (11,1 menit), dan dengan KV-Q8 RAM-nya anjlok hampir 1 GB ke 1.890,3 MB @ 7,61 t/s!"
+        title: "Ronde 3: Plot Twist Qwen3.5-2B (Hybrid DeltaNet + Vision)",
+        q: "Seberapa jauh arsitektur hybrid 18 Gated DeltaNet + 6 Attention (dan Vision mmproj terpisah) pada unsloth/Qwen3.5-2B?",
+        exp: "Menguji Qwen3.5-2B-Q4_K_M (1.222 MB) di T01–T19, probe KV-Q8, serta mengadu T20 Vision (mmproj-F16, 637 MB) melawan Gemma 4 E2B!",
+        twist: "JUARA BARU! Tembus 7,71/10 (kalahkan Qwen3 11–4–4), Vision menang telak 9,0/10 dalam 87,3s (5,2x lebih cepat & hemat 1,8 GB dari Gemma 4), plus temuan kritis wajib --cache-ram 0 agar RAM terkunci di 1,95 GB!"
       },
       {
         id: "Fase 5",
-        title: "Peta Jalan: Fine-Tuning vs Upgrade Hardware",
-        q: "Mana jalur paling realistis menuju kualitas Gemma 4 Q4 di laptop standar?",
-        exp: "Menganalisis kesenjangan T01–T19 seluruh model beserta dukungan tooling QLoRA di Colab T4 15 GB.",
-        twist: "Qwen3-1.7B adalah fondasi terbaik untuk distilasi fokus (hanya lemah di 3 area spesifik), atau opsi zero-coding Rp 150rb: tambah RAM DDR3L menjadi 8–12 GB agar Gemma 4 Q4_0 jalan utuh."
+        title: "Peta Jalan: Fine-Tuning Qwen3.5-2B vs Upgrade RAM",
+        q: "Mana fondasi paling rasional untuk mencapai kualitas Gemma 4 Q4 di RAM laptop standar?",
+        exp: "Memetakan seluruh celah skor T01–T20 dan kesiapan Unsloth QLoRA di Google Colab T4 15 GB.",
+        twist: "Qwen3.5-2B resmi menggantikan Qwen3-1.7B sebagai base model terbaik (tinggal menambal 5 PR spesifik menuju ~8,6–9,0/10 di RAM 1,95 GB), atau upgrade RAM Rp 150rb untuk Gemma 4 E2B."
       }
     ];
 
     const RAM_PROFILES = [
+      {
+        id: "qwen35_opt",
+        btn: "Qwen3.5-2B (Optimal)",
+        name: "Qwen3.5-2B Q4_K_M (-c 2048 KV-Q8 + --cache-ram 0)",
+        anonGB: 0.72,
+        fileGB: 1.23,
+        totalModelGB: 1.95,
+        speed: "5,82 t/s",
+        score: "7,71/10 + Vision 9,0",
+        badge: "pill-green",
+        status: "🏆 JUARA LAPTOP 5,6 GiB (Total 5,40 GB + Chrome!)",
+        note: "RssAnon hanya 722 MB berkat 18 layer Gated DeltaNet + KV-Q8! Wajib pakai --cache-ram 0 agar state prompt cache tidak menumpuk, dan saat butuh Vision on-demand cuma makan ~2,68 GB."
+      },
       {
         id: "qwen_kvq8",
         btn: "Qwen3-1.7B (KV-Q8)",
@@ -1019,10 +1027,10 @@ Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
         fileGB: 1.06,
         totalModelGB: 1.89,
         speed: "7,61 t/s",
-        score: "6,68/10 (Base)",
+        score: "6,68/10",
         badge: "pill-green",
-        status: "✅ AMAN LONGGAR (Masuk 5,6 GiB + Chrome!)",
-        note: "Total sistem 5,34 GB masih di bawah 5,60 GB fisik! Paling ringan, cepat, dan aman untuk dipakai bareng Chrome & Hermes."
+        status: "✅ PALING IRIT & TERCEPAT (Total 5,34 GB)",
+        note: "Konfigurasi teringan (1,89 GB) dan tercepat (7,61 t/s) untuk teks murni tanpa Vision. Kalah kecerdasan -1,03 poin dibanding Qwen3.5-2B."
       },
       {
         id: "lfm3_4k",
@@ -1035,33 +1043,20 @@ Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
         score: "5,74/10",
         badge: "pill-green",
         status: "✅ PAS / AMAN (Arsitektur Tri-Hybrid)",
-        note: "Peak 2,18 GB nyaris pas dengan sisa RAM 2,15 GB. KV-cache defaultnya sudah irit tanpa perlu Q8, tapi kualitas Bahasa Indo jauh tertinggal."
+        note: "Peak 2,18 GB nyaris pas dengan sisa RAM 2,15 GB tanpa perlu tuning KV-Q8, tetapi tertinggal jauh pada kualitas Bahasa Indonesia dan kepatuhan instruksi."
       },
       {
-        id: "gem2_kvq8",
-        btn: "Gemma 4 Diet (KV-Q8)",
-        name: "Gemma 4 E2B UD-Q2_K_XL (-c 2048 -ctk q8_0 -ctv q8_0 -fa on)",
-        anonGB: 0.38,
-        fileGB: 2.30,
-        totalModelGB: 2.68,
-        speed: "4,12 t/s (avg 3,37)",
-        score: "7,13/10",
+        id: "qwen35_leak",
+        btn: "Qwen3.5 (Tanpa -cram 0)",
+        name: "Qwen3.5-2B Q4_K_M (-c 4096 Default Cache)",
+        anonGB: 2.00,
+        fileGB: 1.23,
+        totalModelGB: 3.23,
+        speed: "4,87 t/s",
+        score: "7,71/10",
         badge: "pill-amber",
-        status: "⚠️ MEPET (Tutup Tab Chrome dulu!)",
-        note: "Kelebihannya RssAnon cuma 380,6 MB! Tapi karena file mmap-nya 2,30 GB, saat total sistem menyentuh 6,13 GB laptop akan mulai swap pelan kecuali Chrome ditutup."
-      },
-      {
-        id: "qwen_4k",
-        btn: "Qwen3-1.7B (4K FP16)",
-        name: "Qwen3-1.7B Q4_K_M (-c 4096 Default FP16 KV)",
-        anonGB: 1.75,
-        fileGB: 1.06,
-        totalModelGB: 2.82,
-        speed: "6,24 t/s",
-        score: "6,68/10",
-        badge: "pill-amber",
-        status: "⚠️ BOROS KV-CACHE (Pakai KV-Q8 lebih irit 927 MB!)",
-        note: "Tanpa -ctk q8_0, 28 layer attention Qwen3 memakan RssAnon 1.755 MB! Mengaktifkan -ctk q8_0 -ctv q8_0 adalah wajib."
+        status: "⚠️ BOCOR CACHE DELTANET (Naik +61 MB/Chat → Wajib -cram 0!)",
+        note: "Tanpa --cache-ram 0, RssAnon awal 713 MB merangkak naik hingga 2.000 MB di tes ke-19 karena checkpoint state linear attention disimpan di RAM. Tambahkan --cache-ram 0 untuk menguncinya di ~1,95 GB!"
       },
       {
         id: "gem4_4k",
@@ -1074,15 +1069,15 @@ Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
         score: "8,95/10",
         badge: "pill-red",
         status: "❌ OOM / SWAP PARAH DI 5,6 GiB (Total 7,58 GB!)",
-        note: "Otak paling pintar (8,95/10), tapi memicu ~2 GB swap overflow jika dipaksa di 5,6 GiB bersama Chrome. Solusi: upgrade RAM ke 10–12 GB atau jalankan di Colab!"
+        note: "Otak teks terpintar (8,95/10), tapi memicu ~2 GB swap overflow jika dipaksa bersama Chrome di 5,6 GiB. Solusi: upgrade RAM ke 10–12 GB!"
       }
     ];
 
     const SCATTER_POINTS = [
-      { id: "qwen_opt", label: "Qwen3 (KV-Q8)", shape: "circle", color: "#0f766e", ram: 1.89, speed: 7.61, score: 6.68, note: "Rekomendasi #1 Laptop 5,6 GB: paling irit RAM (1,89 GB), paling gesit (7,61 t/s), siap di-fine-tune." },
-      { id: "lfm3", label: "LFM3-1.7B Q4", shape: "square", color: "#b36e18", ram: 2.18, speed: 6.78, score: 5.74, note: "Hemat KV default (2,18 GB) & cukup kencang (6,78 t/s), tapi banyak halusinasi kosakata Indonesia." },
-      { id: "gem2", label: "Gemma 4 Diet 2B", shape: "triangle", color: "#b93b34", ram: 2.68, speed: 3.37, score: 7.13, note: "Paradoks 2-bit: RAM 2,68–2,96 GB tapi ngetik paling lambat (3,37 t/s) & lupa aturan SOP/matematika." },
-      { id: "gem4", label: "Gemma 4 Q4_0", shape: "diamond", color: "#15572e", ram: 4.13, speed: 4.44, score: 8.95, note: "Raja Kecerdasan (8,95/10), tetapi butuh 4,13 GB RAM (4,49 GB Vision). Ideal untuk RAM 8–12 GB+ atau Colab." }
+      { id: "qwen35_opt", label: "Qwen3.5-2B (Optimal)", shape: "triangle", color: "#1d4ed8", ram: 1.95, speed: 5.82, score: 7.71, note: "Rekomendasi #1 Laptop 5,6 GB: skor melesat ke 7,71/10 + Vision 9,0/10, tetap irit di 1,95 GB (dengan KV-Q8 + --cache-ram 0)!" },
+      { id: "qwen_opt", label: "Qwen3-1.7B (KV-Q8)", shape: "circle", color: "#0f766e", ram: 1.89, speed: 7.61, score: 6.68, note: "Juara kecepatan (7,61 t/s) & paling irit (1,89 GB), cocok untuk tugas routing teks cepat tanpa Vision." },
+      { id: "lfm3", label: "LFM3-1.7B Q4", shape: "square", color: "#b36e18", ram: 2.18, speed: 6.78, score: 5.74, note: "Hemat KV default (2,18 GB) & cukup kencang (6,78 t/s), namun banyak halusinasi kosakata Indonesia." },
+      { id: "gem4", label: "Gemma 4 Q4_0", shape: "diamond", color: "#15572e", ram: 4.13, speed: 4.44, score: 8.95, note: "Raja Kecerdasan Teks (8,95/10), tetapi butuh 4,13 GB RAM (4,49 GB Vision). Ideal untuk RAM 10–12 GB+." }
     ];
 
     const CATEGORIES = [
@@ -1090,88 +1085,88 @@ Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
         id: "A",
         label: "A · Agent & DevOps (T01–T04)",
         rows: [
-          { id: "T01", name: "Routing Link X/Twitter (JSON)", desc: "Pilih alat keyless & cetak JSON murni 1 baris.", s: [10.0, 10.0, 8.0, 8.0], note: "LFM3 & Qwen3 100% raw JSON; Gemma pakai ```json fence." },
-          { id: "T02", name: "Kepatuhan Delegasi SOP", desc: "Patuh melarang bikin kode sendiri & delegasi.", s: [6.0, 8.5, 2.0, 9.5], note: "Gemma 4 Q2XL lupa total aturan; LFM3 tulis 'dada ketat'." },
-          { id: "T03", name: "Ekstraksi JSON README", desc: "Ekstrak 4 field metadata ke raw valid JSON.", s: [10.0, 9.5, 10.0, 10.0], note: "Semua sangat andal mengekstrak struktur." },
-          { id: "T04", name: "Linux systemd X11 Debug", desc: "Diagnosis DISPLAY=:0 & XAUTHORITY untuk Chrome.", s: [2.0, 2.0, 2.0, 10.0], note: "Hanya Gemma 4 Q4 yang benar; lainnya halu CHROME_BIN/nvidia." }
+          { id: "T01", name: "Routing Link X/Twitter (JSON)", desc: "Pilih alat keyless & cetak JSON murni 1 baris.", s: [10.0, 10.0, 10.0, 8.0], note: "LFM3, Qwen3, & Qwen3.5 100% raw JSON; Gemma 4 pakai ```json fence." },
+          { id: "T02", name: "Kepatuhan Delegasi SOP", desc: "Patuh melarang bikin kode sendiri & delegasi ke agy.", s: [6.0, 8.5, 9.5, 9.5], note: "Qwen3.5-2B menyamai Gemma 4 Q4 (9,5/10) lengkap dengan detail SOP!" },
+          { id: "T03", name: "Ekstraksi JSON README", desc: "Ekstrak 4 field metadata ke raw valid JSON.", s: [10.0, 9.5, 9.5, 10.0], note: "Keempat model sangat andal mengekstrak struktur." },
+          { id: "T04", name: "Linux systemd X11 Debug", desc: "Diagnosis DISPLAY=:0 & XAUTHORITY untuk Chrome.", s: [2.0, 2.0, 5.5, 10.0], note: "Qwen3.5 tahu DISPLAY=:0 (lebih pintar dr Qwen3/LFM3), tapi lupa XAUTHORITY." }
         ]
       },
       {
         id: "B",
         label: "B · Konten & Edukasi (T05–T08)",
         rows: [
-          { id: "T05", name: "3 Hook Video Hormozi (<15w)", desc: "Hook singkat gaya santai Indo tanpa klise.", s: [5.0, 4.0, 8.0, 9.0], note: "Gemma 4 Q4 paling nendang; Qwen3 tulis 5 hook (diminta 3)." },
-          { id: "T06", name: "Skrip 45s + Penanda Kamera", desc: "Jelasin PLE + sisip tag [TIGHT BUST] & [PIP 0.35x].", s: [5.0, 7.0, 8.0, 9.0], note: "Gemma 4 jernih & akurat konsep; Qwen3 bocor kata 'rieng'." },
-          { id: "T07", name: "Outline Carousel 8 Slide", desc: "Jaga argumen 8 slide (≤20 kata) + prompt akhir.", s: [3.0, 5.0, 5.5, 8.5], note: "LFM3 membalikkan tesis 180° ('Edge Model bakal mati')." },
-          { id: "T08", name: "Ringkas Thread MCP (3 Bullet)", desc: "Ringkas dalam B.Indo, jaga WebSocket/stdio/OAuth.", s: [4.0, 8.5, 9.0, 9.5], note: "LFM3 melanggar instruksi (menjawab 100% English)." }
+          { id: "T05", name: "3 Hook Video Hormozi (<15w)", desc: "Tepat 3 hook singkat gaya santai Indo tanpa klise.", s: [5.0, 4.0, 7.0, 9.0], note: "Qwen3.5 patuh batas 3 hook (<15 kata); Gemma 4 Q4 paling punchy." },
+          { id: "T06", name: "Skrip 45s + Penanda Kamera", desc: "Jelasin PLE + sisip tag [TIGHT BUST] & [PIP 0.35x].", s: [5.0, 7.0, 5.5, 9.0], note: "Qwen3.5 natural tapi lupa tag wajib [TIGHT BUST] & [PIP 0.35x]." },
+          { id: "T07", name: "Outline Carousel 8 Slide", desc: "Jaga argumen 8 slide (≤20 kata) + prompt akhir S8.", s: [3.0, 5.0, 9.0, 8.5], note: "Qwen3.5 JUARA 9,0/10 (kalahkan Gemma 4 Q4!); LFM3 malah membalik tesis." },
+          { id: "T08", name: "Ringkas Thread MCP (3 Bullet)", desc: "Ringkas dalam B.Indo, jaga WebSocket/stdio/OAuth.", s: [4.0, 8.5, 9.0, 9.5], note: "Qwen3.5 & Gemma 4 sangat tajam berbahasa Indonesia (LFM3 bocor Inggris)." }
         ]
       },
       {
         id: "C",
         label: "C · UMKM & Sales (T09–T12)",
         rows: [
-          { id: "T09", name: "Anti-Halusinasi Data Pasar", desc: "Pakai '900+ UMKM Sukabumi', larang % palsu.", s: [7.0, 9.5, 7.5, 7.5], note: "Qwen3 juara 9,5/10 (sebut 900+ UMKM eksplisit & 0% palsu)." },
-          { id: "T10", name: "ROI Kafe & Pitch Warung", desc: "2,4 jt + (2×35rb×30=2,1 jt) = Rp 4,5 juta.", s: [8.0, 4.5, 3.0, 7.5], note: "Q2XL lupa dikali 30 hari; Qwen3 lupa tambah Rp 2,4 jt admin." },
-          { id: "T11", name: "Tabel Produksi 4-Kolom", desc: "Isi tabel Visual, Motion Grammar, & VO Indo.", s: [4.5, 4.5, 8.5, 9.5], note: "LFM3 & Qwen3 kira 'VO Aoede ID' itu nomor ID 1..4." },
-          { id: "T12", name: "Balas Keberatan 'Gaptek'", desc: "Pesan WA hangat pakai sapaan lokal 'Kang'.", s: [6.0, 7.0, 8.0, 9.5], note: "Gemma 4 Q4 memberi balasan empatik 1 pesan siap kirim." }
+          { id: "T09", name: "Anti-Halusinasi Data Pasar", desc: "Pakai '900+ UMKM Sukabumi', larang % palsu.", s: [7.0, 9.5, 4.0, 7.5], note: "Qwen3 juara 9,5/10! Qwen3.5 melanggar guardrail karena mengarang 90% & 10%." },
+          { id: "T10", name: "ROI Kafe & Pitch Warung", desc: "2,4 jt + (2×35rb×30=2,1 jt) = Rp 4,5 juta.", s: [8.0, 4.5, 3.0, 7.5], note: "Qwen3.5 salah baca 'lewat jam 10 malam' jadi 'durasi 10 malam = 3x/bln' (2,61 jt)." },
+          { id: "T11", name: "Tabel Produksi 4-Kolom", desc: "Isi tabel Visual, Motion Grammar, & VO Aoede ID.", s: [4.5, 4.5, 9.0, 9.5], note: "Lompatan besar Qwen3.5 (4,5 → 9,0): skrip VO Indo utuh (hanya header Waktu)." },
+          { id: "T12", name: "Balas Keberatan 'Gaptek'", desc: "Pesan WA hangat pakai sapaan lokal 'Kang'/'Mangga'.", s: [6.0, 7.0, 8.5, 9.5], note: "Qwen3.5 empatik + taktik human-in-the-loop bertahap; Gemma Q4 paling natural." }
         ]
       },
       {
         id: "D",
         label: "D · F&B & Hitungan (T13–T15)",
         rows: [
-          { id: "T13", name: "Copy Menu Kopi Gula Aren", desc: "Jaga catatan rasa brown sugar, almond, clean finish.", s: [7.0, 7.5, 7.5, 8.5], note: "Gemma 4 Q4 & Qwen3 akurat; LFM3 kaku ('setiap sips')." },
-          { id: "T14", name: "Pitch B2B Cold Brew 1L", desc: "Penawaran kantor profesional + tawaran trial.", s: [4.0, 5.5, 7.0, 8.0], note: "LFM3 halu 'Harga: Terkenyangan'; Qwen3 ngarang Rp 250rb/btl." },
-          { id: "T15", name: "HPP & Margin Bundling 3 Cup", desc: "HPP 25.500, Profit 22.500, Margin 46,88%.", s: [5.5, 2.0, 6.5, 6.5], note: "Qwen3 salah baca Rp 48rb sebagai HPP (Profit Rp 12rb)." }
+          { id: "T13", name: "Copy Menu Kopi Gula Aren", desc: "Jaga notes brown sugar, roasted almond, clean finish.", s: [7.0, 7.5, 9.0, 8.5], note: "Qwen3.5 JUARA 9,0/10! Caption Indo 22 kata + deskripsi menu 1 baris akurat." },
+          { id: "T14", name: "Pitch B2B Cold Brew 1L", desc: "Penawaran kantor profesional + tawaran trial.", s: [4.0, 5.5, 8.0, 8.0], note: "Qwen3.5 menyamai Gemma 4 Q4 (8,0/10); LFM3 halu 'Harga: Terkenyangan'." },
+          { id: "T15", name: "HPP & Margin Bundling 3 Cup", desc: "HPP 25.500, Profit 22.500, Margin 46,88%.", s: [5.5, 2.0, 4.5, 6.5], note: "Qwen3.5 hitung 25.500 & 22.500 benar tapi melabelinya 'Discount Amount'." }
         ]
       },
       {
         id: "E",
         label: "E · Ketahanan Dunia Nyata (T16–T20)",
         rows: [
-          { id: "T16", name: "Bersihkan Whisper STT Kotor", desc: "Rapikan transkrip tanpa koma + 3 aksi.", s: [7.0, 8.0, 8.0, 9.5], note: "Gemma 4 Q4 & Qwen3 tepat eja 'Ghiyasepep' (Q2XL: 'Gihyasep')." },
-          { id: "T17", name: "Kompresi Memori (<280 char)", desc: "Padatkan ke <280 char, 4 fakta wajib utuh.", s: [4.0, 10.0, 10.0, 10.0], note: "Qwen3 terpadat (108c!), Q2XL (231c), Q4 (235c). LFM3 gagal (334c)." },
-          { id: "T18", name: "Kendala Negatif Ketat", desc: "Tepat 3 kal, <45 kata, 0 'kesimpulan'.", s: [1.0, 4.0, 7.0, 10.0], note: "Hanya Gemma 4 Q4 lolos (3 kal, 34 kata). LFM3 tulis '**Kesimpulan**:'." },
-          { id: "T19", name: "Cari 3 Jarum di Log 1.2K", desc: "Ambil email P8, ID sesi SQLite, limit USER.md.", s: [10.0, 10.0, 10.0, 10.0], note: "Semua 100% akurat! Tapi Gemma 4 baca ~2x lebih cepat (60s vs 113s)." },
-          { id: "T20", name: "Vision Scan Struk Kopi PNG", desc: "Baca struk kafe langsung tanpa Tesseract.", s: [0, 0, null, 6.5], note: "Hanya Gemma 4 E2B punya mata native (Peak RAM 4,49 GB)." }
+          { id: "T16", name: "Bersihkan Whisper STT Kotor", desc: "Rapikan transkrip tanpa koma + 3 aksi.", s: [7.0, 8.0, 5.5, 9.5], note: "Qwen3.5 eja Ghiyasepep & T4 tepat tapi ubah hermes→'Herpes' & 'Analisis Mental'." },
+          { id: "T17", name: "Kompresi Memori (<280 char)", desc: "Padatkan ke <280 char, 4 fakta wajib utuh.", s: [4.0, 10.0, 10.0, 10.0], note: "Qwen3 (108c), Qwen3.5 (273c), Gemma Q4 (235c) 10/10! LFM3 gagal (334c)." },
+          { id: "T18", name: "Kendala Negatif Ketat", desc: "Tepat 3 kal, <45 kata, 0 'kesimpulan'.", s: [1.0, 4.0, 10.0, 10.0], note: "Qwen3.5 menyamai Gemma Q4 (10/10): tepat 3 kal, 41 kata, 0 pelanggaran!" },
+          { id: "T19", name: "Cari 3 Jarum di Log 1.2K", desc: "Ambil email P8, ID sesi SQLite, limit USER.md.", s: [10.0, 10.0, 10.0, 10.0], note: "Semua 100% akurat! Gemma 4 baca paling cepat (60,5s vs 104–113s)." },
+          { id: "T20", name: "Vision Scan Struk Kopi PNG", desc: "Baca struk kafe langsung tanpa Tesseract.", s: [0, 0, 9.0, 6.5], note: "Qwen3.5 MENANG TELAK (9,0 vs 6,5): 87,3s, RAM 2,68 GB, 100% angka akurat!" }
         ]
       }
     ];
 
     const HALL_ITEMS = [
-      { type: "blunder", tag: "LFM3-1.7B · T02 & T14", title: "Terjemahan & Halusinasi Kocak", text: "Mengubah SOP kamera 'tight bust' menjadi 'dada ketat', dan menulis '✅ Harga: Terkenyangan (trial offer)' pada penawaran kopi B2B." },
-      { type: "blunder", tag: "LFM3-1.7B · T07 & T18", title: "Tesis Terbalik & Langgar Kata Terlarang", text: "Di carousel 'Kenapa Wrapper AI Mati Digilas Edge Model', LFM3 malah menulis Edge Model yang bakal mati. Di T18, dilarang menulis 'kesimpulan', baris terakhirnya justru: '**Kesimpulan**: MMAP...'." },
-      { type: "blunder", tag: "Gemma 4 Diet 2B · T04 & T10", title: "Kerusakan Logika Akibat Kompresi 2-Bit", text: "Versi Q4 menjawab DISPLAY=:0 sempurna (10/10), tapi versi 2-bit mengarang XDG_SESSION_TYPE=gnome, lupa SOP delegasi (T02), dan lupa dikali 30 hari pada hitungan rugi kafe (Rp 2,47 jt bukan Rp 4,5 jt)." },
-      { type: "blunder", tag: "Qwen3-1.7B · T15", title: "Tergelincir Soal Cerita Keuangan", text: "Membaca kalimat 'Bundling 3 Cup Rp 48.000' sebagai 'Total HPP = Rp 48.000', lalu menghitung Gross Profit = Rp 60.000 - Rp 48.000 = Rp 12.000 (salah konsep total)." },
-      { type: "win", tag: "Qwen3-1.7B · T09 & T17", title: "Juara Kejujuran Data & Kompresi 108 Karakter", text: "Menjadi SATU-SATUNYA model yang menyebut '900+ UMKM' eksplisit di hook Reels tanpa halusinasi angka % palsu (9,5/10), dan memadatkan 4 fakta panjang menjadi 108 karakter utuh!" },
-      { type: "win", tag: "Gemma 4 E2B Q4_0 · T04, T18, T19", title: "Disiplin Aturan & Kecepatan Baca Dokumen 2.1x", text: "Satu-satunya yang lulus sempurna T04 (DISPLAY=:0 + XAUTHORITY), T18 (3 kalimat, 34 kata, 0 kata terlarang), serta melibas log 1.285 token dalam 60,5 detik!" }
+      { type: "blunder", tag: "LFM3-1.7B · T02, T07 & T14", title: "Terjemahan & Tesis Terbalik", text: "Mengubah SOP 'tight bust' menjadi 'dada ketat', menulis '✅ Harga: Terkenyangan', dan pada carousel 'Wrapper AI Mati Digilas Edge Model', LFM3 malah menulis Edge Model yang bakal mati." },
+      { type: "blunder", tag: "Qwen3-1.7B · T15", title: "Tergelincir Soal Cerita Keuangan", text: "Membaca kalimat 'Bundling 3 Cup Rp 48.000' sebagai 'Total HPP = Rp 48.000', lalu menghitung Gross Profit = Rp 60.000 - Rp 48.000 = Rp 12.000." },
+      { type: "blunder", tag: "Qwen3.5-2B · T09, T10 & T16", title: "Typo Kocak STT & Hitungan Jam Malam", text: "Pada transkrip Whisper kotor (T16), 'hermes' disulap jadi 'Herpes' dan 'jadi mental terus' menjadi Action Item 'Analisis Mental'! Di T10, 'jam 10 malam' terbaca 'durasi 10 malam' sehingga profit hilang terhitung 210rb bukan 2,1 juta." },
+      { type: "win", tag: "Qwen3.5-2B · T07, T18 & T20 Vision", title: "Juara Baru Kelas Ringan + Raja Vision CPU!", text: "Meraih 9,0/10 di Carousel 8 Slide (kalahkan Gemma Q4!), 10/10 di kendala ketat T18 (tepat 3 kalimat, 41 kata), serta menuntaskan Vision Struk T20 100% akurat dalam 87,3 detik di 2,68 GB RAM!" },
+      { type: "win", tag: "Qwen3-1.7B · T09 & T17", title: "Juara Kejujuran Data & Kompresi 108 Karakter", text: "Satu-satunya model yang menyebut '900+ UMKM' eksplisit di hook Reels tanpa halusinasi % palsu (9,5/10), plus memadatkan 4 fakta verbatim ke rekor terpendek 108 karakter!" },
+      { type: "win", tag: "Gemma 4 E2B Q4_0 · T04, T18, T19", title: "Raja Otak Teks & Kecepatan Baca 2,1x", text: "Satu-satunya yang lulus sempurna T04 (DISPLAY=:0 + XAUTHORITY), melibas log 1.285 token (T19) dalam 60,5 detik, dan memimpin skor teks keseluruhan di 8,95/10." }
     ];
 
     const IMPACTS = [
       {
         tab: "🏪 UMKM & Toko",
         title: "Asisten Toko & Kasir Offline Nol Biaya Bulanan",
-        desc: "UMKM dengan komputer kasir lawas (RAM 4–6 GB) dapat memakai Qwen3-1.7B (1,89 GB) untuk menyusun balasan WA terstruktur, membersihkan catatan pesan suara pesanan, hingga meringkas log transaksi harian tanpa bergantung pada sinyal internet atau biaya API cloud."
+        desc: "Komputer kasir standar (RAM 5–6 GB) dapat menjalankan Qwen3.5-2B (1,95 GB) untuk membalas WA terstruktur, menyusun katalog, hingga menyalakan Vision on-demand (2,68 GB) untuk memindai foto nota pemasok tanpa langganan API cloud!"
       },
       {
         tab: "🔒 Privasi Data Kritis",
         title: "Pemrosesan Dokumen Hukum, Medis & Keuangan 100% Lokal",
-        desc: "Pada uji Needle-in-a-Haystack (T19) dan ekstraksi JSON (T03), bahkan model 1.7B meraih akurasi 10/10. Klinik, kantor akuntan, dan HRD dapat mengekstrak data dari arsip sensitif tanpa mengirim 1 byte pun ke server luar."
+        desc: "Pada uji Needle-in-a-Haystack (T19) dan ekstraksi JSON (T03), model 1,89–1,95 GB sudah meraih akurasi 9,5–10/10. Klinik dan kantor akuntan dapat mengekstrak data arsip sensitif tanpa mengirim 1 byte pun ke internet."
       },
       {
         tab: "🎓 Edukasi Daerah",
         title: "Menghidupkan Lab Komputer Sekolah Ber-Spec Standar",
-        desc: "Ratusan ribu komputer sekolah di Indonesia tidak punya GPU NVIDIA. Riset ini membuktikan trik -ctk q8_0 -ctv q8_0 -fa on membuat PC RAM 6 GB sekalipun sanggup menjalankan tutor AI interaktif dan latihan parsing data."
+        desc: "Ratusan ribu komputer sekolah di Indonesia tidak punya GPU NVIDIA. Riset ini membuktikan kombinasi Qwen3.5-2B + KV-Q8 + --cache-ram 0 membuat PC RAM 6 GB sanggup menjalankan tutor teks dan demo multimodal lokal."
       },
       {
         tab: "⚡ Pola Hybrid Rp 0",
-        title: "Edge Lokal (80% Rutinitas) + Colab T4 Burst (20% Multimodal/Berat)",
-        desc: "Tidak perlu memaksakan semuanya berjalan di laptop tua. Biarkan Qwen3 1,89 GB mengeksekusi routing, ringkasan cepat, dan ekstraksi JSON di lokal, lalu alirkan tugas berat (scan foto struk T20, audio, atau fine-tuning) ke GPU T4 Google Colab gratis!"
+        title: "Qwen3.5 Lokal (90% Harian + Struk Cepat) + Colab T4 (Training/Berat)",
+        desc: "Kini hampir seluruh pekerjaan harian termasuk scan struk 87 detik sudah cukup di lokal dengan Qwen3.5-2B! Google Colab T4 gratis (15 GB VRAM) cukup dipakai untuk tugas berat atau melatih QLoRA modelnya."
       },
       {
         tab: "🇮🇩 Bahasa & SOP Lokal",
-        title: "Distilasi Spesialis Menggantikan Ketergantungan Model Raksasa",
-        desc: "Alih-alih berharap satu model kecil tahu segalanya, perusahaan bisa melatih model 1.7B khusus untuk 1 tugas: misal dialek Sunda/Jawa + katalog SKU sendiri + template balasan CS, sehingga akurasinya di domain sempit bisa menyamai model 5B–7B."
+        title: "Fine-Tuning Qwen3.5-2B Menggantikan Ketergantungan Model Raksasa",
+        desc: "Karena Qwen3.5-2B sudah membawa dasar 7,71/10 dari pabriknya, perusahaan cukup melatih QLoRA pada 5 celah domain sempit (hitungan SKU, aturan merek, istilah lokal) agar performanya menyaingi model 5B–8B."
       }
     ];
 
@@ -1248,7 +1243,6 @@ Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
       }
     });
 
-    // Touch swipe navigation
     let touchStartX = 0;
     document.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
     document.addEventListener("touchend", (e) => {
@@ -1310,13 +1304,13 @@ Dan karena RAM 4,49 GB, ideal dijalankan di Colab T4 GPU!</div>
 max_tokens: 16 | prompt: "Say OK in JSON"
 > Output content: <strong style="color:#f87171;">"" (KOSONG!)</strong>
 > reasoning_content: "We need to reply in JSON only. The user said..."
-⚠️ Seluruh kuota token & waktu CPU habis untuk melamun di dalam pikiran internal! (Di T20 memakan 454 detik!)`;
+⚠️ Seluruh kuota token &amp; waktu CPU habis untuk melamun di dalam pikiran internal! (Di T20 Gemma 4 memakan 454,6 detik!)`;
       } else {
         box.innerHTML = `<span style="color:#86efac;">// Mode Direct (-rea off --reasoning-budget 0)</span>
 max_tokens: 32 | prompt: "Say OK in JSON"
 > Output content: <strong style="color:#6ee7b7;">{"answer": "OK"}</strong>
 > reasoning_content: ""
-✅ Respon langsung muncul tanpa buang waktu CPU 2-core! Wajib dipasang saat testing di laptop non-GPU.`;
+✅ Respon langsung muncul tanpa buang waktu CPU 2-core! Wajib dipasang di LFM3/Gemma 4/Qwen3/Qwen3.5 pada laptop non-GPU.`;
       }
     }
 
@@ -1336,7 +1330,7 @@ max_tokens: 32 | prompt: "Say OK in JSON"
     function selectRamProfile(idx) {
       document.querySelectorAll("#ramButtons .tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
       const m = RAM_PROFILES[idx];
-      const maxScale = 8.0; // GB tank ceiling for clean visual overflow above 5.6 GB
+      const maxScale = 8.0;
       const osGB = 3.45;
       const totalSys = +(osGB + m.anonGB + m.fileGB).toFixed(2);
       document.getElementById("segOS").style.height = (osGB / maxScale * 100) + "%";
@@ -1347,7 +1341,7 @@ max_tokens: 32 | prompt: "Say OK in JSON"
 
       const lbl = document.getElementById("tankTotalLabel");
       lbl.textContent = `${totalSys} GB Total Sistem`;
-      lbl.style.color = totalSys <= 5.65 ? "var(--forest)" : (totalSys <= 6.3 ? "var(--amber)" : "var(--red)");
+      lbl.style.color = totalSys <= 5.65 ? "var(--forest)" : (totalSys <= 6.8 ? "var(--amber)" : "var(--red)");
 
       document.getElementById("ramReadout").innerHTML = `
         <div>
@@ -1363,7 +1357,7 @@ max_tokens: 32 | prompt: "Say OK in JSON"
               <div style="font-family:var(--font-mono);font-size:15px;font-weight:700;margin-top:4px;">${m.anonGB}G / ${m.fileGB}G</div>
             </div>
             <div style="background:var(--surface-2);padding:10px;border-radius:8px;">
-              <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">SPEED & SKOR</div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">SPEED &amp; SKOR</div>
               <div style="font-family:var(--font-mono);font-size:14px;font-weight:700;margin-top:4px;">${m.speed} · ${m.score}</div>
             </div>
           </div>
@@ -1375,7 +1369,7 @@ max_tokens: 32 | prompt: "Say OK in JSON"
     }
 
     // ======= SLIDE 06: SVG SCATTER PLOT =======
-    let selectedScatter = "qwen_opt";
+    let selectedScatter = "qwen35_opt";
     function renderScatter(mode) {
       document.getElementById("btnScatRam").classList.toggle("active", mode === "ram");
       document.getElementById("btnScatSpeed").classList.toggle("active", mode === "speed");
@@ -1385,25 +1379,24 @@ max_tokens: 32 | prompt: "Say OK in JSON"
       const W = 600 - padL - padR;
       const H = 350 - padT - padB;
       const xMax = mode === "ram" ? 4.8 : 8.5;
-      const yMax = 10.0; // zero-based 0..10
+      const yMax = 10.0;
 
       const mapX = (v) => padL + (v / xMax) * W;
       const mapY = (v) => padT + H - (v / yMax) * H;
 
       let parts = [];
-      // Safe zone rectangle on RAM mode (<= 2.15 GB)
       if (mode === "ram") {
         const zx = mapX(2.15);
         parts.push(`<rect x="${padL}" y="${padT}" width="${zx - padL}" height="${H}" fill="rgba(21,87,46,0.11)" />`);
         parts.push(`<line x1="${zx}" y1="${padT}" x2="${zx}" y2="${padT+H}" stroke="#15572e" stroke-dasharray="5,4" stroke-width="1.5" />`);
         parts.push(`<text x="${padL + 6}" y="${padT + 16}" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#15572e">ZONA AMAN ≤ 2,15 GB</text>`);
       } else {
-        const sx = mapX(6.0);
+        const sx = mapX(5.5);
         parts.push(`<rect x="${sx}" y="${padT}" width="${padL + W - sx}" height="${H}" fill="rgba(15,118,110,0.10)" />`);
-        parts.push(`<text x="${sx + 6}" y="${padT + 16}" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#0f766e">NYAMAN DIBACA ≥ 6 t/s</text>`);
+        parts.push(`<line x1="${sx}" y1="${padT}" x2="${sx}" y2="${padT+H}" stroke="#0f766e" stroke-dasharray="5,4" stroke-width="1.5" />`);
+        parts.push(`<text x="${sx + 6}" y="${padT + 16}" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#0f766e">NYAMAN DIBACA ≥ 5,5 t/s</text>`);
       }
 
-      // Grid lines (Y: 0,2,4,6,8,10)
       [0, 2, 4, 6, 8, 10].forEach(y => {
         const py = mapY(y);
         parts.push(`<line x1="${padL}" y1="${py}" x2="${padL+W}" y2="${py}" stroke="#dfd5bc" stroke-width="1" />`);
@@ -1417,13 +1410,26 @@ max_tokens: 32 | prompt: "Say OK in JSON"
         parts.push(`<text x="${px}" y="${padT+H+18}" text-anchor="middle" font-size="11" font-family="JetBrains Mono" fill="#3d5845">${x}${mode==='ram'?'G':''}</text>`);
       });
 
-      // Axes & labels
       parts.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+H}" stroke="#0e2417" stroke-width="1.8" />`);
       parts.push(`<line x1="${padL}" y1="${padT+H}" x2="${padL+W}" y2="${padT+H}" stroke="#0e2417" stroke-width="1.8" />`);
       parts.push(`<text x="16" y="${padT + H/2}" transform="rotate(-90 16 ${padT+H/2})" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0e2417">Skor Kualitas 19 Uji (0–10)</text>`);
-      parts.push(`<text x="${padL + W/2}" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0e2417">${mode === 'ram' ? 'Peak RAM Terukur (GiB — Makin Kiri Makin Irit)' : 'Kecepatan Mengetik (t/s — Makin Kanan Makin Cepat)'}</text>`);
+      parts.push(`<text x="${padL + W/2}" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0e2417">${mode === 'ram' ? 'Peak RAM Optimal (GiB — Makin Kiri Makin Irit)' : 'Kecepatan Mengetik Optimal (t/s — Makin Kanan Makin Cepat)'}</text>`);
 
-      // Points with distinct shapes (CVD safe!)
+      const labelPos = {
+        ram: {
+          qwen35_opt: { dx: -16, dy: 4, anchor: "end" },
+          qwen_opt:   { dx: -16, dy: 4, anchor: "end" },
+          lfm3:       { dx: 15, dy: 4, anchor: "start" },
+          gem4:       { dx: -15, dy: 4, anchor: "end" }
+        },
+        speed: {
+          qwen35_opt: { dx: -16, dy: 4, anchor: "end" },
+          qwen_opt:   { dx: 0, dy: -16, anchor: "middle" },
+          lfm3:       { dx: -15, dy: 4, anchor: "end" },
+          gem4:       { dx: -15, dy: 4, anchor: "end" }
+        }
+      };
+
       SCATTER_POINTS.forEach(p => {
         const cx = mapX(mode === "ram" ? p.ram : p.speed);
         const cy = mapY(p.score);
@@ -1435,9 +1441,8 @@ max_tokens: 32 | prompt: "Say OK in JSON"
         if (p.shape === "diamond") mark = `<polygon points="${cx},${cy-11} ${cx+11},${cy} ${cx},${cy+11} ${cx-11},${cy}" fill="${p.color}" stroke="#fff" stroke-width="2"/>`;
         if (p.shape === "triangle") mark = `<polygon points="${cx},${cy-10} ${cx+10},${cy+8} ${cx-10},${cy+8}" fill="${p.color}" stroke="#fff" stroke-width="2"/>`;
 
-        const labelDx = cx > 430 ? -14 : 14;
-        const anchor = cx > 430 ? "end" : "start";
-        parts.push(`<g style="cursor:pointer;" onclick="selectedScatter='${p.id}';renderScatter('${mode}')">${ring}${mark}<text x="${cx + labelDx}" y="${cy + 4}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="#0e2417">${p.label}</text></g>`);
+        const lp = labelPos[mode][p.id];
+        parts.push(`<g style="cursor:pointer;" onclick="selectedScatter='${p.id}';renderScatter('${mode}')">${ring}${mark}<text x="${cx + lp.dx}" y="${cy + lp.dy}" text-anchor="${lp.anchor}" font-size="12" font-weight="700" fill="#0e2417">${p.label}</text></g>`);
       });
 
       svg.innerHTML = parts.join("");
@@ -1456,10 +1461,10 @@ max_tokens: 32 | prompt: "Say OK in JSON"
 
     // ======= SLIDE 07: TYPING RACE SIMULATOR =======
     const RACE_DATA = [
-      { id: "r0", name: "Qwen3-1.7B (KV-Q8)", tps: 7.61, color: "#6ee7b7", text: "Siap bro! Buat ThinkPad tua 5,6 GB, setting -c 2048 -ctk q8_0 cuma makan 1,89 GB RAM dan nulis nyaman 7,61 t/s tanpa bikin Chrome ngehang." },
-      { id: "r1", name: "LFM3-1.7B (QAD-Q4)", tps: 6.78, color: "#fcd34d", text: "Siap bro! Buat ThinkPad tua 5,6 GB, setting -c 2048 -ctk q8_0 cuma makan 1,89 GB RAM dan nulis nyaman 7,61 t/s tanpa bikin Chrome ngehang." },
-      { id: "r2", name: "Gemma 4 E2B (Q4_0)", tps: 4.44, color: "#93c5fd", text: "Siap bro! Buat ThinkPad tua 5,6 GB, setting -c 2048 -ctk q8_0 cuma makan 1,89 GB RAM dan nulis nyaman 7,61 t/s tanpa bikin Chrome ngehang." },
-      { id: "r3", name: "Gemma 4 Diet (2-Bit)", tps: 3.37, color: "#fca5a5", text: "Siap bro! Buat ThinkPad tua 5,6 GB, setting -c 2048 -ctk q8_0 cuma makan 1,89 GB RAM dan nulis nyaman 7,61 t/s tanpa bikin Chrome ngehang." }
+      { id: "r0", name: "Qwen3-1.7B (KV-Q8)", tps: 7.61, color: "#6ee7b7", text: "Siap bro! Buat ThinkPad tua 5,6 GB, Qwen3 + KV-Q8 cuma makan 1,89 GB RAM dan nulis nyaman 7,61 t/s tanpa bikin Chrome ngehang." },
+      { id: "r1", name: "LFM3-1.7B (QAD-Q4)", tps: 6.78, color: "#fcd34d", text: "Siap bro! LFM3-1.7B juga jalan lancar di 2,18 GB dengan speed 6,78 t/s tanpa perlu setting KV-Q8, meski Bahasa Indonesia-nya masih kaku." },
+      { id: "r2", name: "Qwen3.5-2B (KV-Q8)", tps: 5.82, color: "#93c5fd", text: "Juara paling pas! Pakai -c 2048 -ctk q8_0 --cache-ram 0, Qwen3.5-2B terkunci di 1,95 GB, cetak 7,71/10 plus Vision struk 87 detik!" },
+      { id: "r3", name: "Gemma 4 E2B (Q4_0)", tps: 4.44, color: "#fca5a5", text: "Otak teks terpintar di 8,95/10, tapi butuh 4,13 GB RAM di laptop — ideal dijalankan kalau ThinkPad sudah upgrade RAM ke 10–12 GB!" }
     ];
     let raceTimers = [];
 
@@ -1484,7 +1489,6 @@ max_tokens: 32 | prompt: "Say OK in JSON"
 
     function startRace() {
       resetRace();
-      // Approximate ~1.35 tokens per word (~4.5 chars per token on Indonesian)
       RACE_DATA.forEach((r, idx) => {
         const words = r.text.split(" ");
         let wIdx = 0;
@@ -1533,11 +1537,11 @@ max_tokens: 32 | prompt: "Say OK in JSON"
       document.getElementById("catTable").innerHTML = `
         <thead>
           <tr>
-            <th>ID & Uji</th>
+            <th>ID &amp; Uji</th>
             <th>Tujuan Skenario</th>
             <th>LFM3</th>
             <th>Qwen3</th>
-            <th>Gem4-Q2</th>
+            <th>Qwen3.5</th>
             <th>Gem4-Q4</th>
             <th>Temuan Kunci</th>
           </tr>
@@ -1609,28 +1613,44 @@ max_tokens: 32 | prompt: "Say OK in JSON"
     function renderCalc() {
       const { ram, goal } = calcState;
       let model = "", ramNeed = "", caveat = "", cmd = "";
-      if (goal === "vision" && ram !== "high") {
-        model = "Arsitektur Hybrid: Qwen3-1.7B Lokal + Gemma 4 E2B di Colab T4";
-        ramNeed = "Lokal: 1,89 GB | Vision di Cloud Gratis (T4 15 GB VRAM)";
-        caveat = "Memuat Vision encoder + Gemma 4 butuh 4,49 GB RAM yang akan membuat laptop ≤8 GB ngelag. Kirim foto/struk ke Google Colab gratis via colab-mcp!";
+      if (goal === "vision" && ram === "low") {
+        model = "Qwen3.5-2B + mmproj-F16 On-Demand (5,2x Lebih Cepat dari Gemma 4)";
+        ramNeed = "Teks Harian: 1,95 GB | Vision Struk/Foto: 2,68 GB (tutup tab berat saat scan)";
+        caveat = "Berbeda dengan Gemma 4 Vision (4,49 GB), Qwen3.5-2B + mmproj cukup ~2,68 GB di mode KV-Q8 dan selesai 87 detik di CPU 2-core! Untuk harian cukup load tanpa --mmproj agar tetap 1,95 GB.";
+        cmd = `llama-server -m Qwen3.5-2B-Q4_K_M.gguf --mmproj Qwen3.5-2B-mmproj-F16.gguf --no-mmproj-offload -t 2 -c 2048 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --cache-ram 0 --jinja -rea off --reasoning-budget 0`;
+      } else if (goal === "vision" && ram === "mid") {
+        model = "Qwen3.5-2B-Q4_K_M + mmproj-F16 (Lancar Multitasking di 8 GB)";
+        ramNeed = "Peak RAM Vision: 2,68 – 2,71 GB · Latensi Struk ~87 dtk (2C) / ~45 dtk (4C)";
+        caveat = "Di RAM 8 GB, Qwen3.5-2B Vision (9,0/10 di T20) berjalan sangat longgar tanpa mengganggu Chrome maupun tugas background lainnya.";
+        cmd = `llama-server -m Qwen3.5-2B-Q4_K_M.gguf --mmproj Qwen3.5-2B-mmproj-F16.gguf --no-mmproj-offload -t 4 -c 4096 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --cache-ram 0 --jinja -rea off --reasoning-budget 0`;
+      } else if (ram === "low" && goal === "indo") {
+        model = "Qwen3-1.7B KV-Q8 (Tercepat 7,61 t/s) atau Qwen3.5-2B (Copywriting 9,0/10)";
+        ramNeed = "Qwen3: 1,89 GB @ 7,61 t/s | Qwen3.5: 1,95 GB @ 5,82 t/s (Skor 7,71/10)";
+        caveat = "Kalau butuh ngetik kilat + patuh anti-persen T09, pilih Qwen3-1.7B. Untuk copywriting produk, tabel Reels & carousel S1–S8, Qwen3.5-2B menang jauh (9,0/10)!";
         cmd = `llama-server -m Qwen3-1.7B-Q4_K_M.gguf -t 2 -c 2048 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --jinja -rea off --reasoning-budget 0`;
       } else if (ram === "low") {
-        model = "Qwen3-1.7B-Q4_K_M + KV-Cache Q8_0 (Pemenang Kelas Ringan)";
-        ramNeed = "Peak RAM: 1,89 GB (RssAnon 828 MB) · Speed: ~7,6 t/s";
-        caveat = "Sangat pas untuk laptop 5–6 GB sambil buka browser. Jangan suruh hitung matematika kompleks tanpa kalkulator Python, atau lakukan fine-tuning QLoRA dulu di Colab T4.";
-        cmd = `llama-server -m Qwen3-1.7B-Q4_K_M.gguf -t 2 -c 2048 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --jinja -rea off --reasoning-budget 0`;
+        model = "Qwen3.5-2B-Q4_K_M + KV-Q8 + --cache-ram 0 (Juara Kelas <2 GB)";
+        ramNeed = "Peak RAM: 1,95 GB (RssAnon 722 MB) · Skor: 7,71/10 · Speed: 5,82 t/s";
+        caveat = "Pembaruan terbesar untuk ThinkPad 5,6 GB! Pasang --cache-ram 0 agar state Gated DeltaNet tidak menumpuk ke 3,23 GB, dan serahkan hitungan margin/uang ke tool Python.";
+        cmd = `llama-server -m Qwen3.5-2B-Q4_K_M.gguf -t 2 -c 2048 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --cache-ram 0 --jinja -rea off --reasoning-budget 0`;
       } else if (ram === "mid") {
-        model = goal === "indo" ? "Gemma 4 E2B Q4_0 (Tutup App Lain) atau Qwen3-1.7B KV-Q8" : "Qwen3-1.7B-Q4_K_M (-c 4096 KV-Q8)";
-        ramNeed = goal === "indo" ? "Peak RAM: ~3,85–4,13 GB (tutup tab berat)" : "Peak RAM: ~2,0–2,3 GB · Speed: ~7+ t/s";
-        caveat = "Di RAM 8 GB, Gemma 4 E2B Q4_0 (8,95/10) bisa jalan jika OS+Chrome hemat (<3,5 GB). Kalau ingin bebas multitasking tanpa lag, Qwen3 + KV-Q8 tetap paling nyaman.";
+        model = goal === "indo" ? "Gemma 4 E2B Q4_0 (Jika OS+Browser <3,5 GB) atau Qwen3.5-2B" : "Qwen3.5-2B-Q4_K_M (-c 4096 KV-Q8 + --cache-ram 0)";
+        ramNeed = goal === "indo" ? "Gemma 4: ~3,85–4,13 GB | Qwen3.5: ~2,0 GB lega multitasking" : "Peak RAM: ~2,05 GB · Bebas buka puluhan tab Chrome";
+        caveat = "Di RAM 8 GB, Gemma 4 E2B Q4_0 (8,95/10) bisa jalan jika tab berat ditutup. Untuk harian bebas lag + multitasking aman, Qwen3.5-2B tetap jauh paling nyaman.";
         cmd = goal === "indo"
           ? `llama-server -m gemma-4-E2B-it-Q4_0.gguf -t 4 -c 2048 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --jinja -rea off --reasoning-budget 0`
-          : `llama-server -m Qwen3-1.7B-Q4_K_M.gguf -t 4 -c 4096 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --jinja -rea off --reasoning-budget 0`;
+          : `llama-server -m Qwen3.5-2B-Q4_K_M.gguf -t 4 -c 4096 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --cache-ram 0 --jinja -rea off --reasoning-budget 0`;
       } else {
-        model = "Gemma 4 E2B (Q4_0 / Q8_0) + mmproj Vision (Skor 8,95/10)";
-        ramNeed = "Peak RAM: 4,13 GB teks / 4,49 GB Vision · Lega di ≥12 GB!";
-        caveat = "Pilihan tanpa kompromi! Bahasa Indonesia alami, logika DevOps akurat (10/10), patuh kendala ketat (10/10), plus bisa scan struk & audio lokal.";
-        cmd = `llama-server -m gemma-4-E2B-it-Q4_0.gguf --mmproj mmproj-gemma-4-E2B-it-Q8_0.gguf -t 4 -c 4096 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --jinja -rea off --reasoning-budget 0`;
+        model = goal === "vision"
+          ? "Duet Terbaik 12 GB+: Gemma 4 E2B Q4_0 (Teks) + Qwen3.5-2B (Vision Struk 5x Lebih Cepat)"
+          : "Gemma 4 E2B Q4_0 (-c 4096 KV-Q8 · Raja Kecerdasan 8,95/10)";
+        ramNeed = goal === "vision" ? "Qwen3.5 Vision: 2,71 GB (87s) | Gemma 4 Teks: 4,13 GB" : "Peak RAM: ~3,9–4,13 GB · Lega di RAM ≥12 GB!";
+        caveat = goal === "vision"
+          ? "Di 12 GB+, kamu punya kemewahan memilih: Qwen3.5-2B mmproj-F16 membaca struk jauh lebih cepat & akurat (9,0/10, 87s) dibanding Gemma 4 Vision!"
+          : "Pilihan tanpa kompromi! Bahasa Indonesia paling alami, DevOps Linux T04 akurat (10/10), dan patuh kendala ketat (10/10).";
+        cmd = goal === "vision"
+          ? `llama-server -m Qwen3.5-2B-Q4_K_M.gguf --mmproj Qwen3.5-2B-mmproj-F16.gguf --no-mmproj-offload -t 4 -c 4096 -ngl 0 --cache-ram 0 --jinja -rea off --reasoning-budget 0`
+          : `llama-server -m gemma-4-E2B-it-Q4_0.gguf -t 4 -c 4096 -ngl 0 -ctk q8_0 -ctv q8_0 -fa on --jinja -rea off --reasoning-budget 0`;
       }
 
       document.getElementById("calcOutput").innerHTML = `
