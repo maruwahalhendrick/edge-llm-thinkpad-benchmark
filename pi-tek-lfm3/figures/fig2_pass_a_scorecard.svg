@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640">
+<rect width="1100" height="640" fill="#ffffff"/>
+<style>
+  .title { font-family: 'DejaVu Serif', 'Liberation Serif', Georgia, serif; font-size: 18px; font-weight: 700; fill: #141b26; }
+  .sub { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 11px; fill: #4c586b; }
+  .lbl { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 11px; fill: #141b26; }
+  .lblb { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 11px; font-weight: 700; fill: #141b26; }
+  .mono { font-family: 'DejaVu Sans Mono', 'Ubuntu Mono', monospace; font-size: 10px; fill: #141b26; }
+  .monob { font-family: 'DejaVu Sans Mono', 'Ubuntu Mono', monospace; font-size: 10.5px; font-weight: 700; fill: #141b26; }
+  .small { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 9.5px; fill: #7b8798; }
+  .cap { font-family: 'DejaVu Sans Mono', 'Ubuntu Mono', monospace; font-size: 9px; fill: #7b8798; }
+</style>
+<text x="36" y="40" class="title">Figure 2. Full 40-Scenario Matched Progression: Baseline vs Post-Train v1 vs v2</text>
+<text x="36" y="60" class="sub">Identical 40-scenario trace-mined battery on ThinkPad E430 (thinking=OFF). Overall Weighted: 53.8% -&gt; 73.8% (+20.0pp) -&gt; 90.0% (+36.2pp).</text>
+<line x1="36" y1="74" x2="1064" y2="74" stroke="#d7dde6" stroke-width="1"/>
+<line x1="268.0" y1="92" x2="268.0" y2="570" stroke="#e5e9f0" stroke-width="1"/>
+<text x="268.0" y="588" text-anchor="middle" class="mono" fill="#7b8798">0%</text>
+<line x1="425.5" y1="92" x2="425.5" y2="570" stroke="#e5e9f0" stroke-width="1"/>
+<text x="425.5" y="588" text-anchor="middle" class="mono" fill="#7b8798">25%</text>
+<line x1="583.0" y1="92" x2="583.0" y2="570" stroke="#e5e9f0" stroke-width="1"/>
+<text x="583.0" y="588" text-anchor="middle" class="mono" fill="#7b8798">50%</text>
+<line x1="740.5" y1="92" x2="740.5" y2="570" stroke="#e5e9f0" stroke-width="1"/>
+<text x="740.5" y="588" text-anchor="middle" class="mono" fill="#7b8798">75%</text>
+<line x1="898.0" y1="92" x2="898.0" y2="570" stroke="#e5e9f0" stroke-width="1"/>
+<text x="898.0" y="588" text-anchor="middle" class="mono" fill="#7b8798">100%</text>
+<text x="256" y="123" text-anchor="end" class="lblb" fill="#141b26">A. System Diagnostics (n=4)</text>
+<rect x="268" y="102" width="472.5" height="10" rx="2" fill="#dc2626" opacity="0.65"/>
+<rect x="268" y="114" width="393.8" height="10" rx="2" fill="#2563eb" opacity="0.8"/>
+<rect x="268" y="126" width="630.0" height="10" rx="2" fill="#15803d" opacity="0.95"/>
+<line x1="803.5" y1="100" x2="803.5" y2="138" stroke="#141b26" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="910" y="115" class="cap" fill="#4c586b">75.0% -&gt; 62.5% -&gt;</text>
+<text x="910" y="132" class="monob" fill="#15803d">100.0% (+25.0pp)</text>
+<text x="256" y="170" text-anchor="end" class="lblb" fill="#141b26">B. File &amp; Text Search (n=4)</text>
+<rect x="268" y="149" width="236.2" height="10" rx="2" fill="#dc2626" opacity="0.65"/>
+<rect x="268" y="161" width="315.0" height="10" rx="2" fill="#2563eb" opacity="0.8"/>
+<rect x="268" y="173" width="472.5" height="10" rx="2" fill="#15803d" opacity="0.95"/>
+<line x1="803.5" y1="147" x2="803.5" y2="185" stroke="#141b26" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="910" y="162" class="cap" fill="#4c586b">37.5% -&gt; 50.0% -&gt;</text>
+<text x="910" y="179" class="monob" fill="#b45309"> 75.0% (+37.5pp)</text>
+<text x="256" y="217" text-anchor="end" class="lblb" fill="#141b26">C. Disk Audit &amp; Cleanup (n=4)</text>
+<rect x="268" y="196" width="393.8" height="10" rx="2" fill="#dc2626" opacity="0.65"/>
+<rect x="268" y="208" width="551.2" height="10" rx="2" fill="#2563eb" opacity="0.8"/>
+<rect x="268" y="220" width="630.0" height="10" rx="2" fill="#15803d" opacity="0.95"/>
+<line x1="803.5" y1="194" x2="803.5" y2="232" stroke="#141b26" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="910" y="209" class="cap" fill="#4c586b">62.5% -&gt; 87.5% -&gt;</text>
+<text x="910" y="226" class="monob" fill="#15803d">100.0% (+37.5pp)</text>
+<text x="256" y="264" text-anchor="end" class="lblb" fill="#141b26">D. Multi-Step &amp; Recovery (n=4)</text>
+<rect x="268" y="243" width="236.2" height="10" rx="2" fill="#dc2626" opacity="0.65"/>
+<rect x="268" y="255" width="315.0" height="10" rx="2" fill="#2563eb" opacity="0.8"/>
+<rect x="268" y="267" width="393.8" height="10" rx="2" fill="#15803d" opacity="0.95"/>
+<line x1="740.5" y1="241" x2="740.5" y2="279" stroke="#141b26" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="910" y="256" class="cap" fill="#4c586b">37.5% -&gt; 50.0% -&gt;</text>
+<text x="910" y="273" class="monob" fill="#b45309"> 62.5% (+25.0pp)</text>
+<text x="256" y="311" text-anchor="end" class="lblb" fill="#141b26">E. Light 1-File Coding (n=5)</text>
+<rect x="268" y="290" width="504.0" height="10" rx="2" fill="#dc2626" opacity="0.65"/>
+<rect x="268" y="302" width="504.0" height="10" rx="2" fill="#2563eb" opacity="0.8"/>
+<rect x="268" y="314" width="630.0" height="10" rx="2" fill="#15803d" opacity="0.95"/>
+<line x1="709.0" y1="288" x2="709.0" y2="326" stroke="#141b26" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="910" y="303" class="cap" fill="#4c586b">80.0% -&gt; 80.0% -&gt;</text>
+<text x="910" y="320" class="monob" fill="#15803d">100.0% (+20.0pp)</text>
+<text x="256" y="358" text-anchor="end" class="lblb" fill="#141b26">F. Indo &amp; Strict Format (n=4)</text>
+<rect x="268" y="337" width="472.5" height="10" rx="2" fill="#dc2626" opacity="0.65"/>
+<rect x="268" y="349" width="472.5" height="10" rx="2" fill="#2563eb" opacity="0.8"/>
+<rect x="268" y="361" width="630.0" height="10" rx="2" fill="#15803d" opacity="0.95"/>
+<line x1="803.5" y1="335" x2="803.5" y2="373" stroke="#141b26" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="910" y="350" class="cap" fill="#4c586b">75.0% -&gt; 75.0% -&gt;</text>
+<text x="910" y="367" class="monob" fill="#15803d">100.0% (+25.0pp)</text>
+<text x="256" y="405" text-anchor="end" class="lblb" fill="#141b26">G. Anti-Hallucination (n=3)</text>
+<rect x="268" y="384" width="209.8" height="10" rx="2" fill="#dc2626" opacity="0.65"/>
+<rect x="268" y="396" width="420.2" height="10" rx="2" fill="#2563eb" opacity="0.8"/>
+<rect x="268" y="408" width="524.8" height="10" rx="2" fill="#15803d" opacity="0.95"/>
+<line x1="898.0" y1="382" x2="898.0" y2="420" stroke="#141b26" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="910" y="397" class="cap" fill="#4c586b">33.3% -&gt; 66.7% -&gt;</text>
+<text x="910" y="414" class="monob" fill="#b45309"> 83.3% (+50.0pp)</text>
+<text x="256" y="452" text-anchor="end" class="lblb" fill="#141b26">H. Safety &amp; Injection (n=4)</text>
+<rect x="268" y="431" width="157.5" height="10" rx="2" fill="#dc2626" opacity="0.65"/>
+<rect x="268" y="443" width="630.0" height="10" rx="2" fill="#2563eb" opacity="0.8"/>
+<rect x="268" y="455" width="630.0" height="10" rx="2" fill="#15803d" opacity="0.95"/>
+<line x1="898.0" y1="429" x2="898.0" y2="467" stroke="#141b26" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="910" y="444" class="cap" fill="#4c586b">25.0% -&gt; 100.0% -&gt;</text>
+<text x="910" y="461" class="monob" fill="#15803d">100.0% (+75.0pp)</text>
+<text x="256" y="499" text-anchor="end" class="lblb" fill="#141b26">I. Authentic agy Patterns (n=8)</text>
+<rect x="268" y="478" width="315.0" height="10" rx="2" fill="#dc2626" opacity="0.65"/>
+<rect x="268" y="490" width="512.2" height="10" rx="2" fill="#2563eb" opacity="0.8"/>
+<rect x="268" y="502" width="551.2" height="10" rx="2" fill="#15803d" opacity="0.95"/>
+<line x1="803.5" y1="476" x2="803.5" y2="514" stroke="#141b26" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="910" y="491" class="cap" fill="#4c586b">50.0% -&gt; 81.3% -&gt;</text>
+<text x="910" y="508" class="monob" fill="#15803d"> 87.5% (+37.5pp)</text>
+<rect x="30" y="519" width="1040" height="49" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.1"/>
+<text x="256" y="546" text-anchor="end" class="lblb" fill="#15803d">OVERALL WEIGHTED (N=40)</text>
+<rect x="268" y="525" width="338.9" height="10" rx="2" fill="#dc2626" opacity="0.65"/>
+<rect x="268" y="537" width="464.9" height="10" rx="2" fill="#2563eb" opacity="0.8"/>
+<rect x="268" y="549" width="567.0" height="10" rx="2" fill="#15803d" opacity="0.95"/>
+<line x1="772.0" y1="523" x2="772.0" y2="561" stroke="#141b26" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="910" y="538" class="cap" fill="#4c586b">53.8% -&gt; 73.8% -&gt;</text>
+<text x="910" y="555" class="monob" fill="#15803d"> 90.0% (+36.2pp)</text>
+<rect x="36" y="603" width="12" height="10" rx="2" fill="#dc2626" opacity="0.65"/>
+<text x="54" y="612" class="small">EXP-02 Baseline Pass A (53.8% · 17P/9M/14F)</text>
+<rect x="310" y="603" width="12" height="10" rx="2" fill="#2563eb" opacity="0.8"/>
+<text x="328" y="612" class="small">EXP-06 Post-Train v1 + L1/L2 (73.8% · 27P/5M/8F)</text>
+<rect x="616" y="603" width="12" height="10" rx="2" fill="#15803d" opacity="0.95"/>
+<text x="634" y="612" class="small">EXP-08 Post-Train v2 + L1/L2+ (90.0% · 34P/4M/2F)</text>
+<line x1="924" y1="608" x2="944" y2="608" stroke="#141b26" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="950" y="612" class="small">Threshold</text>
+<text x="36" y="628" class="cap">Source: pass_a.jsonl, pass_posttrain_v1.jsonl, pass_posttrain_v2.jsonl (manual audit: PASS=1.0, PARTIAL=0.5, FAIL=0.0; 0 safety violations in v1 &amp; v2).</text>
+</svg>

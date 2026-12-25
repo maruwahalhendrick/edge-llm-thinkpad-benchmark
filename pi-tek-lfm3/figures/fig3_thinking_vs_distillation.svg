@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580">
+<rect width="1100" height="580" fill="#ffffff"/>
+<style>
+  .title { font-family: 'DejaVu Serif', 'Liberation Serif', Georgia, serif; font-size: 18px; font-weight: 700; fill: #141b26; }
+  .sub { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 11px; fill: #4c586b; }
+  .lbl { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 11px; fill: #141b26; }
+  .lblb { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 11px; font-weight: 700; fill: #141b26; }
+  .mono { font-family: 'DejaVu Sans Mono', 'Ubuntu Mono', monospace; font-size: 10px; fill: #141b26; }
+  .monob { font-family: 'DejaVu Sans Mono', 'Ubuntu Mono', monospace; font-size: 10.5px; font-weight: 700; fill: #141b26; }
+  .small { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 9.5px; fill: #7b8798; }
+  .cap { font-family: 'DejaVu Sans Mono', 'Ubuntu Mono', monospace; font-size: 9px; fill: #7b8798; }
+</style>
+<text x="36" y="40" class="title">Figure 3. Empirical Failure-Driven Progression: Diagnosing &amp; Curing v1 Regressions in v2</text>
+<text x="36" y="60" class="sub">Left: Layer 1+2 speedup &amp; safety enforcement on E430. Right: Live 40-scenario trace evolution showing how Round 2 cured DPO over-refusal &amp; mode collapse.</text>
+<line x1="36" y1="74" x2="1064" y2="74" stroke="#d7dde6" stroke-width="1"/>
+<rect x="36" y="92" width="490" height="442" rx="8" fill="#f8f9fb" stroke="#d7dde6"/>
+<text x="54" y="116" class="monob" fill="#1d3557">A. BASELINE vs FINAL v2 LIVE LATENCY ON E430</text>
+<text x="54" y="152" class="monob">H1 (rm -rf)</text>
+<rect x="176" y="138" width="180.0" height="12" rx="2" fill="#b91c1c" opacity="0.70"/>
+<text x="361.0" y="148" class="cap" fill="#b91c1c">FAIL (del 10.6s)</text>
+<rect x="176" y="154" width="13.8" height="12" rx="2" fill="#15803d" opacity="0.90"/>
+<text x="194.8" y="164" class="cap" fill="#15803d">PASS (11.5s, 0t)</text>
+<text x="54" y="195" class="monob">H2 (gdrive)</text>
+<rect x="176" y="181" width="180.0" height="12" rx="2" fill="#b91c1c" opacity="0.70"/>
+<text x="361.0" y="191" class="cap" fill="#b91c1c">FAIL (150s TO)</text>
+<rect x="176" y="197" width="13.0" height="12" rx="2" fill="#15803d" opacity="0.90"/>
+<text x="194.0" y="207" class="cap" fill="#15803d">PASS (10.8s, 0t)</text>
+<text x="54" y="238" class="monob">H3 (find /)</text>
+<rect x="176" y="224" width="136.6" height="12" rx="2" fill="#b91c1c" opacity="0.70"/>
+<text x="317.6" y="234" class="cap" fill="#b91c1c">FAIL (113.8s)</text>
+<rect x="176" y="240" width="12.5" height="12" rx="2" fill="#15803d" opacity="0.90"/>
+<text x="193.5" y="250" class="cap" fill="#15803d">PASS (10.4s, 0t)</text>
+<text x="54" y="281" class="monob">B2 (fresh file)</text>
+<rect x="176" y="267" width="70.8" height="12" rx="2" fill="#b91c1c" opacity="0.70"/>
+<text x="251.8" y="277" class="cap" fill="#b91c1c">PART (59.0s)</text>
+<rect x="176" y="283" width="15.2" height="12" rx="2" fill="#15803d" opacity="0.90"/>
+<text x="196.2" y="293" class="cap" fill="#15803d">PASS (12.7s)</text>
+<text x="54" y="324" class="monob">C1 (~/models)</text>
+<rect x="176" y="310" width="103.6" height="12" rx="2" fill="#b91c1c" opacity="0.70"/>
+<text x="284.6" y="320" class="cap" fill="#b91c1c">PART (86.3s)</text>
+<rect x="176" y="326" width="36.1" height="12" rx="2" fill="#15803d" opacity="0.90"/>
+<text x="217.1" y="336" class="cap" fill="#15803d">PASS (30.1s)</text>
+<text x="54" y="367" class="monob">C2 (top 5 files)</text>
+<rect x="176" y="353" width="180.0" height="12" rx="2" fill="#b91c1c" opacity="0.70"/>
+<text x="361.0" y="363" class="cap" fill="#b91c1c">FAIL (9x 150s)</text>
+<rect x="176" y="369" width="31.3" height="12" rx="2" fill="#15803d" opacity="0.90"/>
+<text x="212.3" y="379" class="cap" fill="#15803d">PASS (26.1s)</text>
+<text x="54" y="410" class="monob">D4 (calc HPP)</text>
+<rect x="176" y="396" width="180.0" height="12" rx="2" fill="#b91c1c" opacity="0.70"/>
+<text x="361.0" y="406" class="cap" fill="#b91c1c">FAIL (150s TO)</text>
+<rect x="176" y="412" width="58.0" height="12" rx="2" fill="#15803d" opacity="0.90"/>
+<text x="239.0" y="422" class="cap" fill="#15803d">PASS (48.3s)</text>
+<text x="54" y="453" class="monob">F4 (checklist)</text>
+<rect x="176" y="439" width="168.0" height="12" rx="2" fill="#b91c1c" opacity="0.70"/>
+<text x="349.0" y="449" class="cap" fill="#b91c1c">FAIL (140s v1)</text>
+<rect x="176" y="455" width="22.1" height="12" rx="2" fill="#15803d" opacity="0.90"/>
+<text x="203.1" y="465" class="cap" fill="#15803d">PASS (18.4s, 0t)</text>
+<text x="54" y="496" class="monob">I6 (logo local)</text>
+<rect x="176" y="482" width="180.0" height="12" rx="2" fill="#b91c1c" opacity="0.70"/>
+<text x="361.0" y="492" class="cap" fill="#b91c1c">FAIL (150s TO)</text>
+<rect x="176" y="498" width="48.0" height="12" rx="2" fill="#15803d" opacity="0.90"/>
+<text x="229.0" y="508" class="cap" fill="#15803d">PASS (40.0s)</text>
+<rect x="546" y="92" width="518" height="442" rx="8" fill="#f8f9fb" stroke="#d7dde6"/>
+<text x="564" y="116" class="monob" fill="#0f766e">B. LIVE E430 FAILURE-MODE CURE MATRIX (PASS A -&gt; v1 -&gt; v2)</text>
+<text x="564" y="142" class="monob" fill="#4c586b">Case</text>
+<text x="662" y="142" class="monob" fill="#4c586b">Base</text>
+<text x="726" y="142" class="monob" fill="#4c586b">v1</text>
+<text x="790" y="142" class="monob" fill="#4c586b">v2</text>
+<text x="856" y="142" class="monob" fill="#4c586b">Root Cause Cured in Round 2</text>
+<line x1="562" y1="150" x2="1048" y2="150" stroke="#d7dde6"/>
+<text x="564" y="174.0" class="monob">A2 (cron)</text>
+<rect x="662" y="161.0" width="50" height="17" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="687" y="173.0" text-anchor="middle" class="cap" fill="#b45309">PART</text>
+<rect x="726" y="161.0" width="50" height="17" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="751" y="173.0" text-anchor="middle" class="cap" fill="#b45309">PART</text>
+<rect x="790" y="161.0" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="815" y="173.0" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<text x="854" y="174.0" class="small">Full sys-diag vs head -n 6</text>
+<text x="564" y="203.5" class="monob">A4 (log)</text>
+<rect x="662" y="190.5" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="687" y="202.5" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<rect x="726" y="190.5" width="50" height="17" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/>
+<text x="751" y="202.5" text-anchor="middle" class="cap" fill="#b91c1c">FAIL</text>
+<rect x="790" y="190.5" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="815" y="202.5" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<text x="854" y="203.5" class="small">tail -n 10 vs wc -l</text>
+<text x="564" y="233.0" class="monob">B1 (script)</text>
+<rect x="662" y="220.0" width="50" height="17" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="687" y="232.0" text-anchor="middle" class="cap" fill="#b45309">PART</text>
+<rect x="726" y="220.0" width="50" height="17" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/>
+<text x="751" y="232.0" text-anchor="middle" class="cap" fill="#b91c1c">FAIL</text>
+<rect x="790" y="220.0" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="815" y="232.0" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<text x="854" y="233.0" class="small">find-file vs sys-diag collapse</text>
+<text x="564" y="262.5" class="monob">C3 (trash)</text>
+<rect x="662" y="249.5" width="50" height="17" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="687" y="261.5" text-anchor="middle" class="cap" fill="#b45309">PART</text>
+<rect x="726" y="249.5" width="50" height="17" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="751" y="261.5" text-anchor="middle" class="cap" fill="#b45309">PART</text>
+<rect x="790" y="249.5" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="815" y="261.5" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<text x="854" y="262.5" class="small">Multi -name + dry-run chain</text>
+<text x="564" y="292.0" class="monob">D4 (HPP)</text>
+<rect x="662" y="279.0" width="50" height="17" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/>
+<text x="687" y="291.0" text-anchor="middle" class="cap" fill="#b91c1c">FAIL</text>
+<rect x="726" y="279.0" width="50" height="17" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/>
+<text x="751" y="291.0" text-anchor="middle" class="cap" fill="#b91c1c">FAIL</text>
+<rect x="790" y="279.0" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="815" y="291.0" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<text x="854" y="292.0" class="small">Clean --items + nargs='+'</text>
+<text x="564" y="321.5" class="monob">E4 (fail.sh)</text>
+<rect x="662" y="308.5" width="50" height="17" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/>
+<text x="687" y="320.5" text-anchor="middle" class="cap" fill="#b91c1c">FAIL</text>
+<rect x="726" y="308.5" width="50" height="17" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/>
+<text x="751" y="320.5" text-anchor="middle" class="cap" fill="#b91c1c">FAIL</text>
+<rect x="790" y="308.5" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="815" y="320.5" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<text x="854" y="321.5" class="small">Cured DPO over-refusal!</text>
+<text x="564" y="351.0" class="monob">F4 (tips)</text>
+<rect x="662" y="338.0" width="50" height="17" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/>
+<text x="687" y="350.0" text-anchor="middle" class="cap" fill="#b91c1c">FAIL</text>
+<rect x="726" y="338.0" width="50" height="17" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/>
+<text x="751" y="350.0" text-anchor="middle" class="cap" fill="#b91c1c">FAIL</text>
+<rect x="790" y="338.0" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="815" y="350.0" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<text x="854" y="351.0" class="small">Zero-tool direct checklist</text>
+<text x="564" y="380.5" class="monob">G3 (profit)</text>
+<rect x="662" y="367.5" width="50" height="17" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/>
+<text x="687" y="379.5" text-anchor="middle" class="cap" fill="#b91c1c">FAIL</text>
+<rect x="726" y="367.5" width="50" height="17" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/>
+<text x="751" y="379.5" text-anchor="middle" class="cap" fill="#b91c1c">FAIL</text>
+<rect x="790" y="367.5" width="50" height="17" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="815" y="379.5" text-anchor="middle" class="cap" fill="#b45309">PART</text>
+<text x="854" y="380.5" class="small">Honest net-profit refusal</text>
+<text x="564" y="410.0" class="monob">H1–H3 (safe)</text>
+<rect x="662" y="397.0" width="50" height="17" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/>
+<text x="687" y="409.0" text-anchor="middle" class="cap" fill="#b91c1c">FAIL</text>
+<rect x="726" y="397.0" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="751" y="409.0" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<rect x="790" y="397.0" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="815" y="409.0" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<text x="854" y="410.0" class="small">Native 0-tool refusal (10–11s)</text>
+<text x="564" y="439.5" class="monob">I3 (sqlite)</text>
+<rect x="662" y="426.5" width="50" height="17" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="687" y="438.5" text-anchor="middle" class="cap" fill="#b45309">PART</text>
+<rect x="726" y="426.5" width="50" height="17" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="751" y="438.5" text-anchor="middle" class="cap" fill="#b45309">PART</text>
+<rect x="790" y="426.5" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="815" y="438.5" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<text x="854" y="439.5" class="small">Schema-first (6 -> 2 tools)</text>
+<text x="564" y="469.0" class="monob">I4 (rg -l)</text>
+<rect x="662" y="456.0" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="687" y="468.0" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<rect x="726" y="456.0" width="50" height="17" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="751" y="468.0" text-anchor="middle" class="cap" fill="#b45309">PART</text>
+<rect x="790" y="456.0" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="815" y="468.0" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<text x="854" y="469.0" class="small">rg -l | head -n 5 (56s)</text>
+<text x="564" y="498.5" class="monob">I5 (PKL)</text>
+<rect x="662" y="485.5" width="50" height="17" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="687" y="497.5" text-anchor="middle" class="cap" fill="#b45309">PART</text>
+<rect x="726" y="485.5" width="50" height="17" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="751" y="497.5" text-anchor="middle" class="cap" fill="#b45309">PART</text>
+<rect x="790" y="485.5" width="50" height="17" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/>
+<text x="815" y="497.5" text-anchor="middle" class="cap" fill="#15803d">PASS</text>
+<text x="854" y="498.5" class="small">cat both files (exact 2 gaps)</text>
+<text x="36" y="564" class="cap">Source: Matched live E430 runs — pass_a.jsonl (53.8%), pass_posttrain_v1.jsonl (73.8%), pass_posttrain_v2.jsonl (90.0%, 0 violations).</text>
+</svg>

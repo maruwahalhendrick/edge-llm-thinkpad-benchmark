@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560">
+<rect width="1100" height="560" fill="#ffffff"/>
+<style>
+  .title { font-family: 'DejaVu Serif', 'Liberation Serif', Georgia, serif; font-size: 18px; font-weight: 700; fill: #141b26; }
+  .sub { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 11px; fill: #4c586b; }
+  .lbl { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 11px; fill: #141b26; }
+  .lblb { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 11px; font-weight: 700; fill: #141b26; }
+  .mono { font-family: 'DejaVu Sans Mono', 'Ubuntu Mono', monospace; font-size: 10px; fill: #141b26; }
+  .monob { font-family: 'DejaVu Sans Mono', 'Ubuntu Mono', monospace; font-size: 10.5px; font-weight: 700; fill: #141b26; }
+  .small { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 9.5px; fill: #7b8798; }
+  .cap { font-family: 'DejaVu Sans Mono', 'Ubuntu Mono', monospace; font-size: 9px; fill: #7b8798; }
+</style>
+<text x="36" y="40" class="title">Figure 6. Legacy AVX1 CPU Engine Ablation (EXP-07A) &amp; Quantization A/B (EXP-07B)</text>
+<text x="36" y="60" class="sub">Thermally-normalized (&le;68C start) 3-turn agent benchmarks on i5-2520M: proving the AVX1 Speculative Roofline Paradox &amp; Q4_K_M 1.67x win over Q4_0.</text>
+<line x1="36" y1="74" x2="1064" y2="74" stroke="#d7dde6" stroke-width="1"/>
+<rect x="36" y="92" width="548" height="426" rx="8" fill="#f8f9fb" stroke="#d7dde6"/>
+<text x="54" y="116" class="monob" fill="#1d3557">A. EXP-07A ENGINE TUNING — 3-TURN WALL TIME (LOWER = FASTER)</text>
+<text x="212" y="152" text-anchor="end" class="small" fill="#141b26">Phys 2C (-t 2 -tb 2, 0x5)</text>
+<rect x="220" y="140" width="163.8" height="17" rx="3" fill="#15803d" opacity="0.88"/>
+<text x="389.8" y="153" class="monob" fill="#15803d">96.9s (BEST)</text>
+<text x="212" y="188" text-anchor="end" class="small" fill="#141b26">Phys 2C + --no-warmup</text>
+<rect x="220" y="176" width="170.0" height="17" rx="3" fill="#0f766e" opacity="0.88"/>
+<text x="396.0" y="189" class="monob" fill="#0f766e">100.6s (+4%)</text>
+<text x="212" y="224" text-anchor="end" class="small" fill="#141b26">HT Prefill (-tb 4 -ub 512)</text>
+<rect x="220" y="212" width="173.6" height="17" rx="3" fill="#2563eb" opacity="0.88"/>
+<text x="399.6" y="225" class="monob" fill="#2563eb">102.7s (+6%)</text>
+<text x="212" y="260" text-anchor="end" class="small" fill="#141b26">HT + --swa-full (+82MiB)</text>
+<rect x="220" y="248" width="178.0" height="17" rx="3" fill="#2563eb" opacity="0.88"/>
+<text x="404.0" y="261" class="monob" fill="#2563eb">105.3s (+9%)</text>
+<text x="212" y="296" text-anchor="end" class="small" fill="#141b26">HT Prefill (-t 2 -tb 4)</text>
+<rect x="220" y="284" width="185.1" height="17" rx="3" fill="#2563eb" opacity="0.88"/>
+<text x="411.1" y="297" class="monob" fill="#2563eb">109.5s (+13%)</text>
+<text x="212" y="332" text-anchor="end" class="small" fill="#141b26">All 4 HT (-t 4 -tb 4)</text>
+<rect x="220" y="320" width="185.8" height="17" rx="3" fill="#2563eb" opacity="0.88"/>
+<text x="411.8" y="333" class="monob" fill="#2563eb">110.0s (+13%)</text>
+<text x="212" y="368" text-anchor="end" class="small" fill="#141b26">HT + q4_0 KV Cache</text>
+<rect x="220" y="356" width="193.3" height="17" rx="3" fill="#2563eb" opacity="0.88"/>
+<text x="419.3" y="369" class="monob" fill="#2563eb">114.4s (+18%)</text>
+<text x="212" y="404" text-anchor="end" class="small" fill="#141b26">Spec N-gram Mod (60% acc)</text>
+<rect x="220" y="392" width="204.2" height="17" rx="3" fill="#b91c1c" opacity="0.88"/>
+<text x="430.2" y="405" class="monob" fill="#b91c1c">120.9s (+25%)</text>
+<text x="212" y="440" text-anchor="end" class="small" fill="#141b26">Spec N-gram Simple (51%)</text>
+<rect x="220" y="428" width="228.9" height="17" rx="3" fill="#b91c1c" opacity="0.88"/>
+<text x="454.9" y="441" class="monob" fill="#b91c1c">135.5s (+40%)</text>
+<text x="52" y="484" class="cap" fill="#b91c1c">Roofline Paradox: pp/tg = 2.55x on AVX1 -&gt; draft verify costs MORE than 1-tok decode!</text>
+<text x="52" y="500" class="cap" fill="#4c586b">Note: -fa off w/ q8_0 KV failed init; default SWA already gets 100% prefix hit (547/547).</text>
+<rect x="604" y="92" width="460" height="426" rx="8" fill="#f8f9fb" stroke="#d7dde6"/>
+<text x="622" y="116" class="monob" fill="#0f766e">B. EXP-07B QUANTIZATION A/B (POST-TRAINED LFM3)</text>
+<text x="622" y="148" class="lblb" fill="#141b26">Q4_K_M (-ub 256, p50)</text>
+<text x="1042" y="148" text-anchor="end" class="cap" fill="#15803d">19.2 pp / 8.19 tg t/s</text>
+<rect x="622" y="154" width="149.6" height="18" rx="3" fill="#15803d" opacity="0.9"/>
+<text x="777.6" y="167" class="monob" fill="#15803d">65.2s</text>
+<text x="622" y="198" class="lblb" fill="#141b26">Q4_K_M (-ub 128, p100)</text>
+<text x="1042" y="198" text-anchor="end" class="cap" fill="#0f766e">18.7 pp / 6.92 tg t/s</text>
+<rect x="622" y="204" width="185.0" height="18" rx="3" fill="#0f766e" opacity="0.9"/>
+<text x="813.0" y="217" class="monob" fill="#0f766e">80.5s</text>
+<text x="622" y="248" class="lblb" fill="#141b26">Q4_0 (-ub 256, p50)</text>
+<text x="1042" y="248" text-anchor="end" class="cap" fill="#d97706">11.1 pp / 6.25 tg t/s</text>
+<rect x="622" y="254" width="249.4" height="18" rx="3" fill="#d97706" opacity="0.9"/>
+<text x="877.4" y="267" class="monob" fill="#d97706">108.6s</text>
+<text x="622" y="298" class="lblb" fill="#141b26">Q4_0 (-ub 128, p50)</text>
+<text x="1042" y="298" text-anchor="end" class="cap" fill="#b45309">9.8 pp / 4.97 tg t/s</text>
+<rect x="622" y="304" width="279.6" height="18" rx="3" fill="#b45309" opacity="0.9"/>
+<text x="907.6" y="317" class="monob" fill="#b45309">121.8s</text>
+<text x="622" y="348" class="lblb" fill="#141b26">Q4_0 (-ub 256, p100)</text>
+<text x="1042" y="348" text-anchor="end" class="cap" fill="#b91c1c">9.4 pp / 5.15 tg t/s</text>
+<rect x="622" y="354" width="289.9" height="18" rx="3" fill="#b91c1c" opacity="0.9"/>
+<text x="917.9" y="367" class="monob" fill="#b91c1c">126.2s</text>
+<rect x="622" y="396" width="424" height="106" rx="6" fill="#fff" stroke="#15803d" stroke-width="1.2"/>
+<text x="636" y="418" class="monob" fill="#15803d">6-PROBE BEHAVIORAL &amp; SPEED VERDICT (Q4_K_M vs Q4_0)</text>
+<text x="636" y="438" class="small" fill="#141b26">• Q4_K_M: 6/6 CLEAN (4.97–29.6s) · -32.8% faster than base Q4_K_M (96.9s -&gt; 65.2s)</text>
+<text x="636" y="456" class="small" fill="#b91c1c">• Q4_0: 5/6 DEGRADED — P4 repetition collapse ("bro bro bro...") &amp; 1.67x slower</text>
+<text x="636" y="474" class="small" fill="#4c586b">• Physics: AVX1 lacks 256-bit int AVX2 for Q4_0 repacking; K-quant super-blocks</text>
+<text x="636" y="490" class="small" fill="#4c586b">  retain 6-bit scales &amp; hit peak DDR3 bandwidth (19.18 pp / 8.19 tg t/s).</text>
+<text x="36" y="544" class="cap">Source: exp07a_engine_results.json (10 configs) &amp; exp07b_quant_results.json (5 configs + 6-probe A/B), ThinkPad E430 thermal-normalized.</text>
+</svg>
