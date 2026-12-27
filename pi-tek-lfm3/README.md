@@ -6,7 +6,8 @@ This folder archives the complete reproducible research package covering **12 co
 
 ---
 
-## Live Interactive Dashboards
+## Live Interactive Dashboards & Plug-and-Play Starter Kit
+- **Plug-and-Play 1-Command Installer Repo (`pi-tek-edge-agent`):** https://github.com/maruwahalhendrick/pi-tek-edge-agent
 - **Plain-Language Visual Guide (Start Here):** https://maruwahalhendrick.github.io/edge-llm-thinkpad-benchmark/pi-tek-lfm3/eli5.html
 - **Full Technical Research Dossier (SPA v3.0 — 40-Case & 20-OOD Explorers + Roofline Calculator):** https://maruwahalhendrick.github.io/edge-llm-thinkpad-benchmark/pi-tek-lfm3/
 
