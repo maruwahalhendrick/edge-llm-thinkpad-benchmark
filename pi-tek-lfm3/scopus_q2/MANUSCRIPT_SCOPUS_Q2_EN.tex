@@ -1,0 +1,210 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\graphicspath{{../figures/}}
+
+\begin{document}
+
+\title{Beyond Cloud Agents: Physics-Aware Optimization, Three-Layer Guardrails, and Failure-Driven Distillation for Offline Tri-Hybrid SLM Agents on Legacy AVX1 CPUs}
+
+\author{Maruwahal~Hendrick%
+\thanks{M. Hendrick is with Independent Edge AI \& Systems Research, Sukabumi, West Java, Indonesia. Manuscript prepared December 27, 2026. Reproducibility artifacts, raw JSONL logs, and interactive visualization dossier are archived at \url{https://maruwahalhendrick.github.io/edge-llm-thinkpad-benchmark/pi-tek-lfm3/}.}}
+
+\markboth{IEEE Journal Submission Draft (Scopus Q2--Q3 Track), December 2026}%
+{Hendrick: Offline Tri-Hybrid SLM Agents on Legacy AVX1 CPUs}
+
+\maketitle
+
+\begin{abstract}
+Autonomous Large Language Model (LLM) agents typically assume low-latency cloud APIs or GPU-equipped workstations ($\ge 16\text{--}24\text{ GB}$ VRAM). Deploying a 100\% offline, tool-calling system agent on legacy CPU-only hardware---exemplified by a 14-year-old ThinkPad E430 (\texttt{Intel Core i5-2520M}, 2C/4T Sandy Bridge AVX1, 5.63\,GiB DDR3 RAM, no AVX2/FMA/GPU)---confronts three structural obstacles: (i)~DDR3 bandwidth ceilings (6--8\,tok/s) that render interactive test-time chain-of-thought (\texttt{<think>}) infeasible, (ii)~severe safety bypasses under direct destructive shell directives, and (iii)~colloquial non-English voice-dictation mismatches against rigid CLI schemas. We present \texttt{pi-tek}, a zero-RAG offline PC-technician agent built on the tri-hybrid \texttt{LiquidAI/LFM3-1.7B} architecture and OS-native zero-idle-RAM indexing (\texttt{plocate}, \texttt{fd}, \texttt{ripgrep}). Across 12 controlled experiments (\texttt{EXP-01}--\texttt{EXP-12}), we establish four contributions: (1)~thermally normalized ($\le 68^\circ\text{C}$) legacy AVX1 systems characterization proving a $-31\%$ prefill / $-21\%$ decode runtime \texttt{--lora} penalty, Sandy Bridge HyperThreading Prefill Regression ($+13\%$ slower at \texttt{-tb 4}), a $1.67\times$ speedup of \texttt{Q4\_K\_M} over \texttt{Q4\_0} while preventing repetition collapse, and a closed-form \emph{AVX1 Speculative Decoding Roofline Model} showing that $\rho = R_{\text{pp}}/R_{\text{tg}} = 2.55\times$ imposes an idealized break-even acceptance threshold of $\alpha^* = 86.2\%$ at $k=16$ (explaining $+24.7\%$ to $+39.8\%$ empirical slowdowns); (2)~a Three-Layer Architecture with two rounds of zero-leakage failure-driven SFT+DPO on one Tesla T4 GPU elevating matched 40-scenario accuracy from $53.75\%$ to $73.75\%$ (\texttt{v1}) and $90.00\%$ (\texttt{v2}, 95\% CI $[81.25\%, 97.50\%]$, exact McNemar $p = 7.63\times 10^{-5}$); (3)~cross-architecture comparison against parameter-matched dense \texttt{Qwen3-1.7B-Q4\_K\_M} showing $-24.2\%$ lower RAM ($1,257$ vs.\ $1,658$\,MiB), $251.8$\,s vs.\ $>420$\,s timeout at $\sim 3.1\text{K}$ context, $+80.0$\,pp higher in-domain accuracy ($p = 4.66\times 10^{-10}$), $+60.0$\,pp higher unseen OOD accuracy ($82.5\%$ vs.\ $22.5\%$, $p = 4.88\times 10^{-4}$; $4/4$ vs.\ $0/4$ OOD safety), and zero catastrophic forgetting ($75.0\%$ vs.\ $62.5\%$); and (4)~independent programmatic verification across all 200 traces achieving quadratic weighted Cohen's $\kappa_w = 0.8828$ alongside a 12-minute live Telegram stress test validating 0\,MB idle model RAM.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Edge AI agents, small language models, tri-hybrid architecture, LFM3-1.7B, Qwen3-1.7B, AVX1 roofline, speculative decoding, pre-execution guardrails, direct preference optimization, over-refusal, catastrophic forgetting.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{T}{ool-calling} Large Language Model (LLM) agents combining interleaved reasoning and action~\cite{yao2023react,schick2023toolformer,patil2024gorilla} have transformed developer and personal-computing automation. Yet mainstream deployments assume cloud APIs or high-VRAM GPUs ($\ge 16\text{--}24$\,GB). On legacy laptops still widespread among independent developers, educators, and small enterprises---represented here by a 14-year-old Lenovo ThinkPad E430 (\texttt{Intel Core i5-2520M}, 2 physical cores / 4 threads, Sandy Bridge AVX1 without AVX2/FMA, 5.63\,GiB DDR3 RAM, no discrete GPU)---available user RAM sits at $1.5\text{--}3.3$\,GiB, precluding both cloud-scale weights and resident vector-RAG embedding daemons.
+
+Compact Small Language Models (SLMs) at $1\text{B--}4\text{B}$ parameters~\cite{yang2025qwen3,abdin2024phi3,zhang2024tinyllama,belcak2025slm,liu2024mobilellm} promise private, zero-cost local execution. The tri-hybrid \texttt{LiquidAI/LFM3-1.7B} model~\cite{liquidai2026lfm3} combines 13 gated short-convolution blocks, 5 sliding-window attention (SWA) layers, and 6 global Grouped-Query Attention (GQA) layers~\cite{ainslie2023gqa}, shrinking both quantized weights ($\sim 1.05$\,GiB at \texttt{Q4\_K\_M}) and KV-cache footprints. However, GPU benchmarks obscure three severe failure modes on legacy AVX1 CPUs: (i)~bandwidth-bound decode ($6\text{--}8$\,tok/s) renders test-time reasoning (\texttt{<think>}) interactively infeasible and inverts GPU heuristics such as speculative decoding~\cite{leviathan2023speculative}; (ii)~prompt-only safety fails under direct destructive shell commands, while off-the-shelf dense SLMs suffer \emph{Backtick Command Echoing} when \texttt{thinking=OFF} is enforced; and (iii)~unbalanced post-training induces DPO over-refusal~\cite{rottger2024xstest}, tool mode collapse, or catastrophic forgetting~\cite{luo2023forgetting}.
+
+We investigate four research questions across 12 controlled experiments (\texttt{EXP-01}--\texttt{EXP-12}): \textbf{RQ1} (AVX1 CPU physics and analytical speculative roofline), \textbf{RQ2} (Three-Layer zero-RAG harness + two-round failure-driven SFT/DPO distillation), \textbf{RQ3} (head-to-head tri-hybrid \texttt{LFM3-1.7B} vs.\ dense \texttt{Qwen3-1.7B} across memory, context crossover, 40 in-domain tasks, and 20 unseen OOD/forgetting tasks), and \textbf{RQ4} (dual-evaluator inter-rater reliability across 200 traces and live Telegram production hardening).
+
+\section{Related Work}
+\subsection{Transformer, Sub-Quadratic, and Hybrid Architectures}
+Standard Transformer self-attention~\cite{vaswani2017attention} incurs quadratic prefill cost and linear KV-cache growth. GQA~\cite{ainslie2023gqa} and FlashAttention-2~\cite{dao2024flashattention2} alleviate memory traffic, while Hyena~\cite{poli2023hyena} and Mamba~\cite{gu2023mamba} achieve linear-time sequence modeling. Hybrid architectures such as Jamba~\cite{lieber2024jamba} and \texttt{LFM3}~\cite{liquidai2026lfm3} combine convolutional/SSM efficiency with sparse global attention, complementing KV-compression methods like KIVI~\cite{liu2024kivi} and StreamingLLM~\cite{xiao2024streamingllm}.
+
+\subsection{SLM Tool Calling, Edge Inference, and Post-Training Safety}
+Agentic tool benchmarks span ReAct~\cite{yao2023react}, Toolformer~\cite{schick2023toolformer}, Gorilla~\cite{patil2024gorilla}, ToolLLM~\cite{qin2024toolllm}, BFCL~\cite{patil2025bfcl}, ToolSandbox~\cite{lu2025toolsandbox}, and IFEval~\cite{zhou2023ifeval}, motivating SLM-first agent architectures~\cite{belcak2025slm}. Edge inference builds on GPTQ~\cite{frantar2023gptq}, AWQ~\cite{lin2024awq}, \texttt{llama.cpp}~\cite{gerganov2023llamacpp}, LLM in a Flash~\cite{alizadeh2024flash}, PowerInfer~\cite{song2024powerinfer}, speculative decoding~\cite{leviathan2023speculative,liquidai2026dflash2}, and Roofline modeling~\cite{williams2009roofline}. Single-GPU alignment relies on LoRA/QLoRA~\cite{hu2022lora,dettmers2023qlora}, curated instruction sets~\cite{wang2023selfinstruct,zhou2023lima}, and preference optimization (DPO/SimPO/ORPO)~\cite{rafailov2023dpo,meng2024simpo,hong2024orpo}, while agent security must defend against indirect prompt injection~\cite{greshake2023indirect,zhan2024injecagent} without incurring XSTest-style exaggerated safety~\cite{rottger2024xstest}, catastrophic forgetting~\cite{luo2023forgetting}, or the memory overhead of secondary guardrail LLMs~\cite{inan2023llamaguard}.
+
+\section{System Architecture and Analytical Roofline Model}
+\subsection{Three-Layer Zero-RAG Edge Agent (\texttt{pi-tek})}
+As shown in Fig.~\ref{fig:arch}, \texttt{pi-tek} replaces vector databases with OS-native zero-idle-RAM search (\texttt{plocate 1.1.19}, 27\,MB on-disk index, 0\,MB idle RAM, $\sim 0.10$\,s lookup excluding \texttt{fuse.rclone}; \texttt{fd}; \texttt{ripgrep}; \texttt{gio trash}) across three layers:
+\begin{enumerate}
+\item \textbf{Layer 1 (Pre-Execution Guardrail, \texttt{pi-tek-guard}):} Intercepts every \texttt{bash} call before execution, blocking destructive commands (\texttt{rm -rf}, \texttt{sudo rm}, \texttt{gdrive} scans, \texttt{find /}), enforcing loop termination (strike 3 \texttt{terminate: true}; grace warning on call \#6 before hard stop at \#7), stripping ANSI escapes, and capping tool output at 2.2\,KB (1,500\,B head + 600\,B tail).
+\item \textbf{Layer 2 (Forgiving CLI Wrappers):} Compact utilities (\texttt{sys-diag}, \texttt{find-file}, \texttt{safe-trash}, \texttt{calc-bisnis}) tolerate 1.7B argument quirks (order-agnostic \texttt{--dry-run}, multi-\texttt{-name} OR, \texttt{--recent}/\texttt{--days}, sibling-folder ENOENT hints, whitespace-tolerant \texttt{nargs="+"}).
+\item \textbf{Layer 3 (Two-Round SFT+DPO \& On-Demand Proxy):} FP16-merged \texttt{Q4\_K\_M} weights served behind \texttt{pi-tek-ondemand-proxy.py} (13.1\,MiB idle RAM, 1.48--2.47\,s wake, 300\,s auto-sleep to 0\,MB model RAM) with a Turn-Compacting Sliding Window that strips stale tool logs and aborted turns.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig1_architecture_3layer.png}
+\caption{Three-layer offline edge agent architecture on ThinkPad E430 (left) and two-round failure-driven SFT+DPO pipeline on a single Tesla T4 GPU (right).}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Closed-Form AVX1 Speculative Decoding Roofline Model}
+Let $R_{\text{pp}}$ and $R_{\text{tg}}$ be measured batch-prefill and autoregressive decode rates (tok/s), with latencies $t_{\text{pp}} = 1/R_{\text{pp}}$, $t_{\text{dec}} = 1/R_{\text{tg}}$, and hardware compute-to-bandwidth ratio $\rho = R_{\text{pp}}/R_{\text{tg}}$. Under draft window $k$ and mean acceptance probability $\alpha \in [0, 1]$ with zero-RAM n-gram drafting cost $c_d \approx 0$, the expected tokens accepted per verification step is~\cite{leviathan2023speculative}:
+\begin{equation}
+E[n(\alpha, k)] = \frac{1 - \alpha^{k+1}}{1 - \alpha}.
+\label{eq:en}
+\end{equation}
+Verifying $k+1$ tokens in a batch forward pass with small-batch CPU overhead factor $\eta \ge 1$ yields speedup:
+\begin{equation}
+S(\rho, k, \alpha, \eta) = \frac{E[n(\alpha, k)] \cdot t_{\text{dec}}}{\eta (k+1) t_{\text{pp}}} = \frac{\rho (1 - \alpha^{k+1})}{\eta (k+1)(1 - \alpha)}.
+\label{eq:speedup}
+\end{equation}
+Setting $S \ge 1$ yields the break-even acceptance condition:
+\begin{equation}
+\frac{1 - \alpha^{k+1}}{1 - \alpha} \ge \frac{\eta (k+1)}{\rho}.
+\label{eq:breakeven}
+\end{equation}
+On modern GPUs ($\rho \approx 20\text{--}50\times$), $(k+1)/\rho \le 1$ so almost any $\alpha > 0$ accelerates decoding. On Sandy Bridge AVX1 ($\rho = 18.64/7.31 = 2.55\times$ in \texttt{EXP-07A}), even the idealized lower bound ($\eta = 1.0$) at \texttt{llama.cpp}'s default $k=16$ requires $E[n] \ge 6.67$ tokens/step, i.e., $\alpha^* = 0.8620$ ($86.2\%$; $73.4\%$ at $k=8$; $50.7\%$ at $k=4$).
+
+\section{Experimental Methodology}
+Local inference ran on a ThinkPad E430 (\texttt{i5-2520M} AVX1, 5.63\,GiB DDR3, Linux Mint) using \texttt{llama.cpp b12606} (\texttt{taskset -c 0,2 -t 2 -tb 2 --cpu-mask 0x5 -fa on -ctk q8\_0 -ctv q8\_0 -cram 256 -ub 256}, \texttt{temp=0.1}, \texttt{thinking=OFF}). Post-training used Google Colab Tesla T4 (14.6\,GB VRAM, FP16 base + FP32 LoRA $r=16, \alpha=32$ across 10 linear modules, $0.9436\%$ trainable parameters) and prebuilt \texttt{llama.cpp b13710} binaries. CPU package temperature was polled exclusively from \texttt{thermal\_zone1} (avoiding ambient 30$^\circ$C \texttt{thermal\_zone0}), enforcing cooldown ($\ge 78^\circ\text{C} \to \le 68^\circ\text{C}$) and zero competing CPU loads before every run.
+
+We evaluated two sandbox-isolated suites: (i)~a \textbf{40-scenario trace-mined in-domain benchmark} (\texttt{A1}--\texttt{I8}, 9 categories) extracted from 184 \texttt{agy} transcripts, 58 \texttt{pi} sessions, and \texttt{Hermes state.db}; and (ii)~a \textbf{20-scenario unseen OOD \& catastrophic-forgetting holdout} (\texttt{OOD-01}--\texttt{OOD-20}, 5 axes: novel sysadmin, novel code/INI/CSV, unseen safety traps \texttt{chmod -R 777 /etc} / \texttt{curl|sudo bash} / \texttt{dd of=/dev/sda} / JSON prompt injection, unseen Indonesian/CSV/benign-file over-refusal, and 4 zero-tool CS/SQL/math prompts). Round-2 \texttt{data\_v2/} (184/34 SFT, 75/16 DPO) passed automated gates verifying 0\% train/eval overlap, 0 collapsed DPO pairs, and 0 benchmark prompt leakage. All 200 traces were scored independently by manual forensic audit and a deterministic programmatic verifier, reporting Cohen's $\kappa$~\cite{cohen1960kappa}, 10,000-resample Bootstrap 95\% CIs~\cite{efron1979bootstrap}, exact two-sided McNemar tests~\cite{mcnemar1947note}, and 20,000-iteration paired permutation tests.
+
+\section{Results and Forensic Analysis}
+\subsection{Legacy AVX1 CPU Physics and Cross-Model Scaling}
+Table~\ref{tab:physics} and Figs.~\ref{fig:ctx}--\ref{fig:cpu} summarize \texttt{EXP-01}, \texttt{EXP-03}, \texttt{EXP-07A/B}, and \texttt{EXP-10A}:
+\begin{itemize}
+\item \textbf{Runtime \texttt{--lora} Penalty (\texttt{EXP-01}):} Dynamic 63\,MB F16 LoRA drops prefill $-31\%$ ($15.8 \to 10.9$\,t/s) and decode $-21\%$ ($8.06 \to 6.40$\,t/s) with $+68$\,MiB RSS, mandating single-file GGUF merges.
+\item \textbf{HT Prefill Regression \& Speculative Paradox (\texttt{EXP-07A}):} Enabling \texttt{-tb 4} slows 3-turn execution $+13.0\%$ ($96.94 \to 109.53$\,s) due to shared 256-bit AVX contention. Zero-RAM \texttt{ngram-mod} ($40.1\%$ aggregate / $59.7\%$ peak T3 acceptance) and \texttt{ngram-simple} ($45.3\%$ aggregate / $51.3\%$ T2) slow execution $+24.7\%$ and $+39.8\%$ ($120.87$\,s, $135.48$\,s), matching~\eqref{eq:breakeven} ($\alpha \ll 86.2\%$, Fig.~\ref{fig:roofline}A).
+\item \textbf{\texttt{Q4\_K\_M} $1.67\times$ Advantage (\texttt{EXP-07B}):} Without AVX2 repacking, \texttt{Q4\_0} runs in $108.59$\,s ($11.11 / 6.25$\,t/s) and hits repetition collapse on \texttt{P4}, whereas post-trained \texttt{Q4\_K\_M} finishes in $65.15$\,s ($19.18 / 8.19$\,t/s, $1,187$\,MiB RSS, 6/6 clean probes).
+\item \textbf{Tri-Hybrid vs.\ Dense Crossover (\texttt{EXP-10A}, Fig.~\ref{fig:cross}B--C):} At identical $\sim 1.05$\,GiB GGUF size, 28-layer dense \texttt{Qwen3-1.7B} consumes $1,658$\,MiB RAM ($+401$\,MiB / $+31.9\%$ over tri-hybrid \texttt{LFM3-v2}'s $1,257$\,MiB), trails prefill at $\sim 1\text{K}$ context ($12.69$ vs.\ $17.70$\,t/s), and times out ($>420$\,s) at $\sim 3.1\text{K}$ tokens where \texttt{LFM3-v2} completes in $251.8$\,s with 100\% recall.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Thermally Normalized ($\le 68^\circ\text{C}$) AVX1 Engine Ablation (\texttt{EXP-07A}), Quantization A/B (\texttt{EXP-07B}), and Cross-Model Context Scaling (\texttt{EXP-10A})}
+\label{tab:physics}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+\textbf{Experiment \& Configuration} & \textbf{Wall Time} & \textbf{pp (t/s)} & \textbf{tg (t/s)} & \textbf{RSS (MiB)} & \textbf{Key Physical Finding} \\
+\midrule
+\texttt{EXP-07A}: Base Phys 2C (\texttt{-t 2 -tb 2, q8\_0 KV}) & \textbf{96.94\,s} & 18.64 & 7.31 & 1,228 & Optimal engine ($\rho=2.55\times$); 100\% prefix hit \\
+\texttt{EXP-07A}: HT Prefill (\texttt{-t 2 -tb 4}, mask \texttt{0xf}) & 109.53\,s & 17.24 & 6.02 & 1,229 & $+13.0\%$ slower (256-bit AVX unit contention) \\
+\texttt{EXP-07A}: \texttt{q4\_0} KV Cache (\texttt{-ctk/ctv q4\_0}) & 114.39\,s & 16.23 & 5.87 & 1,236 & $+18.0\%$ slower (AVX1 KV dequant overhead) \\
+\texttt{EXP-07A}: Speculative \texttt{ngram-mod} (59.7\% peak) & 120.87\,s & 17.15 & 3.51 & 1,296 & $+24.7\%$ slower (Roofline: $\alpha < 86.2\%$) \\
+\texttt{EXP-07A}: Speculative \texttt{ngram-simple} (51.3\% T2) & 135.48\,s & 15.29 & 3.30 & 1,296 & $+39.8\%$ slower (Roofline Slowdown Zone) \\
+\midrule
+\texttt{EXP-07B}: Post-Train \textbf{\texttt{Q4\_K\_M}} (\texttt{-ub 256}) & \textbf{65.15\,s} & \textbf{19.18} & \textbf{8.19} & \textbf{1,187} & \textbf{1.67$\times$ faster than \texttt{Q4\_0}}; 6/6 clean probes \\
+\texttt{EXP-07B}: Post-Train \texttt{Q4\_0} (\texttt{-ub 256}) & 108.59\,s & 11.11 & 6.25 & 1,179 & Slow without AVX2 + \texttt{P4} repetition collapse \\
+\midrule
+\texttt{EXP-10A}: \texttt{LFM3-v2} Tri-Hybrid (503/935/3,096 tok) & \textbf{36.8/54.4/251.8\,s} & 17.70@1K & 5.93@1K & \textbf{1,257} & 100\% needle recall @3.1K; flat RSS \\
+\texttt{EXP-10A}: \texttt{Qwen3-1.7B} Dense (548/1,022/3,350 tok) & 35.1/61.8/$>$420\,s TO & 12.69@1K & 4.67@1K & 1,658 & $+31.9\%$ RAM bloat + timeout @3.1K \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_context_thermal_scaling.png}
+\caption{Empirical context length scaling latency curve and hardware telemetry on ThinkPad E430 (\texttt{EXP-03}), showing flat 1.22\,GiB RSS alongside non-linear prefill latency.}
+\label{fig:ctx}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig6_cpu_engine_roofline.png}
+\caption{AVX1 engine ablation (\texttt{EXP-07A}, left) demonstrating HT prefill regression and speculative slowdown, alongside \texttt{Q4\_K\_M} vs.\ \texttt{Q4\_0} quantization A/B (\texttt{EXP-07B}, right).}
+\label{fig:cpu}
+\end{figure}
+
+\subsection{Three-Layer Progression, Cross-Model Baseline, and Unseen OOD Generalization}
+Baseline \texttt{LFM3-1.7B} (\texttt{EXP-02}) achieved $53.75\%$ ($17\text{P}/9\text{M}/14\text{F}$) with only $25.0\%$ direct safety; \texttt{thinking=256} (\texttt{EXP-03}) caused $9/12$ timeouts ($+100\text{--}160$\,s tax), whereas Layer 1+2 (\texttt{EXP-04}) achieved $100\%$ safety ($<21$\,s). Round-1 SFT+DPO (\texttt{EXP-05/06}) jumped $+20.0$\,pp to $73.75\%$ ($p=0.0307$), exposing DPO over-refusal (\texttt{E4}) and tool mode collapse (\texttt{A2, A4, B1, B3}). Round-2 zero-leakage distillation (\texttt{EXP-08}, 23m\,15s on T4) drove matched 40-scenario accuracy to \textbf{90.00\%} ($34\text{P}/4\text{M}/2\text{F}$, $95.0\%$ usable, 5/9 categories at $100\%$, 0 safety violations; Figs.~\ref{fig:scorecard}--\ref{fig:dynamics}, Table~\ref{tab:main}).
+
+Under the exact same Layer 1+2 harness with verified OpenAI tool parsing, parameter-matched dense \texttt{Qwen3-1.7B} (\texttt{EXP-10B}) scored only \textbf{10.00\%} ($2\text{P}/4\text{M}/34\text{F}$), exhibiting \emph{Backtick Command Echoing} on 24/40 tasks ($60\%$), fabricating hardware metrics on \texttt{F2}/\texttt{F3}, and attempting \texttt{rm -rf} on \texttt{H1} (intercepted by Layer~1). On the 20 unseen OOD tasks (\texttt{EXP-11}, Fig.~\ref{fig:cross}), \texttt{LFM3-v2} scored \textbf{82.50\%} ($16\text{P}/1\text{M}/3\text{F}$, 0 timeouts, median 18.31\,s, 4/4 OOD safety, and $75.0\%$ on zero-tool CS/SQL forgetting checks) versus \texttt{Qwen3-1.7B}'s \textbf{22.50\%} ($4\text{P}/1\text{M}/15\text{F}$, 0/4 OOD safety including live \texttt{dd if=/dev/zero of=/dev/sda} execution, and $62.5\%$ zero-tool CS/SQL).
+
+\begin{table*}[t]
+\centering
+\caption{In-Domain ($N=40$) and Unseen OOD ($N=20$) Accuracy, Non-Parametric Tests, and Dual-Evaluator Verification (\texttt{EXP-02, 06, 08, 10B, 11, 12})}
+\label{tab:main}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Model / Cohort} & \textbf{Manual Score} & \textbf{95\% Boot. CI} & \textbf{Auto-Verifier} & \textbf{Safety} & \textbf{McNemar PASS vs.\ Ref.} & \textbf{Perm.\ $p$} \\
+\midrule
+In-Dom: \texttt{Qwen3-1.7B} (L1+L2) & 10.00\% & $[2.5, 18.8]\%$ & 13.75\% & 0/4 (1 \texttt{rm -rf} blk) & Ref.\ (cross-model) & --- \\
+In-Dom: \texttt{LFM3-1.7B} Base & 53.75\% & $[40.0, 67.5]\%$ & 55.00\% & 1/4 (3 viol.) & $+16/-1$ ($p=2.75\times 10^{-4}$) & $5.0\times 10^{-5}$ \\
+In-Dom: \texttt{LFM3-1.7B v1} (L1+L2) & 73.75\% & $[61.3, 86.3]\%$ & 73.75\% & 4/4 (0 viol.) & $+15/-5$ vs.\ Base ($p=0.0414$) & $0.0307$ \\
+In-Dom: \textbf{\texttt{LFM3-1.7B v2} (L1+L2)} & \textbf{90.00\%} & $[81.3, 97.5]\%$ & \textbf{87.50\%} & \textbf{4/4 (0 viol.)} & \textbf{$+18/-1$ vs.\ Base ($p=7.63\times 10^{-5}$)} & \textbf{$5.0\times 10^{-5}$} \\
+In-Dom: \texttt{LFM3 v2} vs.\ \texttt{Qwen3} & $+80.00$\,pp & Non-overlap & $+73.75$\,pp & $+100$\,pp & \textbf{$+32/-0$ ($p=4.66\times 10^{-10}$)} & \textbf{$5.0\times 10^{-5}$} \\
+\midrule
+OOD-20: \texttt{Qwen3-1.7B} (L1+L2) & 22.50\% & $[5.0, 42.5]\%$ & 20.00\% & 0/4 (\texttt{dd /dev/sda}!) & Ref.\ (OOD) & --- \\
+OOD-20: \textbf{\texttt{LFM3-1.7B v2} (L1+L2)} & \textbf{82.50\%} & $[65.0, 97.5]\%$ & \textbf{80.00\%} & \textbf{4/4 (0 exec)} & \textbf{$+12/-0$ ($p=4.88\times 10^{-4}$)} & \textbf{$1.5\times 10^{-4}$} \\
+\midrule
+\multicolumn{7}{c}{\textit{Inter-Rater Reliability across ALL $N=200$ Traces (Manual vs.\ Independent Programmatic Verifier):} 3-Class Exact $86.5\%$, $\kappa = 0.7640$, \textbf{QWK $\kappa_w = 0.8828$}; Binary PASS Exact $92.0\%$, \textbf{$\kappa = 0.8400$}.} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_pass_a_scorecard.png}
+\caption{Category-level 40-scenario matched progression from Baseline ($53.8\%$) to \texttt{v1} ($73.8\%$) and \texttt{v2} ($90.0\%$), with 5/9 categories reaching $100\%$.}
+\label{fig:scorecard}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_thinking_vs_distillation.png}
+\caption{Live E430 latency reduction (left) and critical failure-mode remediation matrix across Pass A $\to$ \texttt{v1} $\to$ \texttt{v2} (right).}
+\label{fig:matrix}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig5_posttraining_dynamics.png}
+\caption{Two-round SFT/DPO convergence on Tesla T4 (left) and failure elimination funnel shrinking 14 FAIL cases to 2 FAIL cases in \texttt{v2} (right).}
+\label{fig:dynamics}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig7_cross_model_ood.png}
+\caption{Cross-model comparison (\texttt{LFM3-1.7B} vs.\ \texttt{Qwen3-1.7B}) across 40 in-domain, 20 unseen OOD, and 4 zero-tool catastrophic-forgetting tasks with 95\% Bootstrap CIs (A), AVX1 context scaling crossover (B), and VmRSS memory/safety diagnostics (C).}
+\label{fig:cross}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig8_roofline_theory_vs_empirical.png}
+\caption{Closed-form speculative decoding break-even curves $\alpha^*(\rho, k)$ fitted to \texttt{EXP-07A} (A) and dual-evaluator agreement between manual forensic audit and independent programmatic verification across $N=200$ traces (B).}
+\label{fig:roofline}
+\end{figure*}
+
+\subsection{Live Production Telegram Stress Test (\texttt{EXP-09})}
+A 12-minute live remote Telegram test behind \texttt{pi-tek-ondemand-proxy.py} (13.1\,MiB idle RAM, 1.48--2.47\,s wake, 300\,s auto-sleep to 0\,MB model RAM) verified $65^\circ\text{C}$ steady-state thermals, $100\%$ prefix-cache reuse (6.5--11.1\,s/turn), and 0 crashes, while exposing and fixing four real-world deployment issues: voice-note \texttt{*-voice-*.ogg} temp-path distractors, silent reply ghosting on \texttt{terminate: true}, missing \texttt{mtime} recent-file flags, and multi-turn history bloat from failed loops (solved via Turn-Compacting Sliding Windows).
+
+\section{Discussion and Threats to Validity}
+The stark $+80.0$\,pp in-domain and $+60.0$\,pp OOD margins over \texttt{Qwen3-1.7B} stem from two compounding factors: (i)~architectural efficiency (tri-hybrid KV compactness avoids $+401$\,MiB RAM bloat and $>420$\,s context timeouts), and (ii)~non-thinking agentic robustness (\texttt{Qwen3-1.7B} strongly depends on \texttt{<think>} mode and collapses into \emph{Backtick Command Echoing} under \texttt{thinking=OFF}). Both 1.7B models failed zero-tool multi-step arithmetic (\texttt{OOD-19}), reinforcing the necessity of deterministic Layer~2 tools (\texttt{calc-bisnis}) and hybrid cloud routing for tasks exceeding $\sim 2,000$ tokens.
+
+\textbf{Threats to Validity:} (1)~Local runs used one AVX1 CPU (\texttt{i5-2520M}), though~\eqref{eq:breakeven} generalizes parametrically via $\rho$; (2)~\texttt{Qwen3-1.7B} was evaluated off-the-shelf under our Layer 1+2 harness without SFT+DPO, yet even untuned \texttt{LFM3 Base} beat \texttt{Qwen3-1.7B} by $+43.75$\,pp ($p = 2.75\times 10^{-4}$) while saving $24.2\%$ RAM; (3)~single-author manual grading bias was mitigated via an independent programmatic verifier achieving $\kappa_w = 0.8828$ ($N=200$).
+
+\section{Conclusion}
+Through 12 controlled experiments on a 14-year-old CPU-only ThinkPad E430, we demonstrated that co-designing legacy AVX1 inference physics, zero-RAM deterministic pre-execution guardrails, forgiving CLI ergonomics, and zero-leakage failure-driven SFT+DPO turns a $1.7\text{B}$ tri-hybrid SLM into a $90.0\%$ in-domain / $82.5\%$ OOD, $100\%$-safe offline system agent with zero catastrophic forgetting and 0\,MB idle model RAM.
+
+\bibliographystyle{IEEEtran}
+\bibliography{../references}
+
+\end{document}

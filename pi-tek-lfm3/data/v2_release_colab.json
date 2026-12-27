@@ -1,0 +1,31 @@
+{
+  "version": "v2",
+  "started_at": "2026-12-25T10:41:57+0000",
+  "preflight": {
+    "sft_train": 184,
+    "sft_eval": 34,
+    "sup_ratio_pct": 12.91
+  },
+  "sft": {
+    "duration_s": 382.3,
+    "eval_losses": [0.7068, 0.5786, 0.5777, 0.5807]
+  },
+  "dpo": {
+    "duration_s": 217.8,
+    "eval_loss": 0.2559,
+    "eval_mean_token_accuracy": 0.8835,
+    "eval_rewards/chosen": 0.2971,
+    "eval_rewards/rejected": -1.4,
+    "eval_rewards/accuracies": 1.0,
+    "eval_rewards/margins": 1.6971,
+    "epoch": 2.0
+  },
+  "release": {
+    "file": "LFM3-1.7B-pi-tek-v2-Q4_K_M.gguf",
+    "size_mib": 1048.69,
+    "sha256": "5954691ace2f337e48b9797c2250eb8406bbcb6328f0b725e036ef036afb4a43",
+    "clean_load_rc": 0,
+    "total_pipeline_s": 1394.9,
+    "probes_16_pass": 15
+  }
+}

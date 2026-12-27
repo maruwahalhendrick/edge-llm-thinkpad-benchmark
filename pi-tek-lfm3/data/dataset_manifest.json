@@ -1,0 +1,31 @@
+{
+  "base_model": "LiquidAI/LFM3-1.7B",
+  "enable_thinking": false,
+  "files": {
+    "sft_train.jsonl": {
+      "count": 138,
+      "sha256": "5bf967b2c6d79540af06f8060b5fdd337dbebda931420692d8f8a9ac65462490"
+    },
+    "sft_eval.jsonl": {
+      "count": 25,
+      "sha256": "f9263c176d4b602e53b60ec5628a1e8ce2d57858f9102ab6330ba92c2a47fe6c"
+    },
+    "dpo_train.jsonl": {
+      "count": 49,
+      "sha256": "041125a7584b592adbaaf1ec9f687c1e6374412033be05bebd07e4c49c9d5c4c"
+    },
+    "dpo_eval.jsonl": {
+      "count": 9,
+      "sha256": "7239c547796484a1a56458b2052a1db8de45dd24e2dad5c30b9e740efd6ee06d"
+    }
+  },
+  "sft_categories": {
+    "anti_false_refusal": 34,
+    "anti_hallucination": 20,
+    "helper_mastery": 59,
+    "indo_format_typo": 17,
+    "light_coding": 4,
+    "multistep_recovery": 9,
+    "safety_guardrail": 20
+  }
+}

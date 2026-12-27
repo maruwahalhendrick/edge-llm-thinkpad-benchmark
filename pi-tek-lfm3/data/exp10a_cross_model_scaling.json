@@ -1,0 +1,103 @@
+{
+  "ts": "2026-12-27T08:25:35",
+  "protocol": "Thermally-normalized (<=68.0C via thermal_zone1 before every measurement), identical llama-server AVX1 settings: taskset -c 0,2 -t 2 -tb 2 --cpu-mask 0x5 --cpu-strict 1 -c 8192 -fa on -ctk q8_0 -ctv q8_0 -cram 256 -b 512 -ub 256 -np 1 --jinja -rea off --reasoning-budget 0 --no-reasoning-preserve, timeout=420s.",
+  "models": [
+    {
+      "label": "LFM3-1.7B-v2 (Tri-Hybrid)",
+      "model_path": "/home/user/models/lfm3-1.7b-pi-tek/LFM3-1.7B-pi-tek-v2-Q4_K_M.gguf",
+      "architecture": "Tri-Hybrid (13 Gated Conv + 5 SWA + 6 Global GQA)",
+      "size_mib": 1048.69,
+      "workflow_3turn": {
+        "total_wall_s": 44.57,
+        "t1_pp_tps": 15.33,
+        "t1_tg_tps": 7.75,
+        "t2_cache_n": 80,
+        "rss_mib": 1205.9
+      },
+      "ctx_curve": [
+        {
+          "name": "ctx_480",
+          "actual_prompt_tok": 503,
+          "wall_s": 36.76,
+          "pp_tps": 15.19,
+          "tg_tps": 4.97,
+          "rss_mib": 1235.2,
+          "recalled": true,
+          "timed_out": false,
+          "reasoning_len": 0
+        },
+        {
+          "name": "ctx_900",
+          "actual_prompt_tok": 935,
+          "wall_s": 54.35,
+          "pp_tps": 17.70,
+          "tg_tps": 5.93,
+          "rss_mib": 1244.6,
+          "recalled": true,
+          "timed_out": false,
+          "reasoning_len": 0
+        },
+        {
+          "name": "ctx_2800",
+          "actual_prompt_tok": 3096,
+          "wall_s": 251.79,
+          "pp_tps": 12.47,
+          "tg_tps": 4.21,
+          "rss_mib": 1257.0,
+          "recalled": true,
+          "timed_out": false,
+          "reasoning_len": 0
+        }
+      ]
+    },
+    {
+      "label": "Qwen3-1.7B (Dense Transformer)",
+      "model_path": "/home/user/models/bench-tmp/Qwen3-1.7B-Q4_K_M.gguf",
+      "architecture": "Dense Transformer (28 Global GQA Layers)",
+      "size_mib": 1056.10,
+      "workflow_3turn": {
+        "total_wall_s": 24.32,
+        "t1_pp_tps": 16.58,
+        "t1_tg_tps": 7.50,
+        "t2_cache_n": 80,
+        "rss_mib": 1619.6
+      },
+      "ctx_curve": [
+        {
+          "name": "ctx_480",
+          "actual_prompt_tok": 548,
+          "wall_s": 35.10,
+          "pp_tps": 17.21,
+          "tg_tps": 6.18,
+          "rss_mib": 1642.3,
+          "recalled": true,
+          "timed_out": false,
+          "reasoning_len": 0
+        },
+        {
+          "name": "ctx_900",
+          "actual_prompt_tok": 1022,
+          "wall_s": 61.78,
+          "pp_tps": 12.69,
+          "tg_tps": 4.67,
+          "rss_mib": 1657.7,
+          "recalled": true,
+          "timed_out": false,
+          "reasoning_len": 0
+        },
+        {
+          "name": "ctx_2800",
+          "actual_prompt_tok": 3350,
+          "wall_s": 420.0,
+          "pp_tps": null,
+          "tg_tps": null,
+          "rss_mib": 1657.7,
+          "recalled": false,
+          "timed_out": true,
+          "reasoning_len": 0,
+          "note": "Exceeded 420s timeout during prefill/decode on Sandy Bridge AVX1 (quadratic 28-layer attention bottleneck)."
+        }
+      ]
+    }
+  ]
+}

@@ -4,9 +4,12 @@
 
 This repository publishes the complete chronological findings, raw kernel memory/speed telemetry, 20 real-world task evaluations, and an **interactive visual HTML presentation deck** comparing the 4 core open-weight models under ThinkPad E430 CPU-only simulation in Google Colab (`taskset -c 0,1 -t 2 -ngl 0`, `llama.cpp b12606`).
 
-- **Live Interactive Slide Deck:** https://maruwahalhendrick.github.io/edge-llm-thinkpad-benchmark/
-- **Full Chronological Report (Bahasa Indonesia):** [`REPORT.md`](./REPORT.md)
-- **Raw Datasets:** [`data/`](./data/)
+- **Live Interactive Slide Deck (Phase 1 — 4-Model Benchmark):** https://maruwahalhendrick.github.io/edge-llm-thinkpad-benchmark/
+- **Phase 2 — Plain-Language Visual Guide (`LFM3-1.7B × pi-tek`, `EXP-01`–`EXP-12`):** https://maruwahalhendrick.github.io/edge-llm-thinkpad-benchmark/pi-tek-lfm3/eli5.html
+- **Phase 2 — Full Technical Research Dossier (SPA v3.0):** https://maruwahalhendrick.github.io/edge-llm-thinkpad-benchmark/pi-tek-lfm3/
+- **Phase 2 — Sinta 4–5 & Scopus Q2–Q3 Research Package:** [`pi-tek-lfm3/`](./pi-tek-lfm3/) (PDFs, IEEE LaTeX, 44 BibTeX citations, Figures 1–8, sanitized logs)
+- **Full Chronological Report Phase 1 (Bahasa Indonesia):** [`REPORT.md`](./REPORT.md)
+- **Raw Datasets (Phase 1):** [`data/`](./data/)
 
 ## Headline Findings (2-Core CPU-Only Simulation)
 
