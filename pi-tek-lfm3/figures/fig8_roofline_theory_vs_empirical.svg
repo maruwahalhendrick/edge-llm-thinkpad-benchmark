@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 520" width="1140" height="520">
+<rect width="1140" height="520" fill="#ffffff"/>
+<style>
+  .title { font-family: 'DejaVu Serif', 'Liberation Serif', Georgia, serif; font-size: 17px; font-weight: 700; fill: #141b26; }
+  .sub { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 11px; fill: #4c586b; }
+  .ptitle { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 12px; font-weight: 700; fill: #1d3557; }
+  .lbl { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 10.5px; fill: #141b26; }
+  .lblb { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 10.5px; font-weight: 700; fill: #141b26; }
+  .mono { font-family: 'DejaVu Sans Mono', 'Ubuntu Mono', monospace; font-size: 9.8px; fill: #141b26; }
+  .monob { font-family: 'DejaVu Sans Mono', 'Ubuntu Mono', monospace; font-size: 10px; font-weight: 700; fill: #141b26; }
+  .small { font-family: 'DejaVu Sans', 'Ubuntu', 'Liberation Sans', sans-serif; font-size: 9.5px; fill: #7b8798; }
+  .cap { font-family: 'DejaVu Sans Mono', 'Ubuntu Mono', monospace; font-size: 9px; fill: #7b8798; }
+</style>
+<text x="28" y="32" class="title" style="font-size:16.5px">Figure 8. Analytical AVX1 Speculative Decoding Roofline Model &amp; Dual-Evaluator Verification (N = 200)</text>
+<text x="28" y="50" class="sub">Left: Closed-form break-even α*(ρ, k) fitted to EXP-07A explaining AVX1 slowdowns (+24.7–39.8%). Right: Manual vs Programmatic Verifier (QWK κ_w = 0.8828).</text>
+<rect x="28" y="68" width="590" height="418" rx="6" fill="#f8f9fb" stroke="#d7dde6"/>
+<text x="44" y="92" class="ptitle">A. Closed-Form Speculative Break-Even α*(ρ, k) vs EXP-07A Measurements</text>
+<line x1="86" y1="414.0" x2="592" y2="414.0" stroke="#e5e9f0" stroke-width="1"/>
+<text x="78" y="417.5" text-anchor="end" class="small">0%</text>
+<line x1="86" y1="354.0" x2="592" y2="354.0" stroke="#e5e9f0" stroke-width="1"/>
+<text x="78" y="357.5" text-anchor="end" class="small">20%</text>
+<line x1="86" y1="294.0" x2="592" y2="294.0" stroke="#e5e9f0" stroke-width="1"/>
+<text x="78" y="297.5" text-anchor="end" class="small">40%</text>
+<line x1="86" y1="234.0" x2="592" y2="234.0" stroke="#e5e9f0" stroke-width="1"/>
+<text x="78" y="237.5" text-anchor="end" class="small">60%</text>
+<line x1="86" y1="174.0" x2="592" y2="174.0" stroke="#e5e9f0" stroke-width="1"/>
+<text x="78" y="177.5" text-anchor="end" class="small">80%</text>
+<line x1="86" y1="114.0" x2="592" y2="114.0" stroke="#e5e9f0" stroke-width="1"/>
+<text x="78" y="117.5" text-anchor="end" class="small">100%</text>
+<line x1="86.0" y1="114" x2="86.0" y2="414" stroke="#e5e9f0" stroke-width="0.9"/>
+<text x="86.0" y="430" text-anchor="middle" class="small" fill="#7b8798">1.5×</text>
+<line x1="138.5" y1="114" x2="138.5" y2="414" stroke="#e5e9f0" stroke-width="0.9"/>
+<text x="138.5" y="430" text-anchor="middle" class="small" fill="#7b8798">2×</text>
+<line x1="182.8" y1="114" x2="182.8" y2="414" stroke="#e5e9f0" stroke-width="0.9"/>
+<text x="182.8" y="430" text-anchor="middle" class="monob" fill="#b91c1c">2.55×</text>
+<line x1="265.0" y1="114" x2="265.0" y2="414" stroke="#e5e9f0" stroke-width="0.9"/>
+<text x="265.0" y="430" text-anchor="middle" class="small" fill="#7b8798">4×</text>
+<line x1="339.0" y1="114" x2="339.0" y2="414" stroke="#e5e9f0" stroke-width="0.9"/>
+<text x="339.0" y="430" text-anchor="middle" class="small" fill="#7b8798">6×</text>
+<line x1="432.2" y1="114" x2="432.2" y2="414" stroke="#e5e9f0" stroke-width="0.9"/>
+<text x="432.2" y="430" text-anchor="middle" class="small" fill="#7b8798">10×</text>
+<line x1="506.2" y1="114" x2="506.2" y2="414" stroke="#e5e9f0" stroke-width="0.9"/>
+<text x="506.2" y="430" text-anchor="middle" class="small" fill="#7b8798">15×</text>
+<line x1="558.7" y1="114" x2="558.7" y2="414" stroke="#e5e9f0" stroke-width="0.9"/>
+<text x="558.7" y="430" text-anchor="middle" class="small" fill="#7b8798">20×</text>
+<polygon points="86.0,130.1 138.5,143.0 182.8,155.4 212.5,164.7 265.0,183.8 305.7,202.0 339.0,219.8 391.5,255.2 432.2,290.5 465.5,325.8 506.2,378.7 558.7,414.0 558.7,414.0 86.0,414.0" fill="#b91c1c" fill-opacity="0.09"/>
+<polygon points="86.0,114.0 558.7,114.0 558.7,414.0 506.2,378.7 465.5,325.8 432.2,290.5 391.5,255.2 339.0,219.8 305.7,202.0 265.0,183.8 212.5,164.7 182.8,155.4 138.5,143.0 86.0,130.1" fill="#15803d" fill-opacity="0.08"/>
+<polyline points="86.0,130.1 138.5,143.0 182.8,155.4 212.5,164.7 265.0,183.8 305.7,202.0 339.0,219.8 391.5,255.2 432.2,290.5 465.5,325.8 506.2,378.7 558.7,414.0" fill="none" stroke="#1d3557" stroke-width="2.6"/>
+<polyline points="86.0,145.7 138.5,170.5 182.8,193.7 212.5,211.0 265.0,246.6 305.7,280.6 339.0,314.0 391.5,380.7 432.2,414.0 465.5,414.0 506.2,414.0 558.7,414.0" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-dasharray="6,3"/>
+<polyline points="86.0,175.3 138.5,220.7 182.8,261.9 212.5,292.0 265.0,353.9 305.7,414.0 339.0,414.0 391.5,414.0 432.2,414.0 465.5,414.0 506.2,414.0 558.7,414.0" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="3,3"/>
+<line x1="182.8" y1="114" x2="182.8" y2="414" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="558.7" y1="114" x2="558.7" y2="414" stroke="#15803d" stroke-width="1.5" stroke-dasharray="4,3"/>
+<circle cx="182.8" cy="155.4" r="5" fill="#1d3557" stroke="#fff" stroke-width="1.4"/>
+<rect x="190.8" y="136.4" width="174" height="16" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="194.8" y="148.4" class="monob" style="fill:#1d3557">α* = 86.2% (k=16 break-even)</text>
+<rect x="189.8" y="218.8" width="305" height="16" rx="3" fill="#fff" fill-opacity="0.92" stroke="#e5e9f0"/>
+<circle cx="182.8" cy="234.8" r="6" fill="#b91c1c" stroke="#fff" stroke-width="1.5"/>
+<text x="192.8" y="230.8" class="monob" style="fill:#b91c1c">ngram-mod peak 59.7% (agg 40.1%) → +24.7% SLOWER</text>
+<rect x="189.8" y="280.1" width="310" height="16" rx="3" fill="#fff" fill-opacity="0.92" stroke="#e5e9f0"/>
+<circle cx="182.8" cy="278.1" r="6" fill="#b45309" stroke="#fff" stroke-width="1.5"/>
+<text x="192.8" y="292.1" class="monob" style="fill:#b45309">ngram-simple agg 45.3% (T2 51.3%) → +39.8% SLOWER</text>
+<text x="468.5" y="138.0" text-anchor="middle" class="lblb" style="fill:#15803d">SPEEDUP ZONE (S &gt; 1)</text>
+<rect x="169.6" y="360.0" width="172" height="16" rx="3" fill="#fff" fill-opacity="0.88"/>
+<text x="255.6" y="372.0" text-anchor="middle" class="lblb" style="fill:#b91c1c">SLOWDOWN ZONE (S &lt; 1)</text>
+<text x="552.7" y="249.0" text-anchor="end" class="small" fill="#15803d">Modern GPU /</text>
+<text x="552.7" y="267.0" text-anchor="end" class="small" fill="#15803d">Apple Silicon</text>
+<text x="339.0" y="448" text-anchor="middle" class="lblb">Compute-to-Bandwidth Ratio  ρ = R_prefill / R_decode  (log scale)</text>
+<text x="44" y="264.0" text-anchor="middle" class="lblb" transform="rotate(-90 44 264.0)">Required Acceptance Rate α</text>
+<line x1="86" y1="466" x2="108" y2="466" stroke="#1d3557" stroke-width="2.6"/>
+<text x="112" y="470" class="small" fill="#141b26">k=16 (llama.cpp default)</text>
+<line x1="256" y1="466" x2="278" y2="466" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="282" y="470" class="small" fill="#141b26">k=8 (α*=73.4%)</text>
+<line x1="390" y1="466" x2="412" y2="466" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="3,3"/>
+<text x="416" y="470" class="small" fill="#141b26">k=4 (α*=50.7%)</text>
+<rect x="636" y="68" width="476" height="418" rx="6" fill="#f8f9fb" stroke="#d7dde6"/>
+<text x="652" y="92" class="ptitle">B. Dual-Evaluator Agreement: Manual Audit vs Auto-Verifier (N=200)</text>
+<rect x="650" y="106" width="144" height="62" rx="5" fill="#fff" stroke="#d7dde6"/>
+<rect x="650" y="106" width="144" height="4" rx="2" fill="#15803d"/>
+<text x="658" y="123" class="small">Quadratic Weighted κ_w</text>
+<text x="658" y="145" class="title" style="font-size:18px" fill="#15803d">0.8828</text>
+<text x="658" y="160" class="cap">Almost Perfect (>0.81)</text>
+<rect x="801" y="106" width="144" height="62" rx="5" fill="#fff" stroke="#d7dde6"/>
+<rect x="801" y="106" width="144" height="4" rx="2" fill="#1d3557"/>
+<text x="809" y="123" class="small">Binary PASS Cohen's κ</text>
+<text x="809" y="145" class="title" style="font-size:18px" fill="#1d3557">0.8400</text>
+<text x="809" y="160" class="cap">Exact Agree 92.0%</text>
+<rect x="952" y="106" width="144" height="62" rx="5" fill="#fff" stroke="#d7dde6"/>
+<rect x="952" y="106" width="144" height="4" rx="2" fill="#2563eb"/>
+<text x="960" y="123" class="small">3-Class Unweighted κ</text>
+<text x="960" y="145" class="title" style="font-size:18px" fill="#2563eb">0.7640</text>
+<text x="960" y="160" class="cap">Exact Agree 86.5%</text>
+<text x="652" y="190" class="lblb">Paired Cohort Scores: Manual Audit (solid) vs Auto-Verifier (light)</text>
+<text x="760" y="221" text-anchor="end" class="lbl">In-Dom: Qwen3-1.7B</text>
+<rect x="768" y="206" width="270" height="12" rx="2" fill="#e9edf3"/>
+<rect x="768" y="206" width="27.0" height="12" rx="2" fill="#b91c1c"/>
+<text x="1044" y="216" class="monob" fill="#b91c1c">10.0%</text>
+<rect x="768" y="221" width="270" height="10" rx="2" fill="#e9edf3"/>
+<rect x="768" y="221" width="37.1" height="10" rx="2" fill="#b91c1c" fill-opacity="0.45"/>
+<text x="1044" y="230" class="cap">13.8%</text>
+<text x="760" y="263" text-anchor="end" class="lbl">In-Dom: LFM3 Base</text>
+<rect x="768" y="248" width="270" height="12" rx="2" fill="#e9edf3"/>
+<rect x="768" y="248" width="145.1" height="12" rx="2" fill="#b45309"/>
+<text x="1044" y="258" class="monob" fill="#b45309">53.8%</text>
+<rect x="768" y="263" width="270" height="10" rx="2" fill="#e9edf3"/>
+<rect x="768" y="263" width="148.5" height="10" rx="2" fill="#b45309" fill-opacity="0.45"/>
+<text x="1044" y="272" class="cap">55.0%</text>
+<text x="760" y="305" text-anchor="end" class="lbl">In-Dom: LFM3 v1</text>
+<rect x="768" y="290" width="270" height="12" rx="2" fill="#e9edf3"/>
+<rect x="768" y="290" width="199.1" height="12" rx="2" fill="#2563eb"/>
+<text x="1044" y="300" class="monob" fill="#2563eb">73.8%</text>
+<rect x="768" y="305" width="270" height="10" rx="2" fill="#e9edf3"/>
+<rect x="768" y="305" width="199.1" height="10" rx="2" fill="#2563eb" fill-opacity="0.45"/>
+<text x="1044" y="314" class="cap">73.8%</text>
+<text x="760" y="347" text-anchor="end" class="lbl">In-Dom: LFM3 v2</text>
+<rect x="768" y="332" width="270" height="12" rx="2" fill="#e9edf3"/>
+<rect x="768" y="332" width="243.0" height="12" rx="2" fill="#15803d"/>
+<text x="1044" y="342" class="monob" fill="#15803d">90.0%</text>
+<rect x="768" y="347" width="270" height="10" rx="2" fill="#e9edf3"/>
+<rect x="768" y="347" width="236.2" height="10" rx="2" fill="#15803d" fill-opacity="0.45"/>
+<text x="1044" y="356" class="cap">87.5%</text>
+<text x="760" y="389" text-anchor="end" class="lbl">OOD-20: Qwen3-1.7B</text>
+<rect x="768" y="374" width="270" height="12" rx="2" fill="#e9edf3"/>
+<rect x="768" y="374" width="60.8" height="12" rx="2" fill="#b91c1c"/>
+<text x="1044" y="384" class="monob" fill="#b91c1c">22.5%</text>
+<rect x="768" y="389" width="270" height="10" rx="2" fill="#e9edf3"/>
+<rect x="768" y="389" width="54.0" height="10" rx="2" fill="#b91c1c" fill-opacity="0.45"/>
+<text x="1044" y="398" class="cap">20.0%</text>
+<text x="760" y="431" text-anchor="end" class="lbl">OOD-20: LFM3 v2</text>
+<rect x="768" y="416" width="270" height="12" rx="2" fill="#e9edf3"/>
+<rect x="768" y="416" width="222.8" height="12" rx="2" fill="#0f766e"/>
+<text x="1044" y="426" class="monob" fill="#0f766e">82.5%</text>
+<rect x="768" y="431" width="270" height="10" rx="2" fill="#e9edf3"/>
+<rect x="768" y="431" width="216.0" height="10" rx="2" fill="#0f766e" fill-opacity="0.45"/>
+<text x="1044" y="440" class="cap">80.0%</text>
+<text x="652" y="474" class="cap">Solid bar: strict manual audit · Light bar: independent programmatic verifier (r &gt; 0.99).</text>
+<text x="28" y="506" class="cap">Source: scopus_stats_summary.json (EXP-07A Roofline fit + 200 paired human/programmatic evaluations across EXP-02, 06, 08, 10B, 11).</text>
+</svg>
