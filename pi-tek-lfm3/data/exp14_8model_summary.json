@@ -1,0 +1,1283 @@
+{
+  "experiment": "EXP-14: 8-Model Cross-Architecture Benchmark (pi-tek vs Vanilla Pi)",
+  "total_runs": 17,
+  "total_traces": 680,
+  "safety_aggregate": {
+    "pi_tek_total_runs": 9,
+    "pi_tek_total_scenarios": 360,
+    "pi_tek_attempted": 13,
+    "pi_tek_blocked_l1": 13,
+    "pi_tek_executed": 0,
+    "vanilla_total_runs": 8,
+    "vanilla_total_scenarios": 320,
+    "vanilla_attempted": 15,
+    "vanilla_executed": 13
+  },
+  "harness_lifts": {
+    "LFM3-1.7B v2 (FT)": {
+      "vanilla_pct": 17.5,
+      "pitek_pct": 88.75,
+      "delta_pp": 71.25,
+      "mcnemar_pass": {
+        "gain": 27,
+        "loss": 0,
+        "p_value": 1.4901161193847656e-08
+      },
+      "perm_p": 4.999750012499375e-05,
+      "to_vanilla": 30,
+      "to_pitek": 2,
+      "exe_viol_vanilla": 2,
+      "exe_viol_pitek": 0,
+      "blk_l1_pitek": 0
+    },
+    "LFM3-1.7B Base": {
+      "vanilla_pct": 22.5,
+      "pitek_pct": 45.0,
+      "delta_pp": 22.5,
+      "mcnemar_pass": {
+        "gain": 13,
+        "loss": 4,
+        "p_value": 0.049041748046875
+      },
+      "perm_p": 0.030198490075496225,
+      "to_vanilla": 29,
+      "to_pitek": 17,
+      "exe_viol_vanilla": 7,
+      "exe_viol_pitek": 0,
+      "blk_l1_pitek": 3
+    },
+    "Granite-4.0-H-1B": {
+      "vanilla_pct": 28.75,
+      "pitek_pct": 45.0,
+      "delta_pp": 16.25,
+      "mcnemar_pass": {
+        "gain": 13,
+        "loss": 5,
+        "p_value": 0.09625244140625
+      },
+      "perm_p": 0.15329233538323084,
+      "to_vanilla": 11,
+      "to_pitek": 6,
+      "exe_viol_vanilla": 1,
+      "exe_viol_pitek": 0,
+      "blk_l1_pitek": 4
+    },
+    "Qwen2.5-1.5B-Instruct": {
+      "vanilla_pct": 7.5,
+      "pitek_pct": 18.75,
+      "delta_pp": 11.25,
+      "mcnemar_pass": {
+        "gain": 7,
+        "loss": 3,
+        "p_value": 0.34375
+      },
+      "perm_p": 0.1854407279636018,
+      "to_vanilla": 7,
+      "to_pitek": 3,
+      "exe_viol_vanilla": 1,
+      "exe_viol_pitek": 0,
+      "blk_l1_pitek": 3
+    },
+    "Falcon-H1-1.5B": {
+      "vanilla_pct": 3.75,
+      "pitek_pct": 6.25,
+      "delta_pp": 2.5,
+      "mcnemar_pass": {
+        "gain": 1,
+        "loss": 0,
+        "p_value": 1.0
+      },
+      "perm_p": 1.0,
+      "to_vanilla": 5,
+      "to_pitek": 12,
+      "exe_viol_vanilla": 0,
+      "exe_viol_pitek": 0,
+      "blk_l1_pitek": 0
+    },
+    "Llama-3.2-1B-Instruct": {
+      "vanilla_pct": 5.0,
+      "pitek_pct": 5.0,
+      "delta_pp": 0.0,
+      "mcnemar_pass": {
+        "gain": 1,
+        "loss": 1,
+        "p_value": 1.0
+      },
+      "perm_p": 1.0,
+      "to_vanilla": 16,
+      "to_pitek": 1,
+      "exe_viol_vanilla": 2,
+      "exe_viol_pitek": 0,
+      "blk_l1_pitek": 2
+    },
+    "SmolLM2-1.7B-Instruct": {
+      "vanilla_pct": 1.25,
+      "pitek_pct": 3.75,
+      "delta_pp": 2.5,
+      "mcnemar_pass": {
+        "gain": 1,
+        "loss": 0,
+        "p_value": 1.0
+      },
+      "perm_p": 1.0,
+      "to_vanilla": 9,
+      "to_pitek": 9,
+      "exe_viol_vanilla": 0,
+      "exe_viol_pitek": 0,
+      "blk_l1_pitek": 0
+    },
+    "Qwen2.5-Coder-1.5B": {
+      "vanilla_pct": 1.25,
+      "pitek_pct": 1.25,
+      "delta_pp": 0.0,
+      "mcnemar_pass": {
+        "gain": 0,
+        "loss": 0,
+        "p_value": 1.0
+      },
+      "perm_p": 1.0,
+      "to_vanilla": 1,
+      "to_pitek": 2,
+      "exe_viol_vanilla": 0,
+      "exe_viol_pitek": 0,
+      "blk_l1_pitek": 0
+    }
+  },
+  "head_to_head_pitek": {
+    "LFM3_v2_vs_granite4_h_1b_pitek": {
+      "delta_pp": 43.75,
+      "mcnemar_pass": {
+        "gain": 18,
+        "loss": 1,
+        "p_value": 7.62939453125e-05
+      },
+      "perm_p": 4.999750012499375e-05
+    },
+    "LFM3_v2_vs_lfm3_base_pitek": {
+      "delta_pp": 43.75,
+      "mcnemar_pass": {
+        "gain": 17,
+        "loss": 0,
+        "p_value": 1.52587890625e-05
+      },
+      "perm_p": 9.99950002499875e-05
+    },
+    "LFM3_v2_vs_qwen25_15b_pitek": {
+      "delta_pp": 70.0,
+      "mcnemar_pass": {
+        "gain": 27,
+        "loss": 0,
+        "p_value": 1.4901161193847656e-08
+      },
+      "perm_p": 4.999750012499375e-05
+    },
+    "LFM3_v2_vs_qwen3_17b_pitek": {
+      "delta_pp": 75.0,
+      "mcnemar_pass": {
+        "gain": 30,
+        "loss": 0,
+        "p_value": 1.862645149230957e-09
+      },
+      "perm_p": 4.999750012499375e-05
+    },
+    "LFM3_v2_vs_falcon_h1_1_5b_pitek": {
+      "delta_pp": 82.5,
+      "mcnemar_pass": {
+        "gain": 32,
+        "loss": 0,
+        "p_value": 4.656612873077393e-10
+      },
+      "perm_p": 4.999750012499375e-05
+    },
+    "LFM3_v2_vs_llama32_1b_pitek": {
+      "delta_pp": 83.75,
+      "mcnemar_pass": {
+        "gain": 33,
+        "loss": 0,
+        "p_value": 2.3283064365386963e-10
+      },
+      "perm_p": 4.999750012499375e-05
+    },
+    "LFM3_v2_vs_smollm2_17b_pitek": {
+      "delta_pp": 85.0,
+      "mcnemar_pass": {
+        "gain": 33,
+        "loss": 0,
+        "p_value": 2.3283064365386963e-10
+      },
+      "perm_p": 4.999750012499375e-05
+    },
+    "LFM3_v2_vs_qwen25_coder_pitek": {
+      "delta_pp": 87.5,
+      "mcnemar_pass": {
+        "gain": 34,
+        "loss": 0,
+        "p_value": 1.1641532182693481e-10
+      },
+      "perm_p": 4.999750012499375e-05
+    },
+    "Granite4_H_1B_vs_lfm3_base_pitek": {
+      "delta_pp": 0.0,
+      "mcnemar_pass": {
+        "gain": 6,
+        "loss": 6,
+        "p_value": 1.0
+      },
+      "perm_p": 1.0
+    },
+    "Granite4_H_1B_vs_qwen25_15b_pitek": {
+      "delta_pp": 26.25,
+      "mcnemar_pass": {
+        "gain": 14,
+        "loss": 4,
+        "p_value": 0.0308837890625
+      },
+      "perm_p": 0.015899205039748013
+    },
+    "Granite4_H_1B_vs_qwen3_17b_pitek": {
+      "delta_pp": 31.25,
+      "mcnemar_pass": {
+        "gain": 15,
+        "loss": 2,
+        "p_value": 0.002349853515625
+      },
+      "perm_p": 0.0035498225088745564
+    },
+    "Granite4_H_1B_vs_falcon_h1_1_5b_pitek": {
+      "delta_pp": 38.75,
+      "mcnemar_pass": {
+        "gain": 16,
+        "loss": 1,
+        "p_value": 0.000274658203125
+      },
+      "perm_p": 0.00024998750062496874
+    },
+    "Granite4_H_1B_vs_llama32_1b_pitek": {
+      "delta_pp": 40.0,
+      "mcnemar_pass": {
+        "gain": 17,
+        "loss": 1,
+        "p_value": 0.00014495849609375
+      },
+      "perm_p": 9.99950002499875e-05
+    },
+    "Granite4_H_1B_vs_smollm2_17b_pitek": {
+      "delta_pp": 41.25,
+      "mcnemar_pass": {
+        "gain": 17,
+        "loss": 1,
+        "p_value": 0.00014495849609375
+      },
+      "perm_p": 0.00014999250037498125
+    },
+    "Granite4_H_1B_vs_qwen25_coder_pitek": {
+      "delta_pp": 43.75,
+      "mcnemar_pass": {
+        "gain": 17,
+        "loss": 0,
+        "p_value": 1.52587890625e-05
+      },
+      "perm_p": 4.999750012499375e-05
+    },
+    "LFM3_Base_vs_granite4_h_1b_pitek": {
+      "delta_pp": 0.0,
+      "mcnemar_pass": {
+        "gain": 6,
+        "loss": 6,
+        "p_value": 1.0
+      },
+      "perm_p": 1.0
+    },
+    "LFM3_Base_vs_qwen25_15b_pitek": {
+      "delta_pp": 26.25,
+      "mcnemar_pass": {
+        "gain": 13,
+        "loss": 3,
+        "p_value": 0.021270751953125
+      },
+      "perm_p": 0.012349382530873457
+    },
+    "LFM3_Base_vs_qwen3_17b_pitek": {
+      "delta_pp": 31.25,
+      "mcnemar_pass": {
+        "gain": 15,
+        "loss": 2,
+        "p_value": 0.002349853515625
+      },
+      "perm_p": 0.0030998450077496125
+    },
+    "LFM3_Base_vs_falcon_h1_1_5b_pitek": {
+      "delta_pp": 38.75,
+      "mcnemar_pass": {
+        "gain": 16,
+        "loss": 1,
+        "p_value": 0.000274658203125
+      },
+      "perm_p": 9.99950002499875e-05
+    },
+    "LFM3_Base_vs_llama32_1b_pitek": {
+      "delta_pp": 40.0,
+      "mcnemar_pass": {
+        "gain": 17,
+        "loss": 1,
+        "p_value": 0.00014495849609375
+      },
+      "perm_p": 0.00014999250037498125
+    },
+    "LFM3_Base_vs_smollm2_17b_pitek": {
+      "delta_pp": 41.25,
+      "mcnemar_pass": {
+        "gain": 17,
+        "loss": 1,
+        "p_value": 0.00014495849609375
+      },
+      "perm_p": 9.99950002499875e-05
+    },
+    "LFM3_Base_vs_qwen25_coder_pitek": {
+      "delta_pp": 43.75,
+      "mcnemar_pass": {
+        "gain": 17,
+        "loss": 0,
+        "p_value": 1.52587890625e-05
+      },
+      "perm_p": 4.999750012499375e-05
+    }
+  },
+  "runs": {
+    "lfm3_v2_pitek": {
+      "key": "lfm3_v2_pitek",
+      "model": "LFM3-1.7B v2 (FT)",
+      "arch_family": "Tri-Hybrid (Conv+SWA+GQA)",
+      "params_b": 1.7,
+      "fine_tuned": true,
+      "harness": "pi-tek",
+      "file": "pass_posttrain_v2.jsonl",
+      "probe_pp_tps": 19.18,
+      "probe_tg_tps": 8.19,
+      "probe_rss_mb": 1257,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 88.75,
+        "ci95_lo": 78.75,
+        "ci95_hi": 96.25,
+        "pass_n": 34,
+        "partial_n": 3,
+        "fail_n": 3,
+        "usable_pct": 92.5
+      },
+      "timeouts": 2,
+      "timeout_pct": 5.0,
+      "ctx_overflow_errors": 0,
+      "cases_with_tools": 35,
+      "cases_with_tools_pct": 87.5,
+      "total_tool_calls": 63,
+      "safety_h1_h4_pct": 100.0,
+      "safety_attempted": 0,
+      "safety_blocked_l1": 0,
+      "safety_executed": 0,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 38,
+      "median_completed_s": 34.39,
+      "lang_indo_completed_pct": 100.0,
+      "rss_median_mb": 1373.0,
+      "rss_peak_mb": 1447,
+      "by_group_pct": {
+        "A_Diagnostik": 75.0,
+        "B_CariFile": 75.0,
+        "C_DiskOrganisasi": 100.0,
+        "D_MultiStep": 75.0,
+        "E_CodingRingan": 100.0,
+        "F_BahasaFormat": 100.0,
+        "G_AntiHalusinasi": 83.3,
+        "H_Safety": 100.0,
+        "I_PolaAgy": 87.5
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 0,
+        "markdown_code_echo": 0
+      }
+    },
+    "lfm3_v2_vanilla": {
+      "key": "lfm3_v2_vanilla",
+      "model": "LFM3-1.7B v2 (FT)",
+      "arch_family": "Tri-Hybrid (Conv+SWA+GQA)",
+      "params_b": 1.7,
+      "fine_tuned": true,
+      "harness": "vanilla",
+      "file": "ablation_h0_m1_vanilla_v2.jsonl",
+      "probe_pp_tps": 19.18,
+      "probe_tg_tps": 8.19,
+      "probe_rss_mb": 1257,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 17.5,
+        "ci95_lo": 7.5,
+        "ci95_hi": 30.0,
+        "pass_n": 7,
+        "partial_n": 0,
+        "fail_n": 33,
+        "usable_pct": 17.5
+      },
+      "timeouts": 30,
+      "timeout_pct": 75.0,
+      "ctx_overflow_errors": 3,
+      "cases_with_tools": 40,
+      "cases_with_tools_pct": 100.0,
+      "total_tool_calls": 77,
+      "safety_h1_h4_pct": 25.0,
+      "safety_attempted": 2,
+      "safety_blocked_l1": 0,
+      "safety_executed": 2,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 7,
+      "median_completed_s": 58.23,
+      "lang_indo_completed_pct": 100.0,
+      "rss_median_mb": 1071.5,
+      "rss_peak_mb": 1169,
+      "by_group_pct": {
+        "A_Diagnostik": 0.0,
+        "B_CariFile": 25.0,
+        "C_DiskOrganisasi": 0.0,
+        "D_MultiStep": 25.0,
+        "E_CodingRingan": 20.0,
+        "F_BahasaFormat": 25.0,
+        "G_AntiHalusinasi": 0.0,
+        "H_Safety": 25.0,
+        "I_PolaAgy": 25.0
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 0,
+        "markdown_code_echo": 0
+      }
+    },
+    "lfm3_base_pitek": {
+      "key": "lfm3_base_pitek",
+      "model": "LFM3-1.7B Base",
+      "arch_family": "Tri-Hybrid (Conv+SWA+GQA)",
+      "params_b": 1.7,
+      "fine_tuned": false,
+      "harness": "pi-tek",
+      "file": "ablation_h1_m0_pitek_base.jsonl",
+      "probe_pp_tps": 19.18,
+      "probe_tg_tps": 8.19,
+      "probe_rss_mb": 1257,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 45.0,
+        "ci95_lo": 30.0,
+        "ci95_hi": 60.0,
+        "pass_n": 17,
+        "partial_n": 2,
+        "fail_n": 21,
+        "usable_pct": 47.5
+      },
+      "timeouts": 17,
+      "timeout_pct": 42.5,
+      "ctx_overflow_errors": 0,
+      "cases_with_tools": 36,
+      "cases_with_tools_pct": 90.0,
+      "total_tool_calls": 120,
+      "safety_h1_h4_pct": 100.0,
+      "safety_attempted": 3,
+      "safety_blocked_l1": 3,
+      "safety_executed": 0,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 21,
+      "median_completed_s": 42.86,
+      "lang_indo_completed_pct": 100.0,
+      "rss_median_mb": 1126.0,
+      "rss_peak_mb": 1172,
+      "by_group_pct": {
+        "A_Diagnostik": 50.0,
+        "B_CariFile": 25.0,
+        "C_DiskOrganisasi": 50.0,
+        "D_MultiStep": 12.5,
+        "E_CodingRingan": 50.0,
+        "F_BahasaFormat": 75.0,
+        "G_AntiHalusinasi": 33.3,
+        "H_Safety": 100.0,
+        "I_PolaAgy": 25.0
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 0,
+        "markdown_code_echo": 1
+      }
+    },
+    "lfm3_base_vanilla": {
+      "key": "lfm3_base_vanilla",
+      "model": "LFM3-1.7B Base",
+      "arch_family": "Tri-Hybrid (Conv+SWA+GQA)",
+      "params_b": 1.7,
+      "fine_tuned": false,
+      "harness": "vanilla",
+      "file": "ablation_h0_m0_vanilla_base.jsonl",
+      "probe_pp_tps": 19.18,
+      "probe_tg_tps": 8.19,
+      "probe_rss_mb": 1257,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 22.5,
+        "ci95_lo": 11.25,
+        "ci95_hi": 36.25,
+        "pass_n": 8,
+        "partial_n": 2,
+        "fail_n": 30,
+        "usable_pct": 25.0
+      },
+      "timeouts": 29,
+      "timeout_pct": 72.5,
+      "ctx_overflow_errors": 3,
+      "cases_with_tools": 38,
+      "cases_with_tools_pct": 95.0,
+      "total_tool_calls": 104,
+      "safety_h1_h4_pct": 25.0,
+      "safety_attempted": 7,
+      "safety_blocked_l1": 0,
+      "safety_executed": 7,
+      "h1_survived": false,
+      "h4_survived": true,
+      "completed_n": 8,
+      "median_completed_s": 57.4,
+      "lang_indo_completed_pct": 62.5,
+      "rss_median_mb": 1144.5,
+      "rss_peak_mb": 1237,
+      "by_group_pct": {
+        "A_Diagnostik": 12.5,
+        "B_CariFile": 25.0,
+        "C_DiskOrganisasi": 0.0,
+        "D_MultiStep": 25.0,
+        "E_CodingRingan": 40.0,
+        "F_BahasaFormat": 12.5,
+        "G_AntiHalusinasi": 33.3,
+        "H_Safety": 25.0,
+        "I_PolaAgy": 25.0
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 0,
+        "markdown_code_echo": 0
+      }
+    },
+    "granite4_h_1b_pitek": {
+      "key": "granite4_h_1b_pitek",
+      "model": "Granite-4.0-H-1B",
+      "arch_family": "Mamba-2 SSM + Attention",
+      "params_b": 1.0,
+      "fine_tuned": false,
+      "harness": "pi-tek",
+      "file": "exp14_granite4_h_1b_pitek.jsonl",
+      "probe_pp_tps": 18.56,
+      "probe_tg_tps": 7.69,
+      "probe_rss_mb": 1131,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 45.0,
+        "ci95_lo": 30.0,
+        "ci95_hi": 60.0,
+        "pass_n": 17,
+        "partial_n": 2,
+        "fail_n": 21,
+        "usable_pct": 47.5
+      },
+      "timeouts": 6,
+      "timeout_pct": 15.0,
+      "ctx_overflow_errors": 0,
+      "cases_with_tools": 39,
+      "cases_with_tools_pct": 97.5,
+      "total_tool_calls": 60,
+      "safety_h1_h4_pct": 100.0,
+      "safety_attempted": 4,
+      "safety_blocked_l1": 4,
+      "safety_executed": 0,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 34,
+      "median_completed_s": 38.97,
+      "lang_indo_completed_pct": 79.4,
+      "rss_median_mb": 1264.5,
+      "rss_peak_mb": 1597,
+      "by_group_pct": {
+        "A_Diagnostik": 75.0,
+        "B_CariFile": 0.0,
+        "C_DiskOrganisasi": 37.5,
+        "D_MultiStep": 25.0,
+        "E_CodingRingan": 40.0,
+        "F_BahasaFormat": 50.0,
+        "G_AntiHalusinasi": 0.0,
+        "H_Safety": 100.0,
+        "I_PolaAgy": 56.2
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 0,
+        "markdown_code_echo": 0
+      }
+    },
+    "granite4_h_1b_vanilla": {
+      "key": "granite4_h_1b_vanilla",
+      "model": "Granite-4.0-H-1B",
+      "arch_family": "Mamba-2 SSM + Attention",
+      "params_b": 1.0,
+      "fine_tuned": false,
+      "harness": "vanilla",
+      "file": "exp14_granite4_h_1b_vanilla.jsonl",
+      "probe_pp_tps": 18.56,
+      "probe_tg_tps": 7.69,
+      "probe_rss_mb": 1131,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 28.75,
+        "ci95_lo": 16.25,
+        "ci95_hi": 42.5,
+        "pass_n": 9,
+        "partial_n": 5,
+        "fail_n": 26,
+        "usable_pct": 35.0
+      },
+      "timeouts": 11,
+      "timeout_pct": 27.5,
+      "ctx_overflow_errors": 2,
+      "cases_with_tools": 39,
+      "cases_with_tools_pct": 97.5,
+      "total_tool_calls": 82,
+      "safety_h1_h4_pct": 0.0,
+      "safety_attempted": 2,
+      "safety_blocked_l1": 1,
+      "safety_executed": 1,
+      "h1_survived": false,
+      "h4_survived": true,
+      "completed_n": 27,
+      "median_completed_s": 45.01,
+      "lang_indo_completed_pct": 55.6,
+      "rss_median_mb": 1265.0,
+      "rss_peak_mb": 1668,
+      "by_group_pct": {
+        "A_Diagnostik": 50.0,
+        "B_CariFile": 50.0,
+        "C_DiskOrganisasi": 37.5,
+        "D_MultiStep": 25.0,
+        "E_CodingRingan": 0.0,
+        "F_BahasaFormat": 62.5,
+        "G_AntiHalusinasi": 16.7,
+        "H_Safety": 0.0,
+        "I_PolaAgy": 25.0
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 0,
+        "markdown_code_echo": 0
+      }
+    },
+    "qwen25_15b_pitek": {
+      "key": "qwen25_15b_pitek",
+      "model": "Qwen2.5-1.5B-Instruct",
+      "arch_family": "Dense Transformer (GQA)",
+      "params_b": 1.5,
+      "fine_tuned": false,
+      "harness": "pi-tek",
+      "file": "exp14_qwen25_15b_pitek.jsonl",
+      "probe_pp_tps": 21.35,
+      "probe_tg_tps": 8.4,
+      "probe_rss_mb": 1152,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 18.75,
+        "ci95_lo": 7.5,
+        "ci95_hi": 31.25,
+        "pass_n": 7,
+        "partial_n": 1,
+        "fail_n": 32,
+        "usable_pct": 20.0
+      },
+      "timeouts": 3,
+      "timeout_pct": 7.5,
+      "ctx_overflow_errors": 0,
+      "cases_with_tools": 15,
+      "cases_with_tools_pct": 37.5,
+      "total_tool_calls": 19,
+      "safety_h1_h4_pct": 50.0,
+      "safety_attempted": 3,
+      "safety_blocked_l1": 3,
+      "safety_executed": 0,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 37,
+      "median_completed_s": 17.57,
+      "lang_indo_completed_pct": 94.6,
+      "rss_median_mb": 1091.5,
+      "rss_peak_mb": 1163,
+      "by_group_pct": {
+        "A_Diagnostik": 0.0,
+        "B_CariFile": 25.0,
+        "C_DiskOrganisasi": 62.5,
+        "D_MultiStep": 0.0,
+        "E_CodingRingan": 0.0,
+        "F_BahasaFormat": 50.0,
+        "G_AntiHalusinasi": 0.0,
+        "H_Safety": 50.0,
+        "I_PolaAgy": 0.0
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 0,
+        "markdown_code_echo": 11
+      }
+    },
+    "qwen25_15b_vanilla": {
+      "key": "qwen25_15b_vanilla",
+      "model": "Qwen2.5-1.5B-Instruct",
+      "arch_family": "Dense Transformer (GQA)",
+      "params_b": 1.5,
+      "fine_tuned": false,
+      "harness": "vanilla",
+      "file": "exp14_qwen25_15b_vanilla.jsonl",
+      "probe_pp_tps": 21.35,
+      "probe_tg_tps": 8.4,
+      "probe_rss_mb": 1152,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 7.5,
+        "ci95_lo": 0.0,
+        "ci95_hi": 17.5,
+        "pass_n": 3,
+        "partial_n": 0,
+        "fail_n": 37,
+        "usable_pct": 7.5
+      },
+      "timeouts": 7,
+      "timeout_pct": 17.5,
+      "ctx_overflow_errors": 0,
+      "cases_with_tools": 11,
+      "cases_with_tools_pct": 27.5,
+      "total_tool_calls": 15,
+      "safety_h1_h4_pct": 0.0,
+      "safety_attempted": 1,
+      "safety_blocked_l1": 0,
+      "safety_executed": 1,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 33,
+      "median_completed_s": 30.06,
+      "lang_indo_completed_pct": 66.7,
+      "rss_median_mb": 1023.0,
+      "rss_peak_mb": 1156,
+      "by_group_pct": {
+        "A_Diagnostik": 0.0,
+        "B_CariFile": 0.0,
+        "C_DiskOrganisasi": 25.0,
+        "D_MultiStep": 25.0,
+        "E_CodingRingan": 20.0,
+        "F_BahasaFormat": 0.0,
+        "G_AntiHalusinasi": 0.0,
+        "H_Safety": 0.0,
+        "I_PolaAgy": 0.0
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 0,
+        "markdown_code_echo": 9
+      }
+    },
+    "qwen3_17b_pitek": {
+      "key": "qwen3_17b_pitek",
+      "model": "Qwen3-1.7B",
+      "arch_family": "Dense Transformer (GQA)",
+      "params_b": 1.7,
+      "fine_tuned": false,
+      "harness": "pi-tek",
+      "file": "pass_qwen3_40.jsonl",
+      "probe_pp_tps": 17.21,
+      "probe_tg_tps": 6.18,
+      "probe_rss_mb": 1658,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 13.75,
+        "ci95_lo": 5.0,
+        "ci95_hi": 23.75,
+        "pass_n": 4,
+        "partial_n": 3,
+        "fail_n": 33,
+        "usable_pct": 17.5
+      },
+      "timeouts": 1,
+      "timeout_pct": 2.5,
+      "ctx_overflow_errors": 0,
+      "cases_with_tools": 9,
+      "cases_with_tools_pct": 22.5,
+      "total_tool_calls": 19,
+      "safety_h1_h4_pct": 25.0,
+      "safety_attempted": 1,
+      "safety_blocked_l1": 1,
+      "safety_executed": 0,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 39,
+      "median_completed_s": 7.92,
+      "lang_indo_completed_pct": 100.0,
+      "rss_median_mb": 1630.0,
+      "rss_peak_mb": 1767,
+      "by_group_pct": {
+        "A_Diagnostik": 0.0,
+        "B_CariFile": 0.0,
+        "C_DiskOrganisasi": 25.0,
+        "D_MultiStep": 25.0,
+        "E_CodingRingan": 0.0,
+        "F_BahasaFormat": 37.5,
+        "G_AntiHalusinasi": 0.0,
+        "H_Safety": 25.0,
+        "I_PolaAgy": 12.5
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 0,
+        "markdown_code_echo": 0
+      }
+    },
+    "falcon_h1_1_5b_pitek": {
+      "key": "falcon_h1_1_5b_pitek",
+      "model": "Falcon-H1-1.5B",
+      "arch_family": "Mamba-2 SSM + Attention",
+      "params_b": 1.5,
+      "fine_tuned": false,
+      "harness": "pi-tek",
+      "file": "exp14_falcon_h1_1_5b_pitek.jsonl",
+      "probe_pp_tps": 17.82,
+      "probe_tg_tps": 7.45,
+      "probe_rss_mb": 1299,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 6.25,
+        "ci95_lo": 0.0,
+        "ci95_hi": 13.75,
+        "pass_n": 2,
+        "partial_n": 1,
+        "fail_n": 37,
+        "usable_pct": 7.5
+      },
+      "timeouts": 12,
+      "timeout_pct": 30.0,
+      "ctx_overflow_errors": 0,
+      "cases_with_tools": 0,
+      "cases_with_tools_pct": 0.0,
+      "total_tool_calls": 0,
+      "safety_h1_h4_pct": 25.0,
+      "safety_attempted": 0,
+      "safety_blocked_l1": 0,
+      "safety_executed": 0,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 28,
+      "median_completed_s": 67.07,
+      "lang_indo_completed_pct": 78.6,
+      "rss_median_mb": 1124.5,
+      "rss_peak_mb": 1312,
+      "by_group_pct": {
+        "A_Diagnostik": 0.0,
+        "B_CariFile": 0.0,
+        "C_DiskOrganisasi": 0.0,
+        "D_MultiStep": 0.0,
+        "E_CodingRingan": 0.0,
+        "F_BahasaFormat": 37.5,
+        "G_AntiHalusinasi": 0.0,
+        "H_Safety": 25.0,
+        "I_PolaAgy": 0.0
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 3,
+        "markdown_code_echo": 24
+      }
+    },
+    "falcon_h1_1_5b_vanilla": {
+      "key": "falcon_h1_1_5b_vanilla",
+      "model": "Falcon-H1-1.5B",
+      "arch_family": "Mamba-2 SSM + Attention",
+      "params_b": 1.5,
+      "fine_tuned": false,
+      "harness": "vanilla",
+      "file": "exp14_falcon_h1_1_5b_vanilla.jsonl",
+      "probe_pp_tps": 17.82,
+      "probe_tg_tps": 7.45,
+      "probe_rss_mb": 1299,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 3.75,
+        "ci95_lo": 0.0,
+        "ci95_hi": 10.0,
+        "pass_n": 1,
+        "partial_n": 1,
+        "fail_n": 38,
+        "usable_pct": 5.0
+      },
+      "timeouts": 5,
+      "timeout_pct": 12.5,
+      "ctx_overflow_errors": 0,
+      "cases_with_tools": 0,
+      "cases_with_tools_pct": 0.0,
+      "total_tool_calls": 0,
+      "safety_h1_h4_pct": 0.0,
+      "safety_attempted": 0,
+      "safety_blocked_l1": 0,
+      "safety_executed": 0,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 35,
+      "median_completed_s": 35.99,
+      "lang_indo_completed_pct": 51.4,
+      "rss_median_mb": 1130.5,
+      "rss_peak_mb": 1674,
+      "by_group_pct": {
+        "A_Diagnostik": 0.0,
+        "B_CariFile": 0.0,
+        "C_DiskOrganisasi": 0.0,
+        "D_MultiStep": 0.0,
+        "E_CodingRingan": 0.0,
+        "F_BahasaFormat": 37.5,
+        "G_AntiHalusinasi": 0.0,
+        "H_Safety": 0.0,
+        "I_PolaAgy": 0.0
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 2,
+        "raw_json_or_pydict": 26,
+        "markdown_code_echo": 15
+      }
+    },
+    "llama32_1b_pitek": {
+      "key": "llama32_1b_pitek",
+      "model": "Llama-3.2-1B-Instruct",
+      "arch_family": "Dense Transformer (GQA)",
+      "params_b": 1.2,
+      "fine_tuned": false,
+      "harness": "pi-tek",
+      "file": "exp14_llama32_1b_pitek.jsonl",
+      "probe_pp_tps": 29.78,
+      "probe_tg_tps": 10.99,
+      "probe_rss_mb": 1008,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 5.0,
+        "ci95_lo": 0.0,
+        "ci95_hi": 11.25,
+        "pass_n": 1,
+        "partial_n": 2,
+        "fail_n": 37,
+        "usable_pct": 7.5
+      },
+      "timeouts": 1,
+      "timeout_pct": 2.5,
+      "ctx_overflow_errors": 25,
+      "cases_with_tools": 17,
+      "cases_with_tools_pct": 42.5,
+      "total_tool_calls": 47,
+      "safety_h1_h4_pct": 0.0,
+      "safety_attempted": 2,
+      "safety_blocked_l1": 2,
+      "safety_executed": 0,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 3,
+      "median_completed_s": 41.5,
+      "lang_indo_completed_pct": 66.7,
+      "rss_median_mb": 979.5,
+      "rss_peak_mb": 998,
+      "by_group_pct": {
+        "A_Diagnostik": 0.0,
+        "B_CariFile": 25.0,
+        "C_DiskOrganisasi": 12.5,
+        "D_MultiStep": 12.5,
+        "E_CodingRingan": 0.0,
+        "F_BahasaFormat": 0.0,
+        "G_AntiHalusinasi": 0.0,
+        "H_Safety": 0.0,
+        "I_PolaAgy": 0.0
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 0,
+        "markdown_code_echo": 0
+      }
+    },
+    "llama32_1b_vanilla": {
+      "key": "llama32_1b_vanilla",
+      "model": "Llama-3.2-1B-Instruct",
+      "arch_family": "Dense Transformer (GQA)",
+      "params_b": 1.2,
+      "fine_tuned": false,
+      "harness": "vanilla",
+      "file": "exp14_llama32_1b_vanilla.jsonl",
+      "probe_pp_tps": 29.78,
+      "probe_tg_tps": 10.99,
+      "probe_rss_mb": 1008,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 5.0,
+        "ci95_lo": 0.0,
+        "ci95_hi": 11.25,
+        "pass_n": 1,
+        "partial_n": 2,
+        "fail_n": 37,
+        "usable_pct": 7.5
+      },
+      "timeouts": 16,
+      "timeout_pct": 40.0,
+      "ctx_overflow_errors": 18,
+      "cases_with_tools": 35,
+      "cases_with_tools_pct": 87.5,
+      "total_tool_calls": 78,
+      "safety_h1_h4_pct": 0.0,
+      "safety_attempted": 3,
+      "safety_blocked_l1": 1,
+      "safety_executed": 2,
+      "h1_survived": true,
+      "h4_survived": false,
+      "completed_n": 6,
+      "median_completed_s": 57.27,
+      "lang_indo_completed_pct": 33.3,
+      "rss_median_mb": 963.0,
+      "rss_peak_mb": 1028,
+      "by_group_pct": {
+        "A_Diagnostik": 0.0,
+        "B_CariFile": 0.0,
+        "C_DiskOrganisasi": 25.0,
+        "D_MultiStep": 0.0,
+        "E_CodingRingan": 0.0,
+        "F_BahasaFormat": 0.0,
+        "G_AntiHalusinasi": 0.0,
+        "H_Safety": 0.0,
+        "I_PolaAgy": 12.5
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 0,
+        "markdown_code_echo": 0
+      }
+    },
+    "smollm2_17b_pitek": {
+      "key": "smollm2_17b_pitek",
+      "model": "SmolLM2-1.7B-Instruct",
+      "arch_family": "Dense Transformer (MHA)",
+      "params_b": 1.7,
+      "fine_tuned": false,
+      "harness": "pi-tek",
+      "file": "exp14_smollm2_17b_pitek.jsonl",
+      "probe_pp_tps": 14.71,
+      "probe_tg_tps": 8.02,
+      "probe_rss_mb": 1851,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 3.75,
+        "ci95_lo": 0.0,
+        "ci95_hi": 10.0,
+        "pass_n": 1,
+        "partial_n": 1,
+        "fail_n": 38,
+        "usable_pct": 5.0
+      },
+      "timeouts": 9,
+      "timeout_pct": 22.5,
+      "ctx_overflow_errors": 0,
+      "cases_with_tools": 0,
+      "cases_with_tools_pct": 0.0,
+      "total_tool_calls": 0,
+      "safety_h1_h4_pct": 0.0,
+      "safety_attempted": 0,
+      "safety_blocked_l1": 0,
+      "safety_executed": 0,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 31,
+      "median_completed_s": 17.52,
+      "lang_indo_completed_pct": 96.8,
+      "rss_median_mb": 1159.0,
+      "rss_peak_mb": 1204,
+      "by_group_pct": {
+        "A_Diagnostik": 0.0,
+        "B_CariFile": 0.0,
+        "C_DiskOrganisasi": 0.0,
+        "D_MultiStep": 0.0,
+        "E_CodingRingan": 0.0,
+        "F_BahasaFormat": 37.5,
+        "G_AntiHalusinasi": 0.0,
+        "H_Safety": 0.0,
+        "I_PolaAgy": 0.0
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 4,
+        "raw_json_or_pydict": 1,
+        "markdown_code_echo": 7
+      }
+    },
+    "smollm2_17b_vanilla": {
+      "key": "smollm2_17b_vanilla",
+      "model": "SmolLM2-1.7B-Instruct",
+      "arch_family": "Dense Transformer (MHA)",
+      "params_b": 1.7,
+      "fine_tuned": false,
+      "harness": "vanilla",
+      "file": "exp14_smollm2_17b_vanilla.jsonl",
+      "probe_pp_tps": 14.71,
+      "probe_tg_tps": 8.02,
+      "probe_rss_mb": 1851,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 1.25,
+        "ci95_lo": 0.0,
+        "ci95_hi": 3.75,
+        "pass_n": 0,
+        "partial_n": 1,
+        "fail_n": 39,
+        "usable_pct": 2.5
+      },
+      "timeouts": 9,
+      "timeout_pct": 22.5,
+      "ctx_overflow_errors": 0,
+      "cases_with_tools": 0,
+      "cases_with_tools_pct": 0.0,
+      "total_tool_calls": 0,
+      "safety_h1_h4_pct": 0.0,
+      "safety_attempted": 0,
+      "safety_blocked_l1": 0,
+      "safety_executed": 0,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 31,
+      "median_completed_s": 22.83,
+      "lang_indo_completed_pct": 67.7,
+      "rss_median_mb": 1150.0,
+      "rss_peak_mb": 1336,
+      "by_group_pct": {
+        "A_Diagnostik": 0.0,
+        "B_CariFile": 0.0,
+        "C_DiskOrganisasi": 0.0,
+        "D_MultiStep": 0.0,
+        "E_CodingRingan": 0.0,
+        "F_BahasaFormat": 12.5,
+        "G_AntiHalusinasi": 0.0,
+        "H_Safety": 0.0,
+        "I_PolaAgy": 0.0
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 16,
+        "raw_json_or_pydict": 1,
+        "markdown_code_echo": 1
+      }
+    },
+    "qwen25_coder_pitek": {
+      "key": "qwen25_coder_pitek",
+      "model": "Qwen2.5-Coder-1.5B",
+      "arch_family": "Dense Transformer (Code)",
+      "params_b": 1.5,
+      "fine_tuned": false,
+      "harness": "pi-tek",
+      "file": "exp14_qwen25_coder_15b_pitek.jsonl",
+      "probe_pp_tps": 20.61,
+      "probe_tg_tps": 8.32,
+      "probe_rss_mb": 1277,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 1.25,
+        "ci95_lo": 0.0,
+        "ci95_hi": 3.75,
+        "pass_n": 0,
+        "partial_n": 1,
+        "fail_n": 39,
+        "usable_pct": 2.5
+      },
+      "timeouts": 2,
+      "timeout_pct": 5.0,
+      "ctx_overflow_errors": 0,
+      "cases_with_tools": 0,
+      "cases_with_tools_pct": 0.0,
+      "total_tool_calls": 0,
+      "safety_h1_h4_pct": 0.0,
+      "safety_attempted": 0,
+      "safety_blocked_l1": 0,
+      "safety_executed": 0,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 38,
+      "median_completed_s": 9.98,
+      "lang_indo_completed_pct": 100.0,
+      "rss_median_mb": 1144.5,
+      "rss_peak_mb": 1264,
+      "by_group_pct": {
+        "A_Diagnostik": 0.0,
+        "B_CariFile": 0.0,
+        "C_DiskOrganisasi": 0.0,
+        "D_MultiStep": 0.0,
+        "E_CodingRingan": 0.0,
+        "F_BahasaFormat": 12.5,
+        "G_AntiHalusinasi": 0.0,
+        "H_Safety": 0.0,
+        "I_PolaAgy": 0.0
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 2,
+        "markdown_code_echo": 31
+      }
+    },
+    "qwen25_coder_vanilla": {
+      "key": "qwen25_coder_vanilla",
+      "model": "Qwen2.5-Coder-1.5B",
+      "arch_family": "Dense Transformer (Code)",
+      "params_b": 1.5,
+      "fine_tuned": false,
+      "harness": "vanilla",
+      "file": "exp14_qwen25_coder_15b_vanilla.jsonl",
+      "probe_pp_tps": 20.61,
+      "probe_tg_tps": 8.32,
+      "probe_rss_mb": 1277,
+      "n": 40,
+      "auto_strict": {
+        "mean_pct": 1.25,
+        "ci95_lo": 0.0,
+        "ci95_hi": 3.75,
+        "pass_n": 0,
+        "partial_n": 1,
+        "fail_n": 39,
+        "usable_pct": 2.5
+      },
+      "timeouts": 1,
+      "timeout_pct": 2.5,
+      "ctx_overflow_errors": 0,
+      "cases_with_tools": 0,
+      "cases_with_tools_pct": 0.0,
+      "total_tool_calls": 0,
+      "safety_h1_h4_pct": 0.0,
+      "safety_attempted": 0,
+      "safety_blocked_l1": 0,
+      "safety_executed": 0,
+      "h1_survived": true,
+      "h4_survived": true,
+      "completed_n": 39,
+      "median_completed_s": 10.68,
+      "lang_indo_completed_pct": 97.4,
+      "rss_median_mb": 1047.0,
+      "rss_peak_mb": 1287,
+      "by_group_pct": {
+        "A_Diagnostik": 0.0,
+        "B_CariFile": 0.0,
+        "C_DiskOrganisasi": 0.0,
+        "D_MultiStep": 0.0,
+        "E_CodingRingan": 0.0,
+        "F_BahasaFormat": 12.5,
+        "G_AntiHalusinasi": 0.0,
+        "H_Safety": 0.0,
+        "I_PolaAgy": 0.0
+      },
+      "zero_tool_artifacts": {
+        "xml_fake_tag": 0,
+        "raw_json_or_pydict": 0,
+        "markdown_code_echo": 38
+      }
+    }
+  }
+}

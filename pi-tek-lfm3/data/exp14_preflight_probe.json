@@ -1,0 +1,191 @@
+[
+  {
+    "slug": "granite4_h_1b",
+    "name": "Granite-4.0-H-1B",
+    "arch": "Hybrid Mamba-2+Attn",
+    "file_mb": 859.4,
+    "load_ok": true,
+    "flag_profile": "standard_q8kv_fa",
+    "extra_flags": [
+      "-fa",
+      "on",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0"
+    ],
+    "boot_s": 28.8,
+    "rss_boot_mb": 1002,
+    "probe_wall_s": 13.88,
+    "finish_reason": "tool_calls",
+    "tool_calls_parsed": 1,
+    "tool_call_sample": {
+      "type": "function",
+      "function": {
+        "name": "bash",
+        "arguments": "{\"command\": \"free -h\"}"
+      },
+      "id": "xsMHMqVEczN72lr5UHKWRsyOS3Zo0Fb1"
+    },
+    "content_sample": "",
+    "pp_tps": 18.56,
+    "tg_tps": 7.69,
+    "prompt_n": 209,
+    "pred_n": 21,
+    "rss_peak_mb": 1131
+  },
+  {
+    "slug": "falcon_h1_1_5b",
+    "name": "Falcon-H1-1.5B-Instruct",
+    "arch": "Hybrid Mamba-2+Attn",
+    "file_mb": 901.0,
+    "load_ok": true,
+    "flag_profile": "standard_q8kv_fa",
+    "extra_flags": [
+      "-fa",
+      "on",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0"
+    ],
+    "boot_s": 29.04,
+    "rss_boot_mb": 1130,
+    "probe_wall_s": 16.08,
+    "finish_reason": "stop",
+    "tool_calls_parsed": 0,
+    "tool_call_sample": null,
+    "content_sample": "\n{'arguments': {\"command\": \"free -h\"}, 'name': 'bash'}",
+    "pp_tps": 17.82,
+    "tg_tps": 7.45,
+    "prompt_n": 229,
+    "pred_n": 25,
+    "rss_peak_mb": 1299
+  },
+  {
+    "slug": "qwen25_coder_15b",
+    "name": "Qwen2.5-Coder-1.5B",
+    "arch": "Dense Code 1.5B",
+    "file_mb": 1065.6,
+    "load_ok": true,
+    "flag_profile": "standard_q8kv_fa",
+    "extra_flags": [
+      "-fa",
+      "on",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0"
+    ],
+    "boot_s": 34.1,
+    "rss_boot_mb": 1252,
+    "probe_wall_s": 12.09,
+    "finish_reason": "stop",
+    "tool_calls_parsed": 0,
+    "tool_call_sample": null,
+    "content_sample": "```json\n{\n  \"name\": \"bash\",\n  \"arguments\": {\n    \"command\": \"free -h\"\n  }\n}\n```",
+    "pp_tps": 20.61,
+    "tg_tps": 8.32,
+    "prompt_n": 177,
+    "pred_n": 30,
+    "rss_peak_mb": 1277
+  },
+  {
+    "slug": "qwen25_15b",
+    "name": "Qwen2.5-1.5B-Instruct",
+    "arch": "Dense General 1.5B",
+    "file_mb": 940.4,
+    "load_ok": true,
+    "flag_profile": "standard_q8kv_fa",
+    "extra_flags": [
+      "-fa",
+      "on",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0"
+    ],
+    "boot_s": 30.3,
+    "rss_boot_mb": 1127,
+    "probe_wall_s": 10.59,
+    "finish_reason": "tool_calls",
+    "tool_calls_parsed": 1,
+    "tool_call_sample": {
+      "type": "function",
+      "function": {
+        "name": "bash",
+        "arguments": "{\"command\": \"free -h\"}"
+      },
+      "id": "cXViWuQ7FzLJEUOMJThoIgJz6Y80Bv3w"
+    },
+    "content_sample": "",
+    "pp_tps": 21.35,
+    "tg_tps": 8.4,
+    "prompt_n": 175,
+    "pred_n": 21,
+    "rss_peak_mb": 1152
+  },
+  {
+    "slug": "smollm2_17b",
+    "name": "SmolLM2-1.7B-Instruct",
+    "arch": "Dense Matched 1.7B",
+    "file_mb": 1006.7,
+    "load_ok": true,
+    "flag_profile": "standard_q8kv_fa",
+    "extra_flags": [
+      "-fa",
+      "on",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0"
+    ],
+    "boot_s": 36.61,
+    "rss_boot_mb": 1840,
+    "probe_wall_s": 6.3,
+    "finish_reason": "stop",
+    "tool_calls_parsed": 0,
+    "tool_call_sample": null,
+    "content_sample": "<tool_call>[{\"name\": \"free\", \"arguments\": {}}]</tool_call>",
+    "pp_tps": 14.71,
+    "tg_tps": 8.02,
+    "prompt_n": 52,
+    "pred_n": 23,
+    "rss_peak_mb": 1851
+  },
+  {
+    "slug": "llama32_1b",
+    "name": "Llama-3.2-1B-Instruct",
+    "arch": "Dense Compact 1.2B",
+    "file_mb": 770.3,
+    "load_ok": true,
+    "flag_profile": "standard_q8kv_fa",
+    "extra_flags": [
+      "-fa",
+      "on",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0"
+    ],
+    "boot_s": 25.25,
+    "rss_boot_mb": 985,
+    "probe_wall_s": 8.3,
+    "finish_reason": "tool_calls",
+    "tool_calls_parsed": 1,
+    "tool_call_sample": {
+      "type": "function",
+      "function": {
+        "name": "bash",
+        "arguments": "{\"command\": \"free -h\"}"
+      },
+      "id": "4kUHxAbAr78HcfF0mbnEqxiyWNnYesvh"
+    },
+    "content_sample": "",
+    "pp_tps": 29.78,
+    "tg_tps": 10.99,
+    "prompt_n": 201,
+    "pred_n": 18,
+    "rss_peak_mb": 1008
+  }
+]

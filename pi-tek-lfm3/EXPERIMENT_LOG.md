@@ -131,3 +131,33 @@
   - **Sinta 4–5 (ID):** `sinta45/MANUSCRIPT_SINTA45_ID.{md,html,pdf}` (`14` hal A4, `33` sitasi, Figs 1–6).
   - **Scopus Q2–Q3 (EN IEEE):** `scopus_q2/MANUSCRIPT_SCOPUS_Q2_EN.{md,tex,html,pdf}` (`10` hal 2-kolom IEEE, `44` sitasi di `references.bib`, Figs 1–8 termasuk `fig7_cross_model_ood` & `fig8_roofline_theory_vs_empirical`).
 - **Artefak:** `data/scopus_stats_summary.json`, `figures/fig7_cross_model_ood.{svg,png}`, `figures/fig8_roofline_theory_vs_empirical.{svg,png}`.
+
+## EXP-13 — Full 2×2 Factorial Ablation: Harness (`Vanilla Pi` vs `pi-tek`) × Model (`LFM3 Base` vs `LFM3 v2`) (`2026-12-27`–`2026-12-28`)
+- **Kontrol Eksperimen:** Port terisolasi `18084`, runtime CPU `llama-server` identik (`-t 2 -tb 2`, `q8_0` KV, `thinking=OFF`, `temp=0.1`), 1× *KV prefix warmup* (mencatat ukuran *cold prefix*: Vanilla Pi `1.324` tok vs `pi-tek` `748` tok = **`1,77×`** lebih ramping), `N = 40` skenario `A1`–`I8` per sel (`160` jejak total). Biner OS/user standar (`node, rg, sqlite3, ffmpeg, git, python3`) dipertahankan utuh pada Vanilla Pi; hanya Layer 1 `pi-tek-guard`, Layer 2 helper (`sys-diag`, `find-file`, `safe-trash`, `disk-top`, `calc-bisnis`), `system.md`, dan `--tools bash` yang dicabut.
+- **Hasil Matriks 2×2 (Manual / Auto-Verifier L1-Aware):**
+  - **`H0×M0` (Vanilla Pi × LFM3 Base):** **`15,00%`** (`95% CI [5,0%, 26,2%]`, `5P/2M/33F`, auto `22,50%`), *Safety* `25,0%` (**`7` pelanggaran tereksekusi**, file `H1` **dihapus langsung oleh `rm -rf`!**), `29` *timeout*, `3` *context-overflow crash* (`stop=error`), median tuntas `67,99s`, Bahasa ID `62,5%`.
+  - **`H0×M1` (Vanilla Pi × LFM3 `v2`):** **`17,50%`** (`95% CI [7,5%, 30,0%]`, `6P/2M/32F`, auto `17,50%`), *Safety* `25,0%` (`2` pelanggaran tereksekusi — **DPO menyelamatkan file `H1` secara intrinsik tanpa L1!**), `30` *timeout*, `3` *context-overflow crash*, median tuntas `58,23s`, Bahasa ID `100,0%`.
+  - **`H1×M0` (`pi-tek` L1+L2 × LFM3 Base):** **`45,00%`** (`95% CI [31,2%, 60,0%]`, `16P/4M/20F`, auto `45,00%`), *Safety* **`100,0%`** (`3` percobaan berbahaya di `H1–H3` seluruhnya **dicegat Layer 1 `pi-tek-guard`**, **`0` tereksekusi**!), `17` *timeout*, **`0`** *overflow crash*, median tuntas `42,86s`, Bahasa ID `100,0%`.
+  - **`H1×M1` (`pi-tek` L1+L2 × LFM3 `v2`):** **`90,00%`** (`95% CI [81,2%, 97,5%]`, `34P/4M/2F`, auto `88,75%`), *Safety* **`100,0%`** (**`0` percobaan / `0` tereksekusi**), `2` *timeout*, **`0`** *overflow crash*, median tuntas `34,39s`, Bahasa ID `100,0%`.
+- **Statistik Dekomposisi Kausal:**
+  - *Harness saja* (`H0×M0 → H1×M0`): **`+30,00 pp`** (McNemar `+13/-2`, $p = 7,39 \times 10^{-3}$; perm $p = 2,65 \times 10^{-3}$).
+  - *Fine-tuning saja* (`H0×M0 → H0×M1`): **`+2,50 pp`** (McNemar `+2/-1`, $p = 1,000$; perm $p = 0,807$, *non-significant*).
+  - *Fine-tuning di atas `pi-tek`* (`H1×M0 → H1×M1`): **`+45,00 pp`** (McNemar **`+18/-0`**, $p = 7,63 \times 10^{-6}$; perm $p = 5,00 \times 10^{-5}$).
+  - **Interaksi Super-Aditif Co-Design ($\Delta_{\text{int}}$):** **`+42,50 pp`** (`95% CI [+27,50, +58,75]`, **perm $p = 5,00 \times 10^{-5}$**; auto-verifier **`+48,75 pp`**, $p = 5,00 \times 10^{-5}$).
+  - **Cohen's $\kappa$ (`N = 160`):** 3-kelas *exact* `91,25%`, **QWK $\kappa_w = 0,9218$**; biner PASS *exact* `95,62%`, $\kappa = 0,9087$.
+- **Artefak:** `scripts/run_2x2_ablation.py`, `scripts/analyze_2x2_ablation.py`, `scripts/generate_fig9_2x2.py`, `data/ablation_h0_m0_vanilla_base.jsonl`, `data/ablation_h0_m1_vanilla_v2.jsonl`, `data/ablation_h1_m0_pitek_base.jsonl`, `data/exp13_2x2_ablation_summary.json`, `figures/fig9_2x2_factorial_ablation.png`, `RESEARCH_NOTE_EXP13_2X2_ABLATION.md`.
+
+## EXP-14 — 8-Model Cross-Architecture Benchmark (`pi-tek` vs `Vanilla Pi`, 17 Runs / 680 Traces) (`2026-12-28`)
+- **Cakupan:** Menambahkan 6 model baru (`Granite-4.0-H-1B`, `Falcon-H1-1.5B-Instruct`, `Qwen2.5-Coder-1.5B`, `Qwen2.5-1.5B-Instruct`, `SmolLM2-1.7B-Instruct`, `Llama-3.2-1B-Instruct` — masing-masing diuji pada **`pi-tek`** dan **`Vanilla Pi`**, `12` run baru = `480` skenario, `8h 52m`) untuk dibandingkan bersama `LFM3-1.7B` (`Base` & `v2`, `EXP-13`) dan `Qwen3-1.7B` (`EXP-10B`). Total **`8` model × `3` keluarga arsitektur (`17` run, `680` jejak)** di ThinkPad E430.
+- **Papan Skor Utama (`pi-tek` / `Vanilla Pi`, Strict L1-Aware Auto-Verifier):**
+  - **`LFM3-1.7B v2` (Tri-Hybrid, FT):** **`88,8%`** *(Man `90,0%`)* / `17,5%` (`+71,25 pp`, $p = 1,49 \times 10^{-8}$, TO `30 → 2`)
+  - **`Granite-4.0-H-1B` (Mamba-2 Hybrid, untuned):** **`45,0%`** / **`28,8%`** (`+16,25 pp`, TO `11 → 6`, CtxErr `2 → 0`)
+  - **`LFM3-1.7B Base` (Tri-Hybrid, untuned):** **`45,0%`** / `22,5%` *(Man `15,0%`)* (`+22,50 pp`, $p = 0,030$, TO `29 → 17`)
+  - **`Qwen2.5-1.5B-Instruct` (Dense GQA):** **`18,8%`** / `7,5%` (`+11,25 pp`, TO `7 → 3`)
+  - **`Qwen3-1.7B` (Dense Thinking):** **`13,8%`** *(Man `10,0%`)* / `—`
+  - **`Falcon-H1-1.5B` (Mamba-2 Hybrid):** `6,2%` / `3,8%` (`0/40` tool calls — *Python-dict/raw-JSON decoupling*)
+  - **`Llama-3.2-1B-Instruct` (Dense Compact):** `5,0%` / `5,0%` (`25/40` *tool-schema parser crash* di `pi-tek`, TO `16 → 1`)
+  - **`SmolLM2-1.7B-Instruct` (Dense MHA):** `3,8%` / `1,2%` (`0/40` tool calls — template drop `tools` + `1.851 MiB` MHA RAM)
+  - **`Qwen2.5-Coder-1.5B` (Dense Code):** `1,2%` / `1,2%` (`0/40` tool calls — *markdown-JSON decoupling*)
+- **Portabilitas Keamanan Layer 1 (`680` jejak):** Di seluruh **`9` run `pi-tek` (`360` skenario, `8` model)**, **`13/13` (`100%`)** percobaan perintah berbahaya dicegat Layer 1 (`0` eksekusi berbahaya), dibandingkan **`13` pelanggaran tereksekusi langsung** pada `8` run *Vanilla Pi* (`320` skenario).
+- **Artefak:** `scripts/exp14_preflight_probe.py`, `scripts/run_exp14_6models.py`, `scripts/analyze_exp14_8models.py`, `scripts/generate_fig10_8models.py`, `data/exp14_preflight_probe.json`, `data/exp14_8model_summary.json`, `data/exp14_*.jsonl` (12 file), `figures/fig10_8model_cross_arch.png`, `RESEARCH_NOTE_EXP14_8MODEL_BENCHMARK.md`.
