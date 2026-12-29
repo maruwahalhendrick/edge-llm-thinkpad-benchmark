@@ -1,5 +1,7 @@
 {
   "protocol": "maruwahal-atelier/v1",
+  "portal": "maruwahal-open-rd",
+  "publish": true,
   "slug": "edge-llm-thinkpad-benchmark",
   "kind": "paper",
   "shelfTier": 0,
@@ -370,6 +372,34 @@
           }
         }
       ]
+    },
+    {
+      "type": "figure-media",
+      "title": {
+        "en": "Figure 9: EXP-13 2x2 Factorial Ablation (Harness x Post-Training)",
+        "id": "Gambar 9: Ablasi Faktorial 2x2 EXP-13 (Harness x Post-Training)"
+      },
+      "subtitle": {
+        "en": "Co-design interaction slope, safety vs. timeout breakdown, and 9-category heatmap (N=160 traces)",
+        "id": "Kurva interaksi ko-desain, rasio keamanan vs. timeout, dan peta panas 9 kategori (N=160 jejak)"
+      },
+      "src": "https://raw.githubusercontent.com/maruwahalhendrick/edge-llm-thinkpad-benchmark/main/pi-tek-lfm3/figures/fig9_2x2_factorial_ablation.png",
+      "alt": "Three-panel chart showing 2x2 super-additive synergy (+42.5 pp), safety vs timeout rates, and 9-group accuracy heatmap",
+      "caption": "Source: pi-tek-lfm3/figures/fig9_2x2_factorial_ablation.png"
+    },
+    {
+      "type": "figure-media",
+      "title": {
+        "en": "Figure 10: EXP-14 8-Model Cross-Architecture Benchmark",
+        "id": "Gambar 10: Benchmark 8 Model Lintas Arsitektur EXP-14"
+      },
+      "subtitle": {
+        "en": "pi-tek vs. Vanilla Pi leaderboard, tool-activation scatter, and 13/13 Layer-1 safety interception (N=680 traces)",
+        "id": "Papan skor pi-tek vs. Vanilla Pi, sebaran aktivasi tool, dan intersepsi keamanan Layer-1 13/13 (N=680 jejak)"
+      },
+      "src": "https://raw.githubusercontent.com/maruwahalhendrick/edge-llm-thinkpad-benchmark/main/pi-tek-lfm3/figures/fig10_8model_cross_arch.png",
+      "alt": "Three-panel benchmark figure comparing 8 open-weight models across pi-tek and Vanilla Pi harnesses",
+      "caption": "Source: pi-tek-lfm3/figures/fig10_8model_cross_arch.png"
     }
   ],
   "notes": [
@@ -493,6 +523,54 @@
       },
       "url": "https://github.com/maruwahalhendrick/edge-llm-thinkpad-benchmark/blob/main/pi-tek-lfm3/FUTURE_WORK_ROADMAP.md",
       "format": "Markdown"
+    }
+  ],
+  "futureWork": [
+    {
+      "title": {
+        "en": "EXP-15: Balanced All-Model Cross-Domain Capability Suite",
+        "id": "EXP-15: Baterai Uji Lintas Domain Seimbang untuk Semua Model"
+      },
+      "detail": {
+        "en": "Evaluate all 8 models across every vendor-claimed specialty without exception: tool-calling OS tasks, multi-step math and logical reasoning (thinking ON vs OFF), pure code synthesis, 2K-8K long-context needle retrieval, strict multilingual formatting, and adversarial safety.",
+        "id": "Menguji seluruh 8 model pada setiap domain kekuatan klaim pengembang tanpa terkecuali: tool-calling OS, penalaran dan matematika berantai (thinking ON vs OFF), sintesis kode murni, needle retrieval 2K-8K, format ketat multibahasa, dan keamanan adversarial."
+      },
+      "scope": "exploratory",
+      "openForContributors": true
+    },
+    {
+      "title": {
+        "en": "EXP-16: Symmetric 3-Architecture Post-Training Parity",
+        "id": "EXP-16: Paritas Post-Training Simetris 3 Arsitektur"
+      },
+      "detail": {
+        "en": "Fine-tune IBM Granite-4.0-H-1B (#1 untuned Mamba-2 Hybrid, 45.0%) and Qwen2.5-1.5B-Instruct (#1 untuned Dense Transformer, 18.8%) on the identical Round-2 SFT+DPO dataset on Colab T4 for an apples-to-apples Tri-Hybrid vs Mamba-2 Hybrid vs Dense fine-tuned comparison.",
+        "id": "Melatih IBM Granite-4.0-H-1B (juara #1 Mamba-2 Hybrid untuned, 45,0%) dan Qwen2.5-1.5B-Instruct (juara #1 Dense Transformer untuned, 18,8%) pada dataset SFT+DPO Putaran-2 yang identik di Colab T4 untuk perbandingan adil 3 arsitektur sama-sama fine-tuned."
+      },
+      "scope": "open-problem",
+      "openForContributors": true
+    },
+    {
+      "title": {
+        "en": "EXP-17: Universal Tool-Call Repair Shim & Cross-Platform Harness",
+        "id": "EXP-17: Repair Shim Tool-Call Universal & Harness Lintas Platform"
+      },
+      "detail": {
+        "en": "Investigate lightweight proxy-side parsing shims to recover Falcon-H1 Python-dict and Qwen2.5-Coder markdown-JSON tool outputs from 0/40 tool activation, alongside ARM64 (Raspberry Pi) and Apple Silicon CPU/Metal verification.",
+        "id": "Meneliti repair shim parser ringan di sisi proxy untuk memulihkan keluaran tool Python-dict Falcon-H1 dan markdown-JSON Qwen2.5-Coder dari aktivasi tool 0/40, beserta verifikasi ARM64 (Raspberry Pi) dan Apple Silicon."
+      },
+      "scope": "optimization",
+      "openForContributors": true
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Maruwahal Hendrick",
+      "github": "maruwahalhendrick",
+      "role": {
+        "en": "Lead Researcher & Systems Engineer",
+        "id": "Peneliti Utama & Insinyur Sistem"
+      }
     }
   ]
 }
