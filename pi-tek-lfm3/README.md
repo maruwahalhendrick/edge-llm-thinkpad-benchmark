@@ -25,6 +25,7 @@ This folder archives the complete reproducible research package covering **14 co
 | **Experiment Ledger (`EXP-01`–`EXP-14`)** | [`EXPERIMENT_LOG.md`](./EXPERIMENT_LOG.md) | Complete chronological log of all 14 experiments with locked flags and thermal protocols |
 | **Publication Figures (`fig1`–`fig10`)** | [`figures/`](./figures/) | Visually audited publication charts including `fig9_2x2_factorial_ablation.png` & `fig10_8model_cross_arch.png` |
 | **Sanitized Raw Data & Scripts** | [`data/`](./data/) · [`scripts/`](./scripts/) | All sanitized JSON/JSONL logs (`EXP-02`–`EXP-14`) and reproducible runner/analysis scripts |
+| **Colab T4 Fine-Tuning Notebook** | [`notebooks/train_pi_tek_colab_t4.ipynb`](./notebooks/train_pi_tek_colab_t4.ipynb) · [Open in Colab](https://colab.research.google.com/github/maruwahalhendrick/edge-llm-thinkpad-benchmark/blob/main/pi-tek-lfm3/notebooks/train_pi_tek_colab_t4.ipynb) | Generic, zero-personal-data SFT+DPO + FP16 merge → `Q4_K_M` GGUF pipeline (~23 min on T4) supporting `LFM3-1.7B`, `Granite-4.0-H-1B`, and `Qwen2.5-1.5B` |
 
 ---
 
