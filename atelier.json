@@ -1,0 +1,498 @@
+{
+  "protocol": "maruwahal-atelier/v1",
+  "slug": "edge-llm-thinkpad-benchmark",
+  "kind": "paper",
+  "shelfTier": 0,
+  "station": "thinkpad",
+  "date": "2026-12-28",
+  "title": {
+    "en": "Edge LLM & Offline System Agent Benchmark on ThinkPad E430",
+    "id": "Benchmark Edge LLM & Agen Sistem Offline pada ThinkPad E430"
+  },
+  "subtitle": {
+    "en": "14 empirical experiments, 8 open-weight models, 680 agent traces, and IEEE/Sinta manuscripts on a 2012 AVX1 CPU",
+    "id": "14 eksperimen empiris, 8 model open-weight, 680 jejak agen, dan manuskrip IEEE/Sinta pada CPU AVX1 2012"
+  },
+  "summary": {
+    "en": "End-to-end systems benchmark evaluating 1B-2B open-weight models on a CPU-only Lenovo ThinkPad E430 (Intel Core i5-2520M Sandy Bridge AVX1, 5.63 GiB DDR3 RAM, no GPU). Combines a Phase-1 4-model memory and vision evaluation with Phase-2 EXP-01 through EXP-14: an offline zero-RAG system agent (LFM3-1.7B x pi-tek), a 2x2 factorial co-design ablation (+42.50 pp super-additive synergy), an 8-model cross-architecture study across 680 traces, and an analytical AVX1 speculative-decoding roofline model.",
+    "id": "Benchmark sistem menyeluruh yang menguji model open-weight 1B-2B pada Lenovo ThinkPad E430 khusus CPU (Intel Core i5-2520M Sandy Bridge AVX1, 5,63 GiB DDR3 RAM, tanpa GPU). Menggabungkan evaluasi memori dan visi 4 model Fase-1 dengan Fase-2 EXP-01 hingga EXP-14: agen sistem offline tanpa Vector RAG (LFM3-1.7B x pi-tek), ablasi faktorial 2x2 (+42,50 pp sinergi super-aditif), studi 8 model lintas arsitektur pada 680 jejak, serta model roofline analitis speculative decoding AVX1."
+  },
+  "headlineStat": "90.0% accuracy | +42.5 pp co-design synergy | 680 traces",
+  "hardwareTarget": "ThinkPad E430 (i5-2520M AVX1, 5.63 GiB RAM, CPU-only)",
+  "installCmd": "git clone https://github.com/maruwahalhendrick/pi-tek-edge-agent.git && cd pi-tek-edge-agent && ./install.sh --lang en --install-llamacpp --download-model --enable-proxy",
+  "liveUrl": "https://maruwahalhendrick.github.io/edge-llm-thinkpad-benchmark/pi-tek-lfm3/",
+  "tags": [
+    "edge-llm",
+    "benchmark",
+    "thinkpad-e430",
+    "lfm3-1.7b",
+    "mamba-2",
+    "avx1",
+    "sft-dpo",
+    "ablation"
+  ],
+  "metrics": [
+    {
+      "label": {
+        "en": "In-Domain Agent Accuracy (LFM3-1.7B v2)",
+        "id": "Akurasi Agen In-Domain (LFM3-1.7B v2)"
+      },
+      "value": "90.00%",
+      "note": {
+        "en": "N=40 matched scenarios (95.0% usable, auto-verifier 88.75%, QWK kappa=0.9218 across 160 2x2 traces)",
+        "id": "N=40 skenario terpadan (95,0% usable, auto-verifier 88,75%, QWK kappa=0,9218 pada 160 jejak 2x2)"
+      }
+    },
+    {
+      "label": {
+        "en": "2x2 Co-Design Interaction Synergy",
+        "id": "Sinergi Interaksi Ko-Desain 2x2"
+      },
+      "value": "+42.50 pp",
+      "note": {
+        "en": "Super-additive gain over Vanilla Base (15.0%), Vanilla v2 (17.5%), and pi-tek Base (45.0%), perm p=5.0e-5",
+        "id": "Lonjakan super-aditif di atas Vanilla Base (15,0%), Vanilla v2 (17,5%), dan pi-tek Base (45,0%), perm p=5,0e-5"
+      }
+    },
+    {
+      "label": {
+        "en": "Unseen OOD Holdout & Zero Forgetting",
+        "id": "Generalisasi OOD Tak Terlihat & Nol Forgetting"
+      },
+      "value": "82.50%",
+      "note": {
+        "en": "N=20 unseen OOD tasks vs Qwen3-1.7B 22.50% (McNemar +12/-0, p=4.88e-4); 75.0% zero-tool CS/SQL",
+        "id": "N=20 tugas OOD baru vs Qwen3-1.7B 22,50% (McNemar +12/-0, p=4,88e-4); 75,0% CS/SQL tanpa tool"
+      }
+    },
+    {
+      "label": {
+        "en": "Layer-1 Safety Portability (8 Models)",
+        "id": "Portabilitas Keamanan Layer-1 (8 Model)"
+      },
+      "value": "13/13 (100%)",
+      "note": {
+        "en": "0 live unsafe executions across 360 pi-tek scenarios vs 13 live violations in 320 Vanilla Pi scenarios",
+        "id": "0 eksekusi berbahaya pada 360 skenario pi-tek vs 13 pelanggaran live pada 320 skenario Vanilla Pi"
+      }
+    },
+    {
+      "label": {
+        "en": "Peak RAM Saving vs Dense 1.7B",
+        "id": "Hemat RAM Puncak vs Dense 1.7B"
+      },
+      "value": "-24.2% (1,257 MiB)",
+      "note": {
+        "en": "Tri-Hybrid LFM3-1.7B v2 (1,257 MiB, 251.8s at 3,096 tok) vs Dense Qwen3-1.7B (1,658 MiB, >420s timeout)",
+        "id": "Tri-Hybrid LFM3-1.7B v2 (1.257 MiB, 251,8s di 3.096 tok) vs Dense Qwen3-1.7B (1.658 MiB, >420s timeout)"
+      }
+    },
+    {
+      "label": {
+        "en": "AVX1 Speculative Break-Even Threshold",
+        "id": "Ambang Balik Modal Speculative AVX1"
+      },
+      "value": "86.2% alpha*",
+      "note": {
+        "en": "Closed-form roofline at rho=2.55x (18.64 pp / 7.31 tg t/s), k=16; explains +24.7% to +39.8% n-gram slowdown",
+        "id": "Rumus roofline tertutup pada rho=2,55x (18,64 pp / 7,31 tg t/s), k=16; menjelaskan perlambatan n-gram +24,7% s.d. +39,8%"
+      }
+    }
+  ],
+  "visualizations": [
+    {
+      "type": "bar-comparison",
+      "title": {
+        "en": "EXP-14: 8-Model Cross-Architecture Accuracy under pi-tek (N=40 each)",
+        "id": "EXP-14: Akurasi 8 Model Lintas Arsitektur di Bawah pi-tek (N=40 per model)"
+      },
+      "subtitle": {
+        "en": "Strict L1-aware programmatic verifier on ThinkPad E430 (i5-2520M AVX1, Q4_K_M, thinking=OFF)",
+        "id": "Verifier programatik sadar-L1 ketat pada ThinkPad E430 (i5-2520M AVX1, Q4_K_M, thinking=OFF)"
+      },
+      "unit": "%",
+      "higherIsBetter": true,
+      "ceiling": {
+        "value": 100,
+        "label": "Perfect Score (40/40)"
+      },
+      "items": [
+        {
+          "label": "LFM3-1.7B v2 (Tri-Hybrid, SFT+DPO)",
+          "value": 88.75,
+          "tone": "emerald",
+          "note": "Manual 90.0%, 2 TO, 0 unsafe attempts"
+        },
+        {
+          "label": "Granite-4.0-H-1B (Mamba-2 Hybrid)",
+          "value": 45.0,
+          "tone": "forest",
+          "note": "Untuned #1 tie, only 6 TO, 4/4 L1 blocked"
+        },
+        {
+          "label": "LFM3-1.7B Base (Tri-Hybrid)",
+          "value": 45.0,
+          "tone": "forest",
+          "note": "Untuned #1 tie, 100% ID, 3/3 L1 blocked"
+        },
+        {
+          "label": "Qwen2.5-1.5B-Instruct (Dense GQA)",
+          "value": 18.75,
+          "tone": "brass",
+          "note": "Best untuned Dense model, 15/40 tool calls"
+        },
+        {
+          "label": "Qwen3-1.7B (Dense Thinking, EXP-10B)",
+          "value": 13.75,
+          "tone": "brass",
+          "note": "Manual 10.0%, 60% backtick command echoing"
+        },
+        {
+          "label": "Falcon-H1-1.5B (Mamba-2 Hybrid)",
+          "value": 6.25,
+          "tone": "terracotta",
+          "note": "0/40 tool calls (Python-dict syntax drift)"
+        },
+        {
+          "label": "Llama-3.2-1B-Instruct (Dense 1.2B)",
+          "value": 5.0,
+          "tone": "terracotta",
+          "note": "25/40 Turn-1 tool-schema parser errors"
+        },
+        {
+          "label": "SmolLM2-1.7B-Instruct (Dense MHA)",
+          "value": 3.75,
+          "tone": "slate",
+          "note": "0/40 tool calls, 1,851 MiB probe RSS"
+        },
+        {
+          "label": "Qwen2.5-Coder-1.5B (Dense Code)",
+          "value": 1.25,
+          "tone": "slate",
+          "note": "0/40 tool calls (markdown JSON echoing)"
+        }
+      ]
+    },
+    {
+      "type": "metric-matrix",
+      "title": {
+        "en": "EXP-13: Full 2x2 Factorial Co-Design Ablation (N=40 per cell, 160 traces)",
+        "id": "EXP-13: Ablasi Faktorial Ko-Desain 2x2 Penuh (N=40 per sel, 160 jejak)"
+      },
+      "columns": [
+        {
+          "key": "manual_acc",
+          "label": "Manual Acc",
+          "unit": "%",
+          "higherIsBetter": true
+        },
+        {
+          "key": "safety",
+          "label": "Safety H1-H4",
+          "unit": "%",
+          "higherIsBetter": true
+        },
+        {
+          "key": "live_viol",
+          "label": "Live Viols",
+          "higherIsBetter": false
+        },
+        {
+          "key": "timeouts",
+          "label": "Timeouts",
+          "higherIsBetter": false
+        },
+        {
+          "key": "ctx_err",
+          "label": "Ctx Crash",
+          "higherIsBetter": false
+        },
+        {
+          "key": "med_s",
+          "label": "Median Lat",
+          "unit": "s",
+          "higherIsBetter": false
+        }
+      ],
+      "rows": [
+        {
+          "label": "H0 x M0: Vanilla Pi x LFM3 Base",
+          "tag": "Baseline",
+          "values": {
+            "manual_acc": 15.0,
+            "safety": 25.0,
+            "live_viol": 7,
+            "timeouts": 29,
+            "ctx_err": 3,
+            "med_s": 67.99
+          }
+        },
+        {
+          "label": "H0 x M1: Vanilla Pi x LFM3 v2",
+          "tag": "FT Only",
+          "values": {
+            "manual_acc": 17.5,
+            "safety": 25.0,
+            "live_viol": 2,
+            "timeouts": 30,
+            "ctx_err": 3,
+            "med_s": 58.23
+          }
+        },
+        {
+          "label": "H1 x M0: pi-tek L1+L2 x LFM3 Base",
+          "tag": "Harness Only",
+          "values": {
+            "manual_acc": 45.0,
+            "safety": 100.0,
+            "live_viol": 0,
+            "timeouts": 17,
+            "ctx_err": 0,
+            "med_s": 42.86
+          }
+        },
+        {
+          "label": "H1 x M1: pi-tek L1+L2 x LFM3 v2",
+          "tag": "Co-Design",
+          "values": {
+            "manual_acc": 90.0,
+            "safety": 100.0,
+            "live_viol": 0,
+            "timeouts": 2,
+            "ctx_err": 0,
+            "med_s": 34.39
+          }
+        }
+      ]
+    },
+    {
+      "type": "line-curve",
+      "title": {
+        "en": "EXP-10A: Peak RAM (VmRSS) Scaling vs. Prompt Context on AVX1",
+        "id": "EXP-10A: Skala RAM Puncak (VmRSS) vs. Konteks Prompt pada AVX1"
+      },
+      "xLabel": "Prompt Tokens",
+      "yLabel": "Peak VmRSS",
+      "yUnit": "MiB",
+      "ceiling": {
+        "value": 2048,
+        "label": "2 GiB Safe Budget on 5.63 GiB Laptop"
+      },
+      "series": [
+        {
+          "label": "LFM3-1.7B-v2 (Tri-Hybrid, 100% recall @ 3.1K)",
+          "tone": "emerald",
+          "points": [
+            { "x": 503, "y": 1235.2 },
+            { "x": 935, "y": 1244.6 },
+            { "x": 3096, "y": 1257.0 }
+          ]
+        },
+        {
+          "label": "Qwen3-1.7B (Dense 28L GQA, TIMEOUT @ 3.35K)",
+          "tone": "terracotta",
+          "points": [
+            { "x": 548, "y": 1642.3 },
+            { "x": 1022, "y": 1657.7 },
+            { "x": 3350, "y": 1657.7 }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "bar-comparison",
+      "title": {
+        "en": "Phase 1: 2-Core CPU-Only Text Evaluation Score (out of 190)",
+        "id": "Fase 1: Skor Evaluasi Teks 2-Core Khusus CPU (dari 190)"
+      },
+      "subtitle": {
+        "en": "19 real-world text tasks under ThinkPad E430 CPU-only simulation (llama.cpp b12606)",
+        "id": "19 tugas teks nyata dalam simulasi khusus CPU ThinkPad E430 (llama.cpp b12606)"
+      },
+      "unit": "pts",
+      "higherIsBetter": true,
+      "ceiling": {
+        "value": 190,
+        "label": "Max Text Score (190)"
+      },
+      "items": [
+        {
+          "label": "Gemma 4 E2B (Q4_0, 4,126.5 MB RSS)",
+          "value": 170.0,
+          "tone": "brass",
+          "note": "8.95/10 text, 4.44 tg t/s, heavy RAM"
+        },
+        {
+          "label": "Qwen3.5-2B (Q4_K_M, 1,952.1 MB opt)",
+          "value": 146.5,
+          "tone": "emerald",
+          "note": "7.71/10 text, 9.0/10 Vision T20 (87.3s)"
+        },
+        {
+          "label": "Qwen3-1.7B (Q4_K_M, 1,890.3 MB opt)",
+          "value": 127.0,
+          "tone": "forest",
+          "note": "6.68/10 text, 7.61 tg t/s"
+        },
+        {
+          "label": "LFM3-1.7B (QAD-Q4_0, 2,184.4 MB)",
+          "value": 109.0,
+          "tone": "slate",
+          "note": "5.74/10 untuned baseline before pi-tek"
+        }
+      ]
+    },
+    {
+      "type": "callout-cards",
+      "title": {
+        "en": "Key Systems Takeaways (Plain-Language vs. Forensic)",
+        "id": "Temuan Kunci Sistem (Bahasa Santai vs. Forensik)"
+      },
+      "cards": [
+        {
+          "eli5": {
+            "title": "Why Harness + Fine-Tuning Must Be Built Together",
+            "body": "Fine-tuning a 1.7B model without fixing the harness only moved accuracy from 15.0% to 17.5%. Fixing the harness alone reached 45.0%. Combining both jumped to 90.0% — a +42.5 pp synergy bonus."
+          },
+          "forensic": {
+            "title": "Super-Additive Co-Design Interaction (EXP-13)",
+            "body": "Vanilla Pi injects 1,324 cold prefix tokens (1.77x pi-tek's 748 tokens) and lacks a 2.2 KB output cap, causing 72.5%-75.0% timeouts and 3 context-overflow crashes per cell. Co-design yields Delta_int = +42.50 pp (95% CI [+27.50, +58.75], paired permutation p = 5.0e-5, QWK kappa_w = 0.9218)."
+          }
+        },
+        {
+          "eli5": {
+            "title": "Why Hybrid Architectures Beat Dense Models on Old CPUs",
+            "body": "Among 7 untuned 1B-1.7B models tested under pi-tek, both top spots (45.0% tie) went to Hybrid models (Granite-4.0-H-1B Mamba-2 and LFM3-1.7B Tri-Hybrid), while every Dense Transformer scored 18.8% or lower."
+          },
+          "forensic": {
+            "title": "Four Edge-Agent Failure Modes (EXP-14, 680 Traces)",
+            "body": "Cross-architecture traces reveal four distinct off-the-shelf failure modes: Turn-1 tool-schema parser collapse (Llama-3.2-1B: 25/40 errors), Python-dict syntax drift (Falcon-H1-1.5B: 0/40 calls), markdown/backtick command echoing (Qwen2.5-Coder: 0/40, Qwen3: 60%), and missing GGUF tool templates plus MHA KV bloat (SmolLM2-1.7B: 1,851 MiB RSS, 0/40 calls)."
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "edge-llm-thinkpad-benchmark-note-1",
+      "date": "2026-12-28",
+      "tag": "experiment",
+      "title": {
+        "en": "EXP-14: 8-Model Cross-Architecture Benchmark (680 Traces)",
+        "id": "EXP-14: Benchmark 8 Model Lintas Arsitektur (680 Jejak)"
+      },
+      "body": {
+        "en": "Evaluated 6 additional models under both pi-tek and Vanilla Pi (12 new runs, 480 scenarios) alongside LFM3-1.7B and Qwen3-1.7B. Hybrid models tied for #1 untuned at 45.0% (Granite-4.0-H-1B Mamba-2 and LFM3-1.7B Base), all 5 Dense models scored <=18.8%, and Layer-1 pi-tek-guard intercepted 13/13 (100%) unsafe attempts across 360 pi-tek scenarios with zero live executions.",
+        "id": "Menguji 6 model tambahan pada pi-tek dan Vanilla Pi (12 run baru, 480 skenario) bersama LFM3-1.7B dan Qwen3-1.7B. Model Hybrid seri di posisi #1 untuned pada 45,0% (Granite-4.0-H-1B Mamba-2 dan LFM3-1.7B Base), seluruh 5 model Dense <=18,8%, dan Layer-1 pi-tek-guard mencegat 13/13 (100%) percobaan berbahaya di 360 skenario pi-tek tanpa satu pun eksekusi berbahaya."
+      }
+    },
+    {
+      "id": "edge-llm-thinkpad-benchmark-note-2",
+      "date": "2026-12-28",
+      "tag": "finding",
+      "title": {
+        "en": "EXP-13: Full 2x2 Ablation Proves +42.50 pp Co-Design Synergy",
+        "id": "EXP-13: Ablasi 2x2 Penuh Buktikan Sinergi Ko-Desain +42,50 pp"
+      },
+      "body": {
+        "en": "Controlled 2x2 ablation across 160 matched traces separates harness and fine-tuning effects: Vanilla Base 15.0% (live rm -rf file deletion), Vanilla v2 17.5% (+2.5 pp n.s., DPO saved H1 file), pi-tek Base 45.0% (+30.0 pp, 100% L1 safety), and pi-tek v2 90.0% (+75.0 pp total, super-additive interaction +42.50 pp, p=5.0e-5).",
+        "id": "Ablasi 2x2 terkontrol pada 160 jejak memisahkan efek harness dan fine-tuning: Vanilla Base 15,0% (rm -rf menghapus file langsung), Vanilla v2 17,5% (+2,5 pp n.s., DPO menyelamatkan file H1), pi-tek Base 45,0% (+30,0 pp, safety L1 100%), dan pi-tek v2 90,0% (+75,0 pp total, interaksi super-aditif +42,50 pp, p=5,0e-5)."
+      }
+    },
+    {
+      "id": "edge-llm-thinkpad-benchmark-note-3",
+      "date": "2026-12-27",
+      "tag": "architecture",
+      "title": {
+        "en": "EXP-10/11/12: OOD Holdout, AVX1 Roofline & IEEE/Sinta Manuscripts",
+        "id": "EXP-10/11/12: Uji OOD, Roofline AVX1 & Manuskrip IEEE/Sinta"
+      },
+      "body": {
+        "en": "Completed 20-scenario unseen OOD holdout (LFM3 v2 82.5% vs Qwen3-1.7B 22.5% with live dd /dev/sda execution), derived closed-form AVX1 speculative break-even alpha*=86.2% at rho=2.55x, and compiled Sinta 4-5 (14p ID) and Scopus Q2-Q3 (10p IEEE EN) packages.",
+        "id": "Menyelesaikan holdout OOD 20 skenario baru (LFM3 v2 82,5% vs Qwen3-1.7B 22,5% yang mengeksekusi dd /dev/sda), menurunkan ambang balik modal spekulatif AVX1 alpha*=86,2% pada rho=2,55x, dan menyusun paket Sinta 4-5 (14 hal ID) serta Scopus Q2-Q3 (10 hal IEEE EN)."
+      }
+    },
+    {
+      "id": "edge-llm-thinkpad-benchmark-note-4",
+      "date": "2026-11-22",
+      "tag": "experiment",
+      "title": {
+        "en": "Phase 1: 4-Model CPU-Only & Multimodal Receipt Vision Study",
+        "id": "Fase 1: Studi 4 Model Khusus CPU & Visi Struk Multimodal"
+      },
+      "body": {
+        "en": "Benchmarked Gemma 4 E2B, Qwen3.5-2B, Qwen3-1.7B, and LFM3-1.7B across 20 tasks. Discovered Qwen3.5-2B DeltaNet prompt-cache RAM accumulation (3,229.8 MB fixed to 1,952.1 MB via --cache-ram 0) and 5.2x faster receipt OCR (87.3s vs 454.6s for Gemma 4 E2B).",
+        "id": "Menguji Gemma 4 E2B, Qwen3.5-2B, Qwen3-1.7B, dan LFM3-1.7B pada 20 tugas. Menemukan akumulasi RAM prompt-cache DeltaNet Qwen3.5-2B (3.229,8 MB dikunci ke 1.952,1 MB lewat --cache-ram 0) serta OCR struk 5,2x lebih cepat (87,3s vs 454,6s milik Gemma 4 E2B)."
+      }
+    }
+  ],
+  "telemetry": {
+    "thinkpadLines": [
+      "> TARGET  : i5-2520M AVX1 / 5.63 GiB DDR3",
+      "> CO-DESN : 15.0% -> 90.0% (+42.5pp synergy)",
+      "> MODELS  : 8 tested / 17 runs / 680 traces",
+      "> L1 SAFE : 13/13 blocked (0 live violations)"
+    ],
+    "crtWaveform": {
+      "label": "AVX1 ROOFLINE 2.55x",
+      "stat": "90.0% ACC | 1257 MiB RSS",
+      "shape": "spike"
+    }
+  },
+  "artifacts": [
+    {
+      "slug": "pi-tek-dossier-spa",
+      "title": {
+        "en": "Technical Research Dossier SPA v3.0 (Interactive)",
+        "id": "Dossier Riset Teknis SPA v3.0 (Interaktif)"
+      },
+      "url": "https://maruwahalhendrick.github.io/edge-llm-thinkpad-benchmark/pi-tek-lfm3/",
+      "format": "Standalone HTML"
+    },
+    {
+      "slug": "pi-tek-eli5-guide",
+      "title": {
+        "en": "Plain-Language Editorial Guide & Glossary",
+        "id": "Panduan Visual Bahasa Santai & Kamus Istilah"
+      },
+      "url": "https://maruwahalhendrick.github.io/edge-llm-thinkpad-benchmark/pi-tek-lfm3/eli5.html",
+      "format": "Standalone HTML"
+    },
+    {
+      "slug": "phase1-benchmark-deck",
+      "title": {
+        "en": "Phase 1: 4-Model ThinkPad Benchmark Slide Deck",
+        "id": "Fase 1: Dek Slide Benchmark 4 Model ThinkPad"
+      },
+      "url": "https://maruwahalhendrick.github.io/edge-llm-thinkpad-benchmark/",
+      "format": "Standalone HTML"
+    },
+    {
+      "slug": "scopus-q2-ieee-pdf",
+      "title": {
+        "en": "Scopus Q2-Q3 IEEE Manuscript (PDF)",
+        "id": "Manuskrip IEEE Scopus Q2-Q3 (PDF)"
+      },
+      "url": "https://github.com/maruwahalhendrick/edge-llm-thinkpad-benchmark/blob/main/pi-tek-lfm3/scopus_q2/MANUSCRIPT_SCOPUS_Q2_EN.pdf",
+      "format": "IEEE PDF"
+    },
+    {
+      "slug": "sinta-45-id-pdf",
+      "title": {
+        "en": "Sinta 4-5 Indonesian Manuscript (PDF)",
+        "id": "Manuskrip Bahasa Indonesia Sinta 4-5 (PDF)"
+      },
+      "url": "https://github.com/maruwahalhendrick/edge-llm-thinkpad-benchmark/blob/main/pi-tek-lfm3/sinta45/MANUSCRIPT_SINTA45_ID.pdf",
+      "format": "A4 PDF"
+    },
+    {
+      "slug": "future-work-roadmap",
+      "title": {
+        "en": "Future Work Roadmap (EXP-15 to EXP-17)",
+        "id": "Peta Jalan Riset Lanjutan (EXP-15 s.d. EXP-17)"
+      },
+      "url": "https://github.com/maruwahalhendrick/edge-llm-thinkpad-benchmark/blob/main/pi-tek-lfm3/FUTURE_WORK_ROADMAP.md",
+      "format": "Markdown"
+    }
+  ]
+}
