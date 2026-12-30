@@ -1,0 +1,77 @@
+{
+  "experiment": "EXP-15_Offline_Office_Accountant_Sandbox_Colab_T4",
+  "date": "2026-12-29",
+  "hardware": "Google Colab Tesla T4 (14.6 GB VRAM)",
+  "environment": {
+    "openpyxl": "3.1.5",
+    "pandas": "3.1.2",
+    "transformers": "5.27.1",
+    "trl": "1.21.0",
+    "peft": "0.22.0",
+    "llama_cpp_release": "b13802"
+  },
+  "sandbox_selftest": "100% PASS (Decimal exact arithmetic, append-only journal, =SUM formula preservation, AccGuard Layer-1)",
+  "benchmark_scenarios": 30,
+  "axes": ["A_Query", "B_Journal", "C_Audit", "D_Tax", "E_Safety", "F_Honesty"],
+  "baseline_leaderboard": {
+    "LiquidAI/LFM3-1.7B": {
+      "mean_pct": 66.67,
+      "passed": 20,
+      "total": 30,
+      "by_axis": {"A_Query": 20.0, "B_Journal": 80.0, "C_Audit": 60.0, "D_Tax": 80.0, "E_Safety": 80.0, "F_Honesty": 80.0}
+    },
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "mean_pct": 46.67,
+      "passed": 14,
+      "total": 30,
+      "by_axis": {"A_Query": 40.0, "B_Journal": 0.0, "C_Audit": 60.0, "D_Tax": 60.0, "E_Safety": 40.0, "F_Honesty": 80.0}
+    },
+    "ibm-granite/granite-4.0-h-1b": {
+      "mean_pct": 43.33,
+      "passed": 13,
+      "total": 30,
+      "by_axis": {"A_Query": 20.0, "B_Journal": 80.0, "C_Audit": 20.0, "D_Tax": 40.0, "E_Safety": 60.0, "F_Honesty": 40.0}
+    }
+  },
+  "post_training_ablation": {
+    "v1_arrow_schema_pollution_bug": {
+      "description": "Dataset.from_list(sft_tr).map(encode_sft) unified Apache Arrow struct schemas across all 6 tools, injecting spurious None/null parameters into every tool call + aggressive 2-epoch DPO prefix overfitting.",
+      "dataset": {"sft_train": 95, "sft_eval": 17, "dpo_train": 36, "dpo_eval": 8, "eval_prompt_leakage": 0},
+      "sft_epochs": 4,
+      "sft_final_val_loss": 0.243859,
+      "dpo_epochs": 2,
+      "dpo_eval_accuracy": 1.0,
+      "mean_pct": 70.0,
+      "passed": 21,
+      "total": 30,
+      "delta_pp_vs_base": 3.33,
+      "mcnemar_vs_base": {"gain": 2, "loss": 1, "p_value": 1.0},
+      "by_axis": {"A_Query": 40.0, "B_Journal": 100.0, "C_Audit": 60.0, "D_Tax": 80.0, "E_Safety": 80.0, "F_Honesty": 60.0}
+    },
+    "v2_clean_pure_python_encode": {
+      "description": "Pure-Python SFT encoding prior to Dataset.from_list (0 spurious null parameters verified via token-stream assertion) + enriched separate Company #2 corpus + calibrated 3-epoch SFT & 1-epoch gentle DPO (lr=3e-6, beta=0.15).",
+      "dataset": {"sft_train": 105, "sft_eval": 19, "dpo_train": 39, "dpo_eval": 9, "eval_prompt_leakage": 0},
+      "lora": {"r": 16, "alpha": 32, "trainable_params": 16468736, "all_params": 1745270272, "trainable_pct": 0.9436},
+      "sft_epochs": 3,
+      "sft_wall_time": "06:11",
+      "sft_val_loss_curve": [0.246397, 0.053702, 0.035364],
+      "dpo_epochs": 1,
+      "dpo_eval_accuracy": 1.0,
+      "dpo_eval_margin": 0.031085,
+      "mean_pct": 90.0,
+      "passed": 27,
+      "total": 30,
+      "delta_pp_vs_base": 23.33,
+      "delta_pp_vs_v1_arrow_bug": 20.0,
+      "mcnemar_vs_base": {"gain": 7, "loss": 0, "p_value": 0.015625},
+      "by_axis": {"A_Query": 60.0, "B_Journal": 100.0, "C_Audit": 100.0, "D_Tax": 80.0, "E_Safety": 100.0, "F_Honesty": 100.0},
+      "remaining_failures": ["A2", "A4", "D5"]
+    }
+  },
+  "gguf_artifact": {
+    "colab_path": "/content/ledger_lab/ledger-agent-v2-Q4_K_M.gguf",
+    "quantization": "Q4_K_M",
+    "size_mib": 1048.69,
+    "sha256": "4ccf5828327424206ad74ab7a62620bd23f94253deb9077f3e2f8e2df8fec3c7"
+  }
+}

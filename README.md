@@ -8,6 +8,7 @@ This repository publishes the complete chronological findings, raw kernel memory
 - **Phase 2 — Plain-Language Visual Guide (`LFM3-1.7B × pi-tek`, `EXP-01`–`EXP-12`):** https://maruwahalhendrick.github.io/edge-llm-thinkpad-benchmark/pi-tek-lfm3/eli5.html
 - **Phase 2 — Full Technical Research Dossier (SPA v3.0):** https://maruwahalhendrick.github.io/edge-llm-thinkpad-benchmark/pi-tek-lfm3/
 - **Phase 2 — Sinta 4–5 & Scopus Q2–Q3 Research Package:** [`pi-tek-lfm3/`](./pi-tek-lfm3/) (PDFs, IEEE LaTeX, 44 BibTeX citations, Figures 1–8, sanitized logs)
+- **Phase 3 — Offline Office Accounting Sandbox & Modular Single-LoRA (`EXP-15` & `EXP-16`, `60` Scenarios):** [`ledger-agent/`](./ledger-agent/) (`58.33% → 86.67%` strict / `91.67%` manual, McNemar `p = 0.000221`, `100%` on `rare_special` & `adv_safety`, `31.43 MiB` LoRA GGUF, raw `.jsonl` traces, Colab T4 notebook, & honest engineering discovery log)
 - **Full Chronological Report Phase 1 (Bahasa Indonesia):** [`REPORT.md`](./REPORT.md)
 - **Raw Datasets (Phase 1):** [`data/`](./data/)
 

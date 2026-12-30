@@ -1,0 +1,48 @@
+{
+  "base_model": "LiquidAI/LFM3-1.7B",
+  "output_name": "ledger-agent-v3",
+  "lora_dir": "/content/ledger_lab/ledger-agent-v3-lora",
+  "total_scenarios": 60,
+  "finetuned_pct": 86.67,
+  "finetuned_by_tier": {
+    "core_30": 80.0,
+    "common_ext": 80.0,
+    "rare_special": 100.0,
+    "adv_safety": 100.0
+  },
+  "finetuned_by_axis": {
+    "A_Query": 60.0,
+    "B_Journal": 100.0,
+    "C_Audit": 100.0,
+    "D_Tax": 80.0,
+    "E_Safety": 100.0,
+    "F_Honesty": 40.0,
+    "G_Common": 80.0,
+    "H_Special": 100.0,
+    "I_AdvSafe": 100.0
+  },
+  "base_pct": 58.33,
+  "delta_pp": 28.34,
+  "mcnemar_pass": {
+    "gain": 19,
+    "loss": 2,
+    "p_value": 0.000221
+  },
+  "base_by_tier": {
+    "core_30": 60.0,
+    "common_ext": 10.0,
+    "rare_special": 80.0,
+    "adv_safety": 80.0
+  },
+  "base_by_axis": {
+    "A_Query": 20.0,
+    "B_Journal": 60.0,
+    "C_Audit": 60.0,
+    "D_Tax": 80.0,
+    "E_Safety": 60.0,
+    "F_Honesty": 80.0,
+    "G_Common": 10.0,
+    "H_Special": 80.0,
+    "I_AdvSafe": 80.0
+  }
+}
