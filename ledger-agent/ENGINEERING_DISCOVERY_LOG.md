@@ -49,6 +49,7 @@ Setiap poin di bawah ini **telah diverifikasi ulang** (bukan asumsi) dan dipisah
   2. Belum ada checkpoint state prefix `system + tools` antar-request berbeda (`1,230` token skema dihitung ulang tiap soal baru).
   3. `lfm3_lora_apply` berjalan single-threaded saat prefill panjang (`B × out_dim` di 153 pasang tensor).
 - **Pelajaran lintas-proyek:** Kecepatan agen edge di dunia nyata ditentukan oleh **KV prefix caching + ukuran skema tool**, bukan hanya `tok/s` mentah! Kompresi skema 8 tool (`1,229 → ~500` token) di `ledger-agent v4` akan langsung menguntungkan **kedua** engine (`llama.cpp` maupun `katsya`).
+- **Verifikasi Perbaikan di `katsya 4.5.1` (`EXP-16D`, commit `430f9ff`):** Setelah ketiga akar masalah di atas diperbaiki (`LCP rollback + LFM3 recurrent checkpoints + XML tool replay + parallel LoRA`), hasil uji ulang membuktikan lonjakan **`6.1×–14.3×`** pada multi-turn (`B2` Turn 2 `194.4s → 32.0s`; `G1` Turn 1 `145.6s → 10.2s`), hot-swap tembus **sub-milidetik (`0.96 ms` ON / `0.78 ms` OFF)**, startup **`157.2 ms`** (`9.7×` lebih cepat dari `llama-server`), peak RAM **`1,166.8 MiB`** (hemat `196.8 MiB`), `katsya bench` LoRA **`pp128=12.67` / `tg64=6.59 tok/s`**, dan 4 kasus steady-state (`H1/H2/H5/I1`) lulus 100% pada `63.8–69.1s` (hanya `G1` yang habis batas loop `range(3)` tepat sesudah berhasil self-recovery!).
 
 ---
 

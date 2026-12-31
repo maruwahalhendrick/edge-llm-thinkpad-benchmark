@@ -530,6 +530,19 @@
   ],
   "notes": [
     {
+      "id": "edge-llm-thinkpad-benchmark-note-exp16d",
+      "date": "2026-12-31",
+      "tag": "experiment",
+      "title": {
+        "en": "EXP-16D: katsya 4.5.1 (184 KB C11) Closes Multi-Turn Gap (6x-14.3x Speedup, 0.96 ms LoRA Swap)",
+        "id": "EXP-16D: katsya 4.5.1 (184 KB C11) Tutup Jarak Multi-Turn (6x-14,3x Lebih Cepat, Swap LoRA 0,96 ms)"
+      },
+      "body": {
+        "en": "Re-benchmarked the exact 6-case 8-tool accounting suite on katsya 4.5.1 (commit 430f9ff: LCP rollback, LFM3 checkpoints, XML tool replay, parallel LoRA). Multi-turn latency dropped 6.1x-14.3x (B2 turn-2 194.4s -> 32.0s, G1 turn-1 145.6s -> 10.2s), hot-swap hit sub-millisecond 0.96 ms ON / 0.78 ms OFF, cold startup hit 157.2 ms (9.7x faster than llama-server), peak 4K-ctx live RSS dropped to 1,166.8 MiB (-196.8 MiB vs llama-server), bench LoRA reached 12.67 pp / 6.59 tg tok/s, and all 4 steady-state cases (H1/H2/H5/I1) passed in 63.8-69.1s (5/6 strict; G1 self-recovered cleanly on step 1-2 before hitting the 3-step loop cap).",
+        "id": "Menguji ulang 6 kasus akuntansi 8-tool identik pada katsya 4.5.1 (commit 430f9ff: LCP rollback, checkpoint LFM3, XML tool replay, parallel LoRA). Latensi multi-turn anjlok 6,1x-14,3x (B2 turn-2 194,4s -> 32,0s, G1 turn-1 145,6s -> 10,2s), hot-swap tembus sub-milidetik 0,96 ms ON / 0,78 ms OFF, cold startup 157,2 ms (9,7x lebih cepat dari llama-server), peak RSS live 4K-ctx turun ke 1.166,8 MiB (-196,8 MiB vs llama-server), bench LoRA mencapai 12,67 pp / 6,59 tg tok/s, dan seluruh 4 kasus steady-state (H1/H2/H5/I1) lulus dalam 63,8-69,1s (5/6 strict; G1 berhasil self-recovery di step 1-2 sebelum terpotong batas loop 3 step)."
+      }
+    },
+    {
       "id": "edge-llm-thinkpad-benchmark-note-exp16c",
       "date": "2026-12-31",
       "tag": "experiment",

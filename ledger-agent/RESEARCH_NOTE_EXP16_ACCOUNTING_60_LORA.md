@@ -124,23 +124,25 @@ Untuk membuktikan bahwa `ledger-agent-v3-lora-f16.gguf` (`31.43 MiB`) tidak meng
 
 ---
 
-## 6. Perbandingan Engine CPU: `katsya 4.5.0` (`171 KB`) vs `llama-server b12606` (`EXP-16C`)
+## 6. Perbandingan Engine CPU: `katsya 4.5.0 → 4.5.1` (`184 KB`) vs `llama-server b12606` (`EXP-16C` & `EXP-16D`)
 
-Kami menguji langsung adapter yang sama (`ledger-agent-v3-lora-f16.gguf`, `31.43 MiB`) di atas `LFM3-1.7B-Q4_K_M.gguf` pada runtime C11 mandiri **`katsya 4.5.0`** (`commit b83dea6`, `-t 2`) dibanding `llama-server b12606` pada ThinkPad E430.
+Kami menguji langsung adapter yang sama (`ledger-agent-v3-lora-f16.gguf`, `31.43 MiB`) di atas `LFM3-1.7B-Q4_K_M.gguf` pada runtime C11 mandiri **`katsya`** (`v4.5.0` commit `b83dea6` dan `v4.5.1` commit `430f9ff`, `-t 2`) dibanding `llama-server b12606` pada ThinkPad E430.
 
-- **Data JSON terstruktur:** `data/exp16c_katsya_vs_llama_lora.json`
-- **Log sampel server `katsya`:** `data/raw/exp16c_katsya_base_sample.jsonl`
+- **Data JSON terstruktur:** `data/exp16c_katsya_vs_llama_lora.json` (`v4.5.0`) & `data/exp16d_katsya_451_vs_llama_lora.json` (`v4.5.1`)
+- **Log mentah CPU (*Raw JSONL*):** `data/raw/exp16c_katsya_base_sample.jsonl`, `data/raw/exp16d_katsya451_base_6.jsonl`, `data/raw/exp16d_katsya451_lora_6.jsonl`
 
-| Metrik (`ThinkPad E430`, `i5-2520M`, `-t 2`) | `katsya 4.5.0` (`171 KB`) | `llama-server b12606` | Pemenang & Catatan |
-|---|---:|---:|---|
-| **Cold Load Server** | **`170.2 ms`** (`bench`: `49.9 ms`) | `1,520.1 ms` | **`katsya` (`8.9×` lebih cepat)** |
-| **Hot-Swap LoRA (`HTTP POST`)** | **`1.47 ms` ON / `0.90 ms` OFF** (`POST /v1/lora`) | **`1.37 ms` ON / `1.34 ms` OFF** | Seri (~1 ms); `katsya` memblokir `../../etc/passwd` (`HTTP 400`) |
-| **Peak RAM RSS (`Base + LoRA`)** | **`1,110.8–1,135.6 MB`** (`+31–39 MB`) | `1,211.0–1,363.6 MiB` | **`katsya` (hemat `~228 MB` RAM)** |
-| **Overhead Decode LoRA (`tg`)** | **`-6.4%`** (`5.60 → 5.24 tok/s`, `68–81°C`) | `-23.5%` dingin / `-3.2%` warm | **`katsya` sangat stabil** (`153/153` pair tensor cocok 1-to-1) |
-| **Paritas Numerik LoRA (`H5` `katsya run`)** | **100% Exact XML** (`asset_depreciation`, 51 tok) | **100% Exact** (`6/6` live pass) | Matematika `lfm3_lora.c` terverifikasi bit-exact (Base gagal 0 tool call) |
-| **Sesi Multi-Turn 8-Tool Live (`~1,250` tok)** | `345–383 s` (Base) / `>240 s` Turn-2 timeout (LoRA) | **`49.4–57.9 s`** (`6/6` PASS) | **`llama-server` (`6–7×` lebih cepat karena KV LCP cache)** |
+| Metrik (`ThinkPad E430`, `i5-2520M`, `-t 2`) | `katsya 4.5.0` (`171 KB`) | **`katsya 4.5.1` (`184 KB`)** | `llama-server b12606` | Temuan Kunci |
+|---|---:|---:|---:|---|
+| **Cold Load Server** | `170.2 ms` | **`157.2 ms`** (`bench`: `47.0 ms`) | `1,520.1 ms` | **`katsya 4.5.1` `9.7×` lebih cepat startup** |
+| **Hot-Swap LoRA (`HTTP POST`)** | `1.47` / `0.90 ms` | **`0.96 ms` ON / `0.78 ms` OFF** | `1.37` / `1.34 ms` | **Sub-milidetik** (`HTTP 400` blokir `../../etc/passwd`) |
+| **Peak RAM RSS (4K-ctx 8-Tool Live)** | `1,135.6 MB` (`run`) | **`1,166.8 MiB`** (full 4K live) | `1,363.6 MiB` | **`katsya 4.5.1` hemat `196.8 MiB` RAM!** |
+| **Bench Murni LoRA (`pp128` / `tg64`)** | `11.40` / `5.24 tok/s` | **`12.67` / `6.59 tok/s`** | `10.46` / `5.13` (warm) | Parallel LoRA di `v4.5.1` sangat kencang |
+| **`B2` Turn 2 (XML Replay + Cache)** | `194.4 s` (cache reset) | **`32.0 s`** (**`6.1×` lebih cepat!**) | `~25 s` | XML replay menjaga KV prefix tetap *hit* |
+| **`G1` Turn 1 (LCP Checkpoint)** | `145.6 s` (cache reset) | **`10.2 s`** (**`14.3×` lebih cepat!**) | `~11 s` | Menyamai `llama-server` pada *prompt reuse* |
+| **Steady-State LoRA (`H1, H2, H5, I1`)** | Timeout `>240 s` | **`63.8–69.1 s`** (`4/4` PASS) | **`49.4–57.9 s`** (`4/4` PASS) | Selisih tipis `~10–12 s` dengan binary `310×` lebih kecil |
+| **Total 6 Kasus (Base → LoRA)** | `>2,000 s` (est.) | **`628.9 s` → `560.7 s`** | `643.3 s` → `485.7 s` | Mode Base `katsya 4.5.1` lebih cepat dari `llama-server` |
+| **Akurasi Live 6 Kasus (`LoRA`)** | `H5` exact XML (`run`) | **`5/6` (`83.33%`)*** | **`6/6` (`100.00%`)** | *Lihat audit `G1`: model berhasil self-recovery di Step 1–2 namun habis batas loop `range(3)` tepat sebelum cetak jawaban akhir* |
 
-### Akar Masalah Bottleneck `katsya serve` Multi-Turn (Target Upgrade `katsya 4.6`)
-1. **Mismatch XML → JSON mereset KV cache (`cached = 0`):** Pada Turn 1, LFM3 mengeluarkan XML `<function=...>`, tetapi pada Turn 2 `lfm3_server.c` menserialisasi ulang riwayat `tool_calls` menjadi JSON (`{"name":...}`) sehingga `memcmp` di `lfm3_ctx_prepare_prefix` gagal dan me-reset seluruh `~1,428` token dari nol.
-2. **Belum ada checkpoint prefix `system + tools` antar-pertanyaan:** Setiap soal baru menghitung ulang seluruh `~1,230` token skema 8 tool dari awal (berbeda dengan LCP slot reuse `llama-server` yang hanya memproses `33–66` token baru).
-3. **`lfm3_lora_apply` prefill masih single-threaded:** Loop `B × out_dim` pada `153` pasang tensor dijalankan di 1 thread saat prefill panjang, memperparah penalti setiap kali prefix cache meleset.
+### Ringkasan Lompatan `katsya 4.5.0 → 4.5.1` (`EXP-16C` → `EXP-16D`)
+1. **Penyelesaian 3 Bottleneck `EXP-16C`:** Commit `430f9ff` menerapkan **LCP rollback + LFM3 recurrent checkpoints**, **native XML tool replay** (mencegah cache reset Turn 2), dan **threadpool-parallelized `lfm3_lora_apply`**.
+2. **Dampak Empiris:** Latensi multi-turn 8-tool turun drastis **`6.1×–14.3×`** (`B2` Turn 2 `194.4s → 32.0s`; `G1` Turn 1 `145.6s → 10.2s`; 4 kasus steady-state `H1/H2/H5/I1` selesai bersih di `63.8–69.1s` tanpa satu pun timeout), menjadikan **`katsya 4.5.1` (`184 KB`) resmi layak produksi** bersama `llama-server` untuk agen akuntansi offline di laptop 2011!

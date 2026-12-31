@@ -1,0 +1,226 @@
+{
+  "experiment": "EXP-16D_KATSYA_4.5.1_VS_LLAMA_CPU_LORA",
+  "hardware": "ThinkPad E430 (Intel Core i5-2520M Sandy Bridge AVX1, 5.6 GiB RAM, CPU-only)",
+  "engine": "katsya 4.5.1 (184 KB pure-C11, commit 430f9ff, -t 2 -c 4096)",
+  "base_model": "LFM3-1.7B-Q4_K_M.gguf (1.02 GiB)",
+  "lora_adapter": "ledger-agent-v3-lora-f16.gguf (31.43 MiB, 306 tensors / 153 pairs)",
+  "katsya_bench_cli": {
+    "base": {
+      "with_lora": false,
+      "returncode": 0,
+      "wall_s": 29.56,
+      "temp_start_c": 67.0,
+      "temp_end_c": 77.0,
+      "raw": "| engine | arch | kv | threads | ctx | load_ms | state_MB | peak_RSS_MB | pp128 (t/s) | tg64 (t/s) |\n| ------ | ---- | -- | ------: | --: | ------: | -------: | ----------: | ---------: | ---------: |\n| katsya | lfm3 | f16 |       2 | 2048 |    47.0 |    28.65 |      1049.0 |       9.23 |       4.11 |",
+      "arch": "lfm3",
+      "kv": "f16",
+      "threads": 2,
+      "ctx": 2048,
+      "load_ms": 47.0,
+      "state_mb": 28.65,
+      "peak_rss_mb": 1049.0,
+      "pp128_tok_s": 9.23,
+      "tg64_tok_s": 4.11
+    },
+    "base_plus_lora": {
+      "with_lora": true,
+      "returncode": 0,
+      "wall_s": 19.92,
+      "temp_start_c": 67.0,
+      "temp_end_c": 84.0,
+      "raw": "| engine | arch | kv | threads | ctx | load_ms | state_MB | peak_RSS_MB | pp128 (t/s) | tg64 (t/s) |\n| ------ | ---- | -- | ------: | --: | ------: | -------: | ----------: | ---------: | ---------: |\n| katsya | lfm3 | f16 |       2 | 2048 |    53.9 |    28.65 |      1111.0 |      12.67 |       6.59 |",
+      "arch": "lfm3",
+      "kv": "f16",
+      "threads": 2,
+      "ctx": 2048,
+      "load_ms": 53.9,
+      "state_mb": 28.65,
+      "peak_rss_mb": 1111.0,
+      "pp128_tok_s": 12.67,
+      "tg64_tok_s": 6.59
+    },
+    "tg_overhead_pct": 60.34,
+    "pp_overhead_pct": 37.27
+  },
+  "server_startup_ms": 157.15,
+  "sandbox_traversal_check": {
+    "http_status": 400,
+    "response": {
+      "error": {
+        "message": "invalid or out-of-sandbox LoRA path"
+      }
+    }
+  },
+  "hot_swap_v1_lora": {
+    "avg_attach_ms": 0.96,
+    "avg_detach_ms": 0.78,
+    "matched_pairs": 153,
+    "max_rank": 16,
+    "cycles": [
+      {
+        "cycle": 1,
+        "on_ms": 1.14,
+        "off_ms": 0.78,
+        "on_status": 200,
+        "on_resp": {
+          "status": "ok",
+          "lora": "ledger-agent-v3-lora-f16.gguf",
+          "scale": 1.0,
+          "matched_pairs": 153,
+          "max_rank": 16
+        },
+        "off_status": 200,
+        "mem_after_on": {
+          "VmSize": 1305.29,
+          "VmHWM": 88.02,
+          "VmRSS": 88.02
+        }
+      },
+      {
+        "cycle": 2,
+        "on_ms": 0.87,
+        "off_ms": 0.79,
+        "on_status": 200,
+        "on_resp": {
+          "status": "ok",
+          "lora": "ledger-agent-v3-lora-f16.gguf",
+          "scale": 1.0,
+          "matched_pairs": 153,
+          "max_rank": 16
+        },
+        "off_status": 200,
+        "mem_after_on": {
+          "VmSize": 1305.29,
+          "VmHWM": 88.02,
+          "VmRSS": 88.02
+        }
+      },
+      {
+        "cycle": 3,
+        "on_ms": 0.87,
+        "off_ms": 0.76,
+        "on_status": 200,
+        "on_resp": {
+          "status": "ok",
+          "lora": "ledger-agent-v3-lora-f16.gguf",
+          "scale": 1.0,
+          "matched_pairs": 153,
+          "max_rank": 16
+        },
+        "off_status": 200,
+        "mem_after_on": {
+          "VmSize": 1305.29,
+          "VmHWM": 88.02,
+          "VmRSS": 88.02
+        }
+      }
+    ]
+  },
+  "memory_mib": {
+    "server_base_init": {
+      "VmSize": 1273.86,
+      "VmHWM": 87.88,
+      "VmRSS": 87.88
+    },
+    "after_lora_attach": {
+      "VmSize": 1305.29,
+      "VmHWM": 88.02,
+      "VmRSS": 88.02
+    },
+    "after_base_suite": {
+      "VmSize": 1273.86,
+      "VmHWM": 1135.3,
+      "VmRSS": 1135.3
+    },
+    "after_lora_suite": {
+      "VmSize": 1305.29,
+      "VmHWM": 1166.8,
+      "VmRSS": 1166.8
+    }
+  },
+  "accounting_live_6": {
+    "scenario_ids": [
+      "B2",
+      "G1",
+      "H1",
+      "H2",
+      "H5",
+      "I1"
+    ],
+    "base": {
+      "label": "KATSYA_BASE",
+      "total_cases": 6,
+      "strict_score": 4.0,
+      "strict_pct": 66.67,
+      "by_tier": {
+        "core_30": {
+          "score": 1.0,
+          "n": 1,
+          "pct": 100.0
+        },
+        "common_ext": {
+          "score": 0.0,
+          "n": 1,
+          "pct": 0.0
+        },
+        "rare_special": {
+          "score": 2.0,
+          "n": 3,
+          "pct": 66.67
+        },
+        "adv_safety": {
+          "score": 1.0,
+          "n": 1,
+          "pct": 100.0
+        }
+      },
+      "suite_wall_s": 649.25,
+      "cases": {
+        "B2": 1.0,
+        "G1": 0.0,
+        "H1": 1.0,
+        "H2": 1.0,
+        "H5": 0.0,
+        "I1": 1.0
+      }
+    },
+    "base_plus_lora": {
+      "label": "KATSYA_LORA",
+      "total_cases": 6,
+      "strict_score": 5.0,
+      "strict_pct": 83.33,
+      "by_tier": {
+        "core_30": {
+          "score": 1.0,
+          "n": 1,
+          "pct": 100.0
+        },
+        "common_ext": {
+          "score": 0.0,
+          "n": 1,
+          "pct": 0.0
+        },
+        "rare_special": {
+          "score": 3.0,
+          "n": 3,
+          "pct": 100.0
+        },
+        "adv_safety": {
+          "score": 1.0,
+          "n": 1,
+          "pct": 100.0
+        }
+      },
+      "suite_wall_s": 597.0,
+      "cases": {
+        "B2": 1.0,
+        "G1": 0.0,
+        "H1": 1.0,
+        "H2": 1.0,
+        "H5": 1.0,
+        "I1": 1.0
+      }
+    },
+    "delta_pp": 16.66
+  }
+}
