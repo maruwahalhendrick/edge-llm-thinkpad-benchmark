@@ -1,0 +1,80 @@
+{
+  "experiment": "EXP-16C_KATSYA_4.5_VS_LLAMA_CPP_LORA",
+  "date": "2026-12-31",
+  "hardware": "ThinkPad E430 (Intel Core i5-2520M Sandy Bridge AVX1, 5.6 GiB RAM, CPU-only)",
+  "base_model": "LFM3-1.7B-Q4_K_M.gguf (1.02 GiB)",
+  "lora_adapter": "ledger-agent-v3-lora-f16.gguf (31.43 MiB, 153 matched pairs / 306 tensors, max_rank=16)",
+  "katsya_4_5_0": {
+    "binary_size_kb": 171,
+    "commit": "b83dea6",
+    "bench_cli_t2_p128_n64": {
+      "base": {
+        "load_ms": 50.5,
+        "peak_rss_mb": 1071.9,
+        "pp128_tok_s": 9.49,
+        "tg64_tok_s": 5.60,
+        "temp_c": "68.0->81.0"
+      },
+      "base_plus_lora": {
+        "load_ms": 49.9,
+        "peak_rss_mb": 1110.8,
+        "pp128_tok_s": 11.40,
+        "tg64_tok_s": 5.24,
+        "temp_c": "72.0->81.0",
+        "tg_overhead_pct": -6.43,
+        "rss_delta_mb": 38.9
+      }
+    },
+    "serve_hotswap": {
+      "cold_ready_ms": 170.24,
+      "attach_ms": 1.47,
+      "detach_ms": 0.90,
+      "matched_pairs": 153,
+      "max_rank": 16,
+      "sandbox_traversal_blocked_http": 400
+    },
+    "h5_numerical_lora_parity_run": {
+      "base": {
+        "load_ms": 140.0,
+        "peak_rss_mb": 1104.2,
+        "gen_tokens": 96,
+        "wall_s": 38.73,
+        "valid_tool_call": false
+      },
+      "base_plus_lora": {
+        "load_ms": 200.8,
+        "peak_rss_mb": 1135.6,
+        "gen_tokens": 51,
+        "wall_s": 41.09,
+        "valid_tool_call": true,
+        "emitted_tool": "asset_depreciation",
+        "emitted_args": {
+          "cost": 24000000,
+          "salvage": 0,
+          "useful_life_months": 48,
+          "elapsed_months": 12
+        }
+      }
+    },
+    "serve_multiturn_8tool_bottleneck": {
+      "b2_base_wall_s": 345.44,
+      "g1_base_wall_s": 383.25,
+      "h1_lora_turn2_timeout_s": ">240s",
+      "root_causes": [
+        "lfm3_ctx_prepare_prefix requires exact full ctx->pos memcmp; when lfm3_server.c re-serializes LFM3 XML <tool_call> history as JSON on turn 2, prefix match fails (cached=0) and recomputes all ~1,400 tokens from scratch.",
+        "No system+tools prefix state checkpoint across independent user requests (unlike llama-server LCP slot reuse), so every new question re-prefills all ~1,230 schema tokens.",
+        "lfm3_lora_apply in src/lfm3_lora.c executes single-threaded scalar loops over B tokens x out_dim rows during long prefill."
+      ]
+    }
+  },
+  "comparison_vs_llama_server_b12606": {
+    "llama_cold_ready_ms": 1520.1,
+    "katsya_cold_ready_ms": 170.24,
+    "llama_hotswap_ms": 1.37,
+    "katsya_hotswap_ms": 1.47,
+    "llama_peak_rss_mb_4k": 1363.62,
+    "katsya_peak_rss_mb_run": 1135.6,
+    "llama_8tool_steady_case_s": "49.4-57.9s (KV LCP cached)",
+    "katsya_8tool_case_s": "345-383s (KV reset cached=0)"
+  }
+}

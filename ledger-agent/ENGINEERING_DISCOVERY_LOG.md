@@ -42,6 +42,14 @@ Setiap poin di bawah ini **telah diverifikasi ulang** (bukan asumsi) dan dipisah
 - **Native `--jinja` OpenAI Tool Calling & KV Prefix Caching:** `llama-server b12606` mem-parse XML `<tool_call>` LFM3 secara natif ke OpenAI `tool_calls` (0 fallback regex) dan men-cache 1,229 token skema 8 tool lewat LCP slot reuse (kasus ke-2 s.d. ke-6 hanya memproses 33–66 token prompt baru).
 - **Batas Termal Hardware (`>90°C` BD PROCHOT):** Saat `x86_pkg_temp` melewati `~90°C` pada beban panjang, `i5-2520M` menurunkan clock sehingga `tg` melambat dari `~6 tok/s` ke `~2.1–3.8 tok/s`. Ini menegaskan pentingnya kompresi skema tool + *persistent KV slot cache* untuk memangkas prefill dingin `1,229` token!
 
+### 7. Head-to-Head Engine `katsya 4.5.0` vs `llama-server b12606` pada LoRA 31.43 MiB (`EXP-16C`)
+- **Validasi Matematika & Efisiensi Engine `katsya 4.5.0` (`171 KB` Pure-C11):** `katsya` memuat 153/153 pasang tensor `ledger-agent-v3-lora-f16.gguf` (`max_rank=16`), cold-start **`170.2 ms`** (`8.9×` lebih cepat dari `llama-server`), hot-swap sandboxed `POST /v1/lora` **`1.47 ms` ON / `0.90 ms` OFF** (path traversal `../../etc/passwd` diblokir `HTTP 400`), hemat RAM **`~228 MB`** (`1,135.6 MB` vs `1,363.6 MiB`), overhead decode LoRA hanya **`-6.4%`** (`5.60 → 5.24 tok/s`), dan memancarkan XML tool call `H5` (`asset_depreciation`) **100% identik** (Base gagal 0 tool call).
+- **3 Bottleneck Nyata `katsya serve` pada Agen 8-Tool Multi-Turn (`345–383 s` vs `49–58 s` `llama-server`):**
+  1. `lfm3_server.c` menulis ulang riwayat `tool_calls` XML menjadi JSON di Turn 2 → `lfm3_ctx_prepare_prefix` gagal `memcmp` → reset KV cache (`cached = 0`, hitung ulang `1,428` token).
+  2. Belum ada checkpoint state prefix `system + tools` antar-request berbeda (`1,230` token skema dihitung ulang tiap soal baru).
+  3. `lfm3_lora_apply` berjalan single-threaded saat prefill panjang (`B × out_dim` di 153 pasang tensor).
+- **Pelajaran lintas-proyek:** Kecepatan agen edge di dunia nyata ditentukan oleh **KV prefix caching + ukuran skema tool**, bukan hanya `tok/s` mentah! Kompresi skema 8 tool (`1,229 → ~500` token) di `ledger-agent v4` akan langsung menguntungkan **kedua** engine (`llama.cpp` maupun `katsya`).
+
 ---
 
 ## B. Koreksi Fakta Hardware & Arsitektur (Hasil Double-Check)

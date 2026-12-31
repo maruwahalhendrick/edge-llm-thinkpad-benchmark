@@ -530,6 +530,19 @@
   ],
   "notes": [
     {
+      "id": "edge-llm-thinkpad-benchmark-note-exp16c",
+      "date": "2026-12-31",
+      "tag": "experiment",
+      "title": {
+        "en": "EXP-16C: katsya 4.5.0 (171 KB C11) vs. llama-server on 31.43 MiB LoRA",
+        "id": "EXP-16C: katsya 4.5.0 (171 KB C11) vs. llama-server pada LoRA 31,43 MiB"
+      },
+      "body": {
+        "en": "Benchmarked the exact same 31.43 MiB ledger-agent-v3-lora-f16.gguf on katsya 4.5.0 vs llama-server b12606 on ThinkPad E430. katsya matched all 153/153 LoRA tensor pairs with 100% exact XML tool-call parity on H5, 8.9x faster startup (170.2 ms vs 1,520.1 ms), 1.47 ms sandboxed POST /v1/lora hot-swap (HTTP 400 path-traversal block), ~228 MB lower peak RSS (1,135.6 MB), and only -6.4% decode overhead (5.60 to 5.24 tok/s). However, llama-server remained 6-7x faster on multi-turn 8-tool sessions (49-58s vs 345-383s) due to LCP KV prefix caching; traced katsya's bottleneck to XML-to-JSON history cache resets, missing system-prefix checkpoints, and single-threaded prefill LoRA.",
+        "id": "Menguji LoRA ledger-agent-v3-lora-f16.gguf 31,43 MiB yang sama persis di katsya 4.5.0 vs llama-server b12606 pada ThinkPad E430. katsya mencocokkan 153/153 pasang tensor LoRA dengan paritas XML tool-call 100% pada H5, startup 8,9x lebih cepat (170,2 ms vs 1.520,1 ms), hot-swap sandboxed POST /v1/lora 1,47 ms (blokir path-traversal HTTP 400), peak RSS ~228 MB lebih rendah (1.135,6 MB), dan overhead decode hanya -6,4% (5,60 ke 5,24 tok/s). Namun llama-server 6-7x lebih cepat pada sesi multi-turn 8-tool (49-58s vs 345-383s) berkat LCP KV prefix caching; bottleneck katsya terlacak ke reset cache riwayat XML-ke-JSON, belum adanya checkpoint prefix sistem, dan LoRA prefill single-threaded."
+      }
+    },
+    {
       "id": "edge-llm-thinkpad-benchmark-note-exp16b",
       "date": "2026-12-31",
       "tag": "experiment",

@@ -121,3 +121,26 @@ Untuk membuktikan bahwa `ledger-agent-v3-lora-f16.gguf` (`31.43 MiB`) tidak meng
 ### C. Penjelasan Sederhana (*Plain-Language Takeaway*)
 - **Paradoks Kecepatan LoRA di CPU Lawas:** Secara teori per-token, LoRA `f16` sedikit memperlambat kecepatan cetak huruf di CPU tua karena ada perkalian matriks tambahan di 306 tensor. **Namun di pekerjaan nyata, Base + LoRA justru selesai `24.5%` lebih cepat (hingga `2.44×` lebih cepat per soal)** karena model sudah disiplin: 1× panggil tool yang tepat lalu langsung jawab ringkas 40–55 token, bukan looping 4× atau mengoceh 200+ token seperti Base.
 - **1 Model Dasar, Banyak Profesi Instan:** Cukup simpan 1 file base `1.02 GiB` di RAM (`1.33 GiB` total puncak), dan berganti ke mode Akuntan (`31.43 MiB`) lewat API hanya butuh **`1.37 milidetik`**.
+
+---
+
+## 6. Perbandingan Engine CPU: `katsya 4.5.0` (`171 KB`) vs `llama-server b12606` (`EXP-16C`)
+
+Kami menguji langsung adapter yang sama (`ledger-agent-v3-lora-f16.gguf`, `31.43 MiB`) di atas `LFM3-1.7B-Q4_K_M.gguf` pada runtime C11 mandiri **`katsya 4.5.0`** (`commit b83dea6`, `-t 2`) dibanding `llama-server b12606` pada ThinkPad E430.
+
+- **Data JSON terstruktur:** `data/exp16c_katsya_vs_llama_lora.json`
+- **Log sampel server `katsya`:** `data/raw/exp16c_katsya_base_sample.jsonl`
+
+| Metrik (`ThinkPad E430`, `i5-2520M`, `-t 2`) | `katsya 4.5.0` (`171 KB`) | `llama-server b12606` | Pemenang & Catatan |
+|---|---:|---:|---|
+| **Cold Load Server** | **`170.2 ms`** (`bench`: `49.9 ms`) | `1,520.1 ms` | **`katsya` (`8.9×` lebih cepat)** |
+| **Hot-Swap LoRA (`HTTP POST`)** | **`1.47 ms` ON / `0.90 ms` OFF** (`POST /v1/lora`) | **`1.37 ms` ON / `1.34 ms` OFF** | Seri (~1 ms); `katsya` memblokir `../../etc/passwd` (`HTTP 400`) |
+| **Peak RAM RSS (`Base + LoRA`)** | **`1,110.8–1,135.6 MB`** (`+31–39 MB`) | `1,211.0–1,363.6 MiB` | **`katsya` (hemat `~228 MB` RAM)** |
+| **Overhead Decode LoRA (`tg`)** | **`-6.4%`** (`5.60 → 5.24 tok/s`, `68–81°C`) | `-23.5%` dingin / `-3.2%` warm | **`katsya` sangat stabil** (`153/153` pair tensor cocok 1-to-1) |
+| **Paritas Numerik LoRA (`H5` `katsya run`)** | **100% Exact XML** (`asset_depreciation`, 51 tok) | **100% Exact** (`6/6` live pass) | Matematika `lfm3_lora.c` terverifikasi bit-exact (Base gagal 0 tool call) |
+| **Sesi Multi-Turn 8-Tool Live (`~1,250` tok)** | `345–383 s` (Base) / `>240 s` Turn-2 timeout (LoRA) | **`49.4–57.9 s`** (`6/6` PASS) | **`llama-server` (`6–7×` lebih cepat karena KV LCP cache)** |
+
+### Akar Masalah Bottleneck `katsya serve` Multi-Turn (Target Upgrade `katsya 4.6`)
+1. **Mismatch XML → JSON mereset KV cache (`cached = 0`):** Pada Turn 1, LFM3 mengeluarkan XML `<function=...>`, tetapi pada Turn 2 `lfm3_server.c` menserialisasi ulang riwayat `tool_calls` menjadi JSON (`{"name":...}`) sehingga `memcmp` di `lfm3_ctx_prepare_prefix` gagal dan me-reset seluruh `~1,428` token dari nol.
+2. **Belum ada checkpoint prefix `system + tools` antar-pertanyaan:** Setiap soal baru menghitung ulang seluruh `~1,230` token skema 8 tool dari awal (berbeda dengan LCP slot reuse `llama-server` yang hanya memproses `33–66` token baru).
+3. **`lfm3_lora_apply` prefill masih single-threaded:** Loop `B × out_dim` pada `153` pasang tensor dijalankan di 1 thread saat prefill panjang, memperparah penalti setiap kali prefix cache meleset.
