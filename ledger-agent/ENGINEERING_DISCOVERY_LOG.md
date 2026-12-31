@@ -36,6 +36,12 @@ Setiap poin di bawah ini **telah diverifikasi ulang** (bukan asumsi) dan dipisah
   - `llama-server` lokal mendukung `--lora`, `--lora-scaled`, dan hot-swap live via `--lora-init-without-apply` + `POST /lora-adapters`.
   - Ukuran per agen spesialis turun drastis dari **`1,048.69 MiB` → `~33 MiB`** (`32×` lebih kecil!).
 
+### 6. Verifikasi Live CPU ThinkPad E430 (`EXP-16B`): Paradoks Kecepatan Wall-Clock LoRA & Batas Termal `90°C`
+- **Hot-Swap `1.37 ms` & Overhead RAM `+0.15 MiB`:** Menjalankan `llama-server b12606` dengan `-m LFM3-1.7B-Q4_K_M.gguf --lora ledger-agent-v3-lora-f16.gguf --lora-init-without-apply -t 2 -np 1 -c 4096 --jinja --reasoning off` memuat penuh dalam **`1,520 ms`** pada **`1,211 MiB` VmRSS** (`1,363.6 MiB` VmHWM puncak sesi 8-tool), dengan latensi `POST /lora-adapters` (`0.0 <-> 1.0`) rata-rata **`1.37 ms` ON / `1.34 ms` OFF**!
+- **Paradoks Kecepatan LoRA di CPU Sandy Bridge:** Pada *throughput* token murni dari lantai dingin (`71°C`), `f16` LoRA pada 306 tensor menambah beban decode **`-23.5%`** (`6.21 → 4.75 tok/s`; `-3.2%` saat kondisi warm `73–92°C`). **Akan tetapi pada 6 skenario akuntansi live (`B2, G1, H1, H2, H5, I1`), `Base + LoRA` mencapai akurasi `6/6 (100%)` vs `4/6 (66.67%)` Base DAN selesai `24.5%` lebih cepat secara wall-clock (`485.7s` vs `643.3s`, hingga `2.44×` lebih cepat di `H1`)** karena eliminasi panggilan tool ganda dan prosa bertele-tele.
+- **Native `--jinja` OpenAI Tool Calling & KV Prefix Caching:** `llama-server b12606` mem-parse XML `<tool_call>` LFM3 secara natif ke OpenAI `tool_calls` (0 fallback regex) dan men-cache 1,229 token skema 8 tool lewat LCP slot reuse (kasus ke-2 s.d. ke-6 hanya memproses 33–66 token prompt baru).
+- **Batas Termal Hardware (`>90°C` BD PROCHOT):** Saat `x86_pkg_temp` melewati `~90°C` pada beban panjang, `i5-2520M` menurunkan clock sehingga `tg` melambat dari `~6 tok/s` ke `~2.1–3.8 tok/s`. Ini menegaskan pentingnya kompresi skema tool + *persistent KV slot cache* untuk memangkas prefill dingin `1,229` token!
+
 ---
 
 ## B. Koreksi Fakta Hardware & Arsitektur (Hasil Double-Check)

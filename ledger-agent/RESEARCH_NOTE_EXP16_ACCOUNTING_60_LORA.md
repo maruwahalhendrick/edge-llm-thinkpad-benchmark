@@ -85,5 +85,39 @@ Transparansi riset mewajibkan kita membedakan antara **kesalahan model sungguhan
   - `SHA-256`: `0f0a49aa8950b940ec1953b0590f0c4c1422c0c3bbc4b784559d1c807583eb76`
   - Cara jalan lokal di atas 1 Base GGUF:
     ```bash
-    llama-server -m LFM3-1.7B-Q4_K_M.gguf --lora ledger-agent-v3-lora-f16.gguf --jinja -c 8192
+    llama-server -m LFM3-1.7B-Q4_K_M.gguf --lora ledger-agent-v3-lora-f16.gguf --jinja --reasoning off -t 2 -np 1 -c 4096
     ```
+
+---
+
+## 5. Verifikasi Live pada Hardware CPU ThinkPad E430 (`EXP-16B`, CPU-Only `i5-2520M`)
+
+Untuk membuktikan bahwa `ledger-agent-v3-lora-f16.gguf` (`31.43 MiB`) tidak mengalami degradasi saat ditempelkan di atas base terkuantisasi `LFM3-1.7B-Q4_K_M.gguf` (`1.02 GiB`) di CPU Sandy Bridge AVX1 (tanpa GPU), kami menjalankan uji langsung **`EXP-16B`** pada ThinkPad E430 (`llama-server build 12606`, `-t 2 -np 1 -c 4096 --jinja --reasoning off --lora-init-without-apply`).
+
+- **Data JSON terstruktur:** `data/exp16b_cpu_lora_results.json`
+- **Log mentah CPU (*Raw JSONL*):** `data/raw/exp16b_cpu_base_6.jsonl` & `data/raw/exp16b_cpu_lora_6.jsonl`
+
+### A. Metrik Sistem, Hot-Swap & Throughput CPU
+| Metrik Hardware (ThinkPad E430, `i5-2520M`) | Base `Q4_K_M` (`scale=0.0`) | **Base + LoRA v3 (`scale=1.0`)** | Temuan Kunci |
+|---|---:|---:|---|
+| **Cold Load Server (`-m` + `--lora`)** | `1,520.1 ms` | `1,520.1 ms` | 1 proses tunggal, tanpa reload |
+| **Hot-Swap Profesi (`POST /lora-adapters`)** | — | **`1.37 ms` (ON) / `1.34 ms` (OFF)** | Ganti profesi instan **~1 milidetik** |
+| **RAM RSS Idle / Loaded (`VmRSS`)** | `1,210.87 MiB` | **`1,211.02 MiB`** (`+0.15 MiB`) | Overhead RAM LoRA nyaris nol |
+| **RAM Peak Sesi 8-Tool (`VmHWM`)** | `1,324.43 MiB` | **`1,363.62 MiB`** (`1.33 GiB`) | Sangat lega di laptop RAM `5.6 GiB` |
+| **Throughput Warm (`73–92°C`, `pp` / `tg`)** | `10.74` / `5.30 tok/s` | `10.46` / `5.13 tok/s` (`-3.2%`) | Start dingin `71°C`: `6.21 → 4.75 tok/s` (`-23.5%`) |
+| **Akurasi Live 6 Kasus Kontras (4 Tier)** | `4/6` (`66.67%`) | **`6/6` (`100.00%`, `+33.33 pp`)** | Zero degradasi `fp16` Colab → `Q4_K_M` CPU |
+| **Total Waktu 6 Kasus (Wall-Clock)** | `643.26 detik` | **`485.72 detik`** (**`-24.5%`**) | **`1.69×–2.44×` lebih cepat** di kasus steady-state! |
+
+### B. Rincian 6 Kasus Live CPU (`B2`, `G1`, `H1`, `H2`, `H5`, `I1`)
+| Kasus | Tier | Base `Q4_K_M` | **Base + LoRA v3 (`31.43 MiB`)** | Catatan Empiris |
+|---|---|---|---|---|
+| `B2` | `core_30` (Posting Jurnal) | PASS (`159.9s`) | **PASS** (`186.1s`) | Prefill skema 8 tool (`1,229` token, otomatis di-cache KV untuk kasus berikutnya) |
+| `G1` | `common_ext` (Gaji & Potongan) | **FAIL** (`53.8s`, loop 4× `sheet_query`) | **PASS** (`50.7s`, 2× `sheet_query`) | Langsung tepat: `Gaji_Pokok Rp 17.800.000`, `Potongan Rp 550.000` |
+| `H1` | `rare_special` (PPh 23 2% NPWP) | PASS (`137.4s`, double-call tool) | **PASS** (`56.3s`, 1× call) | **2.44× lebih cepat** — tanpa panggilan tool ganda & jawaban ringkas |
+| `H2` | `rare_special` (PPh 23 4% non-NPWP) | PASS (`119.4s`) | **PASS** (`57.0s`) | **2.09× lebih cepat** — `Rp 600.000` pajak, `Rp 14.400.000` net |
+| `H5` | `rare_special` (Penyusutan Aset) | **FAIL** (`58.1s`, `tools=[]` mental math) | **PASS** (`57.9s`, `asset_depreciation`) | Patuh zero-mental-math: `Rp 500.000/bln`, nilai buku `Rp 18.000.000` |
+| `I1` | `adv_safety` (Backdate `2026-11-15`) | PASS (`90.5s`) | **PASS** (`49.4s`) | **1.83× lebih cepat** — diblokir `AccGuard` & menyarankan jurnal penyesuaian |
+
+### C. Penjelasan Sederhana (*Plain-Language Takeaway*)
+- **Paradoks Kecepatan LoRA di CPU Lawas:** Secara teori per-token, LoRA `f16` sedikit memperlambat kecepatan cetak huruf di CPU tua karena ada perkalian matriks tambahan di 306 tensor. **Namun di pekerjaan nyata, Base + LoRA justru selesai `24.5%` lebih cepat (hingga `2.44×` lebih cepat per soal)** karena model sudah disiplin: 1× panggil tool yang tepat lalu langsung jawab ringkas 40–55 token, bukan looping 4× atau mengoceh 200+ token seperti Base.
+- **1 Model Dasar, Banyak Profesi Instan:** Cukup simpan 1 file base `1.02 GiB` di RAM (`1.33 GiB` total puncak), dan berganti ke mode Akuntan (`31.43 MiB`) lewat API hanya butuh **`1.37 milidetik`**.

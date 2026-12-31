@@ -6,7 +6,7 @@
   "kind": "paper",
   "shelfTier": 0,
   "station": "thinkpad",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "title": {
     "en": "Edge LLM & Offline System Agent Benchmark on ThinkPad E430",
     "id": "Benchmark Edge LLM & Agen Sistem Offline pada ThinkPad E430"
@@ -111,6 +111,17 @@
       "note": {
         "en": "+28.34 pp vs Base 58.33% (McNemar +19/-2, p=0.000221); 100% on rare_special & adv_safety; 91.67% manual audit",
         "id": "+28,34 pp vs Base 58,33% (McNemar +19/-2, p=0,000221); 100% di rare_special & adv_safety; 91,67% audit manual"
+      }
+    },
+    {
+      "label": {
+        "en": "EXP-16B: Live CPU LoRA Hot-Swap & Accuracy",
+        "id": "EXP-16B: Hot-Swap & Akurasi LoRA CPU Live"
+      },
+      "value": "1.37 ms | 6/6 (100%)",
+      "note": {
+        "en": "ThinkPad E430 Q4_K_M + 31.43 MiB LoRA: 1,363.6 MiB peak RSS, 6/6 vs 4/6 Base, -24.5% faster wall-clock (485.7s vs 643.3s)",
+        "id": "ThinkPad E430 Q4_K_M + LoRA 31,43 MiB: 1.363,6 MiB peak RSS, 6/6 vs 4/6 Base, -24,5% lebih cepat wall-clock (485,7s vs 643,3s)"
       }
     }
   ],
@@ -519,6 +530,19 @@
   ],
   "notes": [
     {
+      "id": "edge-llm-thinkpad-benchmark-note-exp16b",
+      "date": "2026-12-31",
+      "tag": "experiment",
+      "title": {
+        "en": "EXP-16B: Live CPU Verification on ThinkPad E430 (1.37 ms Hot-Swap, 6/6 Pass)",
+        "id": "EXP-16B: Verifikasi CPU Live di ThinkPad E430 (Hot-Swap 1,37 ms, 6/6 Lulus)"
+      },
+      "body": {
+        "en": "Deployed the 31.43 MiB ledger-agent-v3-lora-f16.gguf directly onto LFM3-1.7B-Q4_K_M on ThinkPad E430 (i5-2520M CPU-only, llama-server b12606). Cold load took 1.52s at 1,211 MiB RSS (1,363.6 MiB peak), POST /lora-adapters hot-swapped in 1.37 ms ON / 1.34 ms OFF, and live 8-tool accounting accuracy rose from 4/6 (66.67%) Base to 6/6 (100.0%) while finishing 24.5% faster in wall-clock time (485.7s vs 643.3s) despite raw f16 LoRA compute overhead.",
+        "id": "Menjalankan langsung ledger-agent-v3-lora-f16.gguf 31,43 MiB di atas LFM3-1.7B-Q4_K_M pada ThinkPad E430 (i5-2520M khusus CPU, llama-server b12606). Cold load 1,52 detik pada 1.211 MiB RSS (1.363,6 MiB puncak), hot-swap POST /lora-adapters 1,37 ms ON / 1,34 ms OFF, dan akurasi akuntansi 8-tool live naik dari 4/6 (66,67%) Base ke 6/6 (100,0%) sekaligus selesai 24,5% lebih cepat secara wall-clock (485,7s vs 643,3s) meski ada overhead komputasi f16 LoRA."
+      }
+    },
+    {
       "id": "edge-llm-thinkpad-benchmark-note-exp16",
       "date": "2026-12-30",
       "tag": "experiment",
@@ -602,7 +626,7 @@
       "> TARGET  : i5-2520M AVX1 / 5.63 GiB DDR3",
       "> OS AGNT : 90.0% acc (+42.5pp synergy)",
       "> ACC 60  : 58.3% -> 86.7% (31.4 MiB LoRA)",
-      "> SAFETY  : 100% L1 OS + 100% AdvSafe ACC"
+      "> CPU LIVE: 1.37ms swap | 6/6 | 1364 MiB"
     ],
     "crtWaveform": {
       "label": "AVX1 ROOFLINE 2.55x",
